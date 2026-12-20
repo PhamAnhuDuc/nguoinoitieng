@@ -1,0 +1,19 @@
+{
+ "ma": "eS1zZKHFzwE",
+ "ten": "NVIDIA Scandal",
+ "nen_0_8_so_giong": -16.4,
+ "nen_8_30_so_giong": -15.1,
+ "bum_moc": {
+  "t": 35.1,
+  "vot_db": 14.5,
+  "duoi_s": 1.0,
+  "cau_truoc": "To find out, we need to start with an email."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 14.5,
+  "rut_duoi_giong_30db_s": 2.4,
+  "nhac_ket_ngang_giong_s": 9.0,
+  "nhac_ket_so_giong_db": -1.4,
+  "cau_cuoi": "e said, power tends to corrupt and absolute power corrupts absolutely."
+ }
+}

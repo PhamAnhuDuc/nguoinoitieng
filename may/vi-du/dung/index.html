@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html, body { margin: 0; background: #222; }</style></head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<!-- LỚP MÁY (chung mọi kiểu) -->
+<script src="../../may.js"></script>
+<script src="../../sync.js"></script>
+<!-- LỚP VỎ: một dòng duy nhất. Đổi kiểu = đổi đường dẫn này (vỏ trống để thử: ../../vo-trong/kieu.js) -->
+<script src="../../../vo/kieu.js"></script>
+<!-- ĐỒ RIÊNG ĐỀ (không nạp mặc định): phong bì NETFLIX của cảnh S06 -->
+<script src="../../../vo/vi-du-de/blockbuster.js"></script>
+<!-- DỰ ÁN: độ to giọng (tao_giong.py) · các cảnh · dòng thời gian -->
+<script src="giong.js"></script>
+<script src="shots-vi-du.js"></script>
+<script src="timeline.js"></script>
+<script>window.TOTAL = totalFrames(); window.READY = mayReady();</script>
+</body></html>

@@ -1,0 +1,58 @@
+{
+ "ma": "y51JjcymEAY",
+ "ten": "Singapore",
+ "dai_s": 968.0,
+ "tron": {
+  "I": -17.9,
+  "LRA": 3.4,
+  "dinh": 0.1
+ },
+ "lang": {
+  "-50": {
+   "so": 0,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": []
+  },
+  "-40": {
+   "so": 1,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": [
+    {
+     "t0": 967.04,
+     "dai": 0.64,
+     "pct": 99.9,
+     "chu_truoc": "was supposed to be impossible too.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2475,
+  "chu_moi_phut_ca_bai": 155.2,
+  "so_cau": 330,
+  "chu_moi_cau_tv": 6.0,
+  "khe_giua_cau_s": [
+   0.34,
+   0.44,
+   0.6,
+   0.81
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.21,
+  "pct_thoi_gian_co_loi": 77.8,
+  "chu_dau_s": 0.0,
+  "cau_dau": "Singapore went from a tiny island with zero resources to one of the richest countries on earth in just 50 years.",
+  "sau_chu_cuoi_s": 10.9
+ },
+ "moc_M_tv": -18.6,
+ "ket_M_tv": -30.6,
+ "than_M_tv": -18.4
+}

@@ -1,0 +1,329 @@
+{
+ "ma": "GSkySDNmjV8",
+ "ten": "Palantir",
+ "dai_s": 918.2,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   10.2,
+   19.1,
+   27.2
+  ],
+  "pct_day_le15": 25.8,
+  "pct_mong_ge25": 17.8,
+  "pct_rat_mong_ge35": 0.9,
+  "theo_doan": {
+   "0-10": 21.1,
+   "10-55": 20.8,
+   "55-85": 17.4,
+   "85-100": 17.2
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -2.7,
+   2.3,
+   5.7
+  ],
+  "so_khe": 71,
+  "tuong_quan_giong_nen": -0.13
+ },
+ "nen_co_mat_pct": 87.1,
+ "nen_tat_duoi_loi": {
+  "so": 6,
+  "moi_phut": 0.39,
+  "ds": [
+   [
+    162.4,
+    0.9
+   ],
+   [
+    356.1,
+    0.5
+   ],
+   [
+    357.4,
+    1.1
+   ],
+   [
+    444.5,
+    0.7
+   ],
+   [
+    448.2,
+    0.7
+   ],
+   [
+    702.6,
+    0.6
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 633,
+  "bo_vi_nhip_nhac": 11,
+  "so": 622,
+  "moi_phut": 40.6,
+  "dai_moi_phut": {
+   "<0.15": 11.8,
+   "0.15-0.6": 26.7,
+   "0.6-1.5": 1.4,
+   ">=1.5": 0.8
+  },
+  "dai_p50": 0.23,
+  "dinh_so_giong_p10_p50_p90": [
+   -10.2,
+   -4.0,
+   1.6
+  ],
+  "tren_san_p50": 12.1,
+  "pct_luc_noi": 75.4,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.6,
+   1.3
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 37.9,
+   "10-55": 47.2,
+   "55-85": 41.2,
+   "85-100": 21.8
+  },
+  "moc_0_30_moi_phut": 24.0,
+  "bat": {
+   "so_bat": 381,
+   "bat_moi_phut": 24.9,
+   "pct_bat_co_tieng": 17.1,
+   "ngau_nhien": 18.0,
+   "lech_hinh_p25_p50_p75": [
+    -1.2,
+    0.3,
+    2.7
+   ],
+   "pct_tieng_co_bat": 11.3,
+   "pct_tieng_co_bat_ngau_nhien": 11.5,
+   "hist_lech_hinh_-10_10": [
+    5,
+    8,
+    6,
+    8,
+    8,
+    8,
+    3,
+    9,
+    7,
+    11,
+    11,
+    7,
+    8,
+    6,
+    11,
+    9,
+    6,
+    7,
+    13,
+    7,
+    2
+   ]
+  },
+  "cat": {
+   "so_cat": 276,
+   "pct_cat_co_tieng_120ms": 17.0,
+   "ngau_nhien": 13.7
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    96
+   ],
+   [
+    "Drum kit",
+    22
+   ],
+   [
+    "Drum",
+    21
+   ],
+   [
+    "Marimba, xylophone",
+    17
+   ],
+   [
+    "Mechanisms",
+    15
+   ],
+   [
+    "Vibraphone",
+    12
+   ],
+   [
+    "Bowed string instrument",
+    11
+   ],
+   [
+    "Ratchet, pawl",
+    10
+   ],
+   [
+    "Brass instrument",
+    10
+   ],
+   [
+    "Plop",
+    10
+   ],
+   [
+    "Percussion",
+    8
+   ],
+   [
+    "Timpani",
+    8
+   ],
+   [
+    "Ding",
+    6
+   ],
+   [
+    "Cello",
+    6
+   ],
+   [
+    "Gears",
+    5
+   ],
+   [
+    "Guitar",
+    4
+   ],
+   [
+    "Singing bowl",
+    4
+   ],
+   [
+    "Bird",
+    3
+   ],
+   [
+    "Pigeon, dove",
+    3
+   ],
+   [
+    "Mallet percussion",
+    3
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   112.0,
+   164.0,
+   219.0,
+   268.0,
+   356.0,
+   463.5,
+   640.0,
+   706.0,
+   772.0,
+   897.5
+  ],
+  "so_lon": 10,
+  "lon_moi_phut": 0.65,
+  "bai_dai_tv_s": 66.0,
+  "gat": [
+   {
+    "t": 422.5,
+    "z": 6.6,
+    "doi_muc_db": 19.5,
+    "cau": "Innovation wasn't optional anymore, but neither was controversy."
+   },
+   {
+    "t": 463.0,
+    "z": 6.9,
+    "doi_muc_db": -3.3,
+    "cau": "Pick him up."
+   }
+  ],
+  "so_gat": 2,
+  "gat_moi_phut": 0.13
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 25.2,
+  "nen_0_1s_dbfs": -50.8,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 10.7,
+  "nen_sau_chu_cuoi_tv_dbfs": -31.0,
+  "giong_tv_dbfs": -22.2,
+  "nhac_het_truoc_cuoi_s": 0.1
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   61.0,
+   96.0,
+   151.0
+  ],
+  "pho_bang_db": [
+   -5.8,
+   -3.7,
+   -7.3,
+   -11.5,
+   -17.2,
+   -18.7,
+   -17.1,
+   -27.8
+  ],
+  "dinh_tren_rms_db": 9.9
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Percussion",
+   0.01
+  ],
+  [
+   "Marimba, xylophone",
+   0.009
+  ],
+  [
+   "Vibraphone",
+   0.007
+  ],
+  [
+   "Drum",
+   0.006
+  ],
+  [
+   "Bowed string instrument",
+   0.005
+  ],
+  [
+   "Mallet percussion",
+   0.005
+  ],
+  [
+   "Glockenspiel",
+   0.005
+  ],
+  [
+   "Drum kit",
+   0.005
+  ],
+  [
+   "Orchestra",
+   0.004
+  ],
+  [
+   "Cello",
+   0.004
+  ],
+  [
+   "Brass instrument",
+   0.004
+  ],
+  [
+   "Bass drum",
+   0.003
+  ]
+ ],
+ "pct_khung_nhan_music": 77.2
+}

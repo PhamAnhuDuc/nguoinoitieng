@@ -1,0 +1,67 @@
+{
+ "ma": "LuEcoqizj0o",
+ "ten": "Depression",
+ "ung_vien": 1150,
+ "so_cum": 1,
+ "tieng_lap_tong": 9,
+ "tieng_lap_moi_phut": 0.55,
+ "cum": [
+  {
+   "so_lan": 9,
+   "moi_phut": 0.55,
+   "t": [
+    214.36,
+    218.06,
+    276.66,
+    281.93,
+    282.96,
+    382.49,
+    383.06,
+    383.96,
+    659.19
+   ],
+   "dai_s": 0.021,
+   "tam_pho_hz": 809,
+   "dinh_so_giong_p50": -3.9,
+   "pct_luc_noi": 33.3,
+   "khop": {
+    "bat": {
+     "pct": 44.4,
+     "ngau_nhien": 7.2,
+     "lech_hinh_p25_p50_p75": [
+      -1.0,
+      0.3,
+      1.6
+     ]
+    },
+    "cat": {
+     "pct": 11.1,
+     "ngau_nhien": 4.5,
+     "lech_hinh_p25_p50_p75": [
+      0.9,
+      0.9,
+      0.9
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Speech",
+     0.017
+    ],
+    [
+     "Plop",
+     0.008
+    ],
+    [
+     "Animal",
+     0.007
+    ],
+    [
+     "Ping",
+     0.007
+    ]
+   ]
+  }
+ ]
+}

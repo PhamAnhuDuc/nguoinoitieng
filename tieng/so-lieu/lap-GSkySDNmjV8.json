@@ -1,0 +1,65 @@
+{
+ "ma": "GSkySDNmjV8",
+ "ten": "Palantir",
+ "ung_vien": 1152,
+ "so_cum": 1,
+ "tieng_lap_tong": 7,
+ "tieng_lap_moi_phut": 0.46,
+ "cum": [
+  {
+   "so_lan": 7,
+   "moi_phut": 0.46,
+   "t": [
+    111.45,
+    330.26,
+    339.79,
+    572.48,
+    589.63,
+    591.52,
+    599.17
+   ],
+   "dai_s": 0.105,
+   "tam_pho_hz": 431,
+   "dinh_so_giong_p50": -2.4,
+   "pct_luc_noi": 85.7,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 6.8,
+     "lech_hinh_p25_p50_p75": [
+      -1.5,
+      -1.5,
+      -1.5
+     ]
+    },
+    "cat": {
+     "pct": 14.3,
+     "ngau_nhien": 7.4,
+     "lech_hinh_p25_p50_p75": [
+      2.4,
+      2.4,
+      2.4
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.093
+    ],
+    [
+     "Drum kit",
+     0.045
+    ],
+    [
+     "Drum",
+     0.041
+    ],
+    [
+     "Bass drum",
+     0.032
+    ]
+   ]
+  }
+ ]
+}

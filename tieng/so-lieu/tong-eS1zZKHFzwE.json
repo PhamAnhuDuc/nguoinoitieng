@@ -1,0 +1,317 @@
+{
+ "ma": "eS1zZKHFzwE",
+ "ten": "NVIDIA Scandal",
+ "dai_s": 869.7,
+ "tron": {
+  "I": -18.1,
+  "LRA": 2.8,
+  "dinh": -2.2
+ },
+ "lang": {
+  "-50": {
+   "so": 9,
+   "giua_bai": 7,
+   "giua_moi_phut": 0.48,
+   "ds": [
+    {
+     "t0": 36.86,
+     "dai": 0.67,
+     "pct": 4.2,
+     "chu_truoc": "need to start with an email.",
+     "het_cau_truoc": true,
+     "chu_sau": "2026. One month before it all",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 105.87,
+     "dai": 0.54,
+     "pct": 12.2,
+     "chu_truoc": "A honeypot. Then it got worse.",
+     "het_cau_truoc": true,
+     "chu_sau": "Three days later, the New York",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 197.02,
+     "dai": 0.7,
+     "pct": 22.7,
+     "chu_truoc": "affair. And let's follow the chips.",
+     "het_cau_truoc": true,
+     "chu_sau": "Washington, 2022. Mr. Huang, we have",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 358.89,
+     "dai": 0.64,
+     "pct": 41.3,
+     "chu_truoc": "Okay, Jensen, let's go see it.",
+     "het_cau_truoc": true,
+     "chu_sau": "2025, the seventh floor of a",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 557.47,
+     "dai": 0.71,
+     "pct": 64.1,
+     "chu_truoc": "broke. So why did nothing happen?",
+     "het_cau_truoc": true,
+     "chu_sau": "Washington. 2025. We need to blacklist",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 686.25,
+     "dai": 0.6,
+     "pct": 78.9,
+     "chu_truoc": "in a drawer. Then America voted.",
+     "het_cau_truoc": true,
+     "chu_sau": "midterm elections. The president's party lost",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 729.1,
+     "dai": 0.88,
+     "pct": 83.8,
+     "chu_truoc": "later, a third. That was enough.",
+     "het_cau_truoc": true,
+     "chu_sau": "Huang resigned. Oh, come on. The",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 858.05,
+     "dai": 1.57,
+     "pct": 98.7,
+     "chu_truoc": "corrupt and absolute power corrupts absolutely.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 869.25,
+     "dai": 0.53,
+     "pct": 99.9,
+     "chu_truoc": "corrupt and absolute power corrupts absolutely.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 16,
+   "giua_bai": 14,
+   "giua_moi_phut": 0.97,
+   "ds": [
+    {
+     "t0": 36.83,
+     "dai": 0.69,
+     "pct": 4.2,
+     "chu_truoc": "need to start with an email.",
+     "het_cau_truoc": true,
+     "chu_sau": "2026. One month before it all",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 105.86,
+     "dai": 0.98,
+     "pct": 12.2,
+     "chu_truoc": "A honeypot. Then it got worse.",
+     "het_cau_truoc": true,
+     "chu_sau": "days later, the New York Times",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 196.8,
+     "dai": 0.92,
+     "pct": 22.6,
+     "chu_truoc": "affair. And let's follow the chips.",
+     "het_cau_truoc": true,
+     "chu_sau": "Washington, 2022. Mr. Huang, we have",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 250.23,
+     "dai": 0.58,
+     "pct": 28.8,
+     "chu_truoc": "% market share to 0%. Zero.",
+     "het_cau_truoc": true,
+     "chu_sau": "told investors to plan the same",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 319.32,
+     "dai": 0.51,
+     "pct": 36.7,
+     "chu_truoc": "Which raises a slightly awkward question.",
+     "het_cau_truoc": true,
+     "chu_sau": "Huang, billions in sales billed to",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 358.86,
+     "dai": 0.68,
+     "pct": 41.3,
+     "chu_truoc": "Okay, Jensen, let's go see it.",
+     "het_cau_truoc": true,
+     "chu_sau": "2025, the seventh floor of a",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 399.07,
+     "dai": 0.54,
+     "pct": 45.9,
+     "chu_truoc": "newsstand. Suspicious. So what is Megaspeed?",
+     "het_cau_truoc": true,
+     "chu_sau": "Until three years ago, it had",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 475.63,
+     "dai": 0.56,
+     "pct": 54.7,
+     "chu_truoc": "the chips stay in Malaysia. Until...",
+     "het_cau_truoc": true,
+     "chu_sau": "these are the servers? Yes. And",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 512.28,
+     "dai": 0.6,
+     "pct": 58.9,
+     "chu_truoc": "was never just a love story.",
+     "het_cau_truoc": true,
+     "chu_sau": "this big, you would usually find",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 557.37,
+     "dai": 0.84,
+     "pct": 64.1,
+     "chu_truoc": "broke. So why did nothing happen?",
+     "het_cau_truoc": true,
+     "chu_sau": "Washington. 2025. We need to blacklist",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 624.79,
+     "dai": 0.53,
+     "pct": 71.8,
+     "chu_truoc": "why would Washington go so easy?",
+     "het_cau_truoc": true,
+     "chu_sau": "by now, Jensen wasn't just a",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 686.25,
+     "dai": 0.78,
+     "pct": 78.9,
+     "chu_truoc": "in a drawer. Then America voted.",
+     "het_cau_truoc": true,
+     "chu_sau": "midterm elections. The president's party lost",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 729.09,
+     "dai": 0.89,
+     "pct": 83.8,
+     "chu_truoc": "later, a third. That was enough.",
+     "het_cau_truoc": true,
+     "chu_sau": "Huang resigned. Oh, come on. The",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 822.82,
+     "dai": 0.6,
+     "pct": 94.6,
+     "chu_truoc": "you start excusing everything he does.",
+     "het_cau_truoc": true,
+     "chu_sau": "side you're on, how Jensen built",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 857.93,
+     "dai": 1.69,
+     "pct": 98.6,
+     "chu_truoc": "corrupt and absolute power corrupts absolutely.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 869.22,
+     "dai": 0.55,
+     "pct": 99.9,
+     "chu_truoc": "corrupt and absolute power corrupts absolutely.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2165,
+  "chu_moi_phut_ca_bai": 151.9,
+  "so_cau": 285,
+  "chu_moi_cau_tv": 7.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.46,
+   0.64,
+   0.87
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 6.21,
+  "pct_thoi_gian_co_loi": 77.0,
+  "chu_dau_s": 0.0,
+  "cau_dau": "November 2026, Jensen Huang resigns as CEO of NVIDIA, the company he started in a Denny's 33 years ago.",
+  "sau_chu_cuoi_s": 14.4
+ },
+ "moc_M_tv": -17.9,
+ "ket_M_tv": -18.7,
+ "than_M_tv": -18.1
+}

@@ -1,0 +1,19 @@
+{
+ "ma": "adpt6KW4Jb4",
+ "ten": "Margin Call",
+ "nen_0_8_so_giong": -16.4,
+ "nen_8_30_so_giong": -9.8,
+ "bum_moc": {
+  "t": 9.5,
+  "vot_db": 16.9,
+  "duoi_s": 0.2,
+  "cau_truoc": "$1 .2 trillion in assets would be worth zero in no time."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 11.9,
+  "rut_duoi_giong_30db_s": 0.8,
+  "nhac_ket_ngang_giong_s": 3.7,
+  "nhac_ket_so_giong_db": -11.0,
+  "cau_cuoi": "Because I need the money."
+ }
+}

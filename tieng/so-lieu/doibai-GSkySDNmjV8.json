@@ -1,0 +1,81 @@
+{
+ "ma": "GSkySDNmjV8",
+ "ten": "Palantir",
+ "so": 7,
+ "moi_phut": 0.46,
+ "doan_dai_tv_s": 72.2,
+ "pct_roi_khe_cau": 57.1,
+ "doi_muc_tuyet_doi_tv_db": 7.2,
+ "ds": [
+  {
+   "t": 149.5,
+   "do_doi": 0.0042,
+   "nen_truoc_sau_db": [
+    -37.2,
+    -44.4
+   ],
+   "giua_cau": true,
+   "cau": "But behind the scenes, The company kept building."
+  },
+  {
+   "t": 431.5,
+   "do_doi": 0.0047,
+   "nen_truoc_sau_db": [
+    -36.5,
+    -36.5
+   ],
+   "giua_cau": false,
+   "cau": "Turns out, a lot."
+  },
+  {
+   "t": 452.0,
+   "do_doi": 0.0079,
+   "nen_truoc_sau_db": [
+    -39.0,
+    -26.3
+   ],
+   "giua_cau": false,
+   "cau": "This guy's cousin rented a truck near a known safe house, suggesting he may be a courier."
+  },
+  {
+   "t": 509.5,
+   "do_doi": 0.0055,
+   "nen_truoc_sau_db": [
+    -20.9,
+    -33.9
+   ],
+   "giua_cau": true,
+   "cau": "By the late 2010s, Palantir had conquered war zones, outboxed the Pentagon, and racked up contracts "
+  },
+  {
+   "t": 765.5,
+   "do_doi": 0.0069,
+   "nen_truoc_sau_db": [
+    -40.1,
+    -44.6
+   ],
+   "giua_cau": true,
+   "cau": "But with great power comes terrible press."
+  },
+  {
+   "t": 826.5,
+   "do_doi": 0.0042,
+   "nen_truoc_sau_db": [
+    -41.5,
+    -35.3
+   ],
+   "giua_cau": false,
+   "cau": "That they drew the line at authoritarian regimes."
+  },
+  {
+   "t": 910.0,
+   "do_doi": 0.0084,
+   "nen_truoc_sau_db": [
+    -51.4,
+    -30.1
+   ],
+   "giua_cau": false,
+   "cau": "But over time, the mission blurred, and now it helps shape the world it once tried to defend."
+  }
+ ]
+}

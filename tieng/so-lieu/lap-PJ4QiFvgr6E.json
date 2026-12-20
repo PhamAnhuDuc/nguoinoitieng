@@ -1,0 +1,62 @@
+{
+ "ma": "PJ4QiFvgr6E",
+ "ten": "Escobar",
+ "ung_vien": 1839,
+ "so_cum": 1,
+ "tieng_lap_tong": 4,
+ "tieng_lap_moi_phut": 0.2,
+ "cum": [
+  {
+   "so_lan": 4,
+   "moi_phut": 0.2,
+   "t": [
+    534.13,
+    543.01,
+    624.6,
+    627.11
+   ],
+   "dai_s": 0.105,
+   "tam_pho_hz": 334,
+   "dinh_so_giong_p50": -3.3,
+   "pct_luc_noi": 50.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 9.5,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.7,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.05
+    ],
+    [
+     "Bowed string instrument",
+     0.03
+    ],
+    [
+     "Cello",
+     0.02
+    ],
+    [
+     "Classical music",
+     0.02
+    ]
+   ]
+  }
+ ]
+}

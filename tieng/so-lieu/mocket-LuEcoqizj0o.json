@@ -1,0 +1,19 @@
+{
+ "ma": "LuEcoqizj0o",
+ "ten": "Depression",
+ "nen_0_8_so_giong": -13.0,
+ "nen_8_30_so_giong": -10.1,
+ "bum_moc": {
+  "t": 20.0,
+  "vot_db": 24.2,
+  "duoi_s": 2.6,
+  "cau_truoc": "To the party before the fall."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 21.0,
+  "rut_duoi_giong_30db_s": 2.7,
+  "nhac_ket_ngang_giong_s": 4.0,
+  "nhac_ket_so_giong_db": -8.8,
+  "cau_cuoi": "And this time, the whole world would feel it."
+ }
+}

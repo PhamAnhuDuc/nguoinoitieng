@@ -1,0 +1,118 @@
+{
+ "ma": "KE-WJevx-7c",
+ "ten": "2008",
+ "ung_vien": 1154,
+ "so_cum": 2,
+ "tieng_lap_tong": 12,
+ "tieng_lap_moi_phut": 0.89,
+ "cum": [
+  {
+   "so_lan": 7,
+   "moi_phut": 0.52,
+   "t": [
+    705.3,
+    711.65,
+    731.89,
+    738.17,
+    765.87,
+    772.3,
+    782.65
+   ],
+   "dai_s": 0.103,
+   "tam_pho_hz": 1049,
+   "dinh_so_giong_p50": -15.0,
+   "pct_luc_noi": 42.9,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 3.4,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 6.9,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Ding-dong",
+     0.031
+    ],
+    [
+     "Piano",
+     0.028
+    ],
+    [
+     "Glockenspiel",
+     0.025
+    ],
+    [
+     "Musical instrument",
+     0.021
+    ]
+   ]
+  },
+  {
+   "so_lan": 5,
+   "moi_phut": 0.37,
+   "t": [
+    716.75,
+    722.9,
+    724.77,
+    771.91,
+    787.37
+   ],
+   "dai_s": 0.119,
+   "tam_pho_hz": 683,
+   "dinh_so_giong_p50": -17.0,
+   "pct_luc_noi": 20.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 3.8,
+     "lech_hinh_p25_p50_p75": [
+      -1.8,
+      -1.8,
+      -1.8
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 5.3,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.029
+    ],
+    [
+     "Piano",
+     0.022
+    ],
+    [
+     "Glockenspiel",
+     0.015
+    ],
+    [
+     "Keyboard (musical)",
+     0.014
+    ]
+   ]
+  }
+ ]
+}

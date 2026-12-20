@@ -1,0 +1,161 @@
+{
+ "ma": "1GowFTjbUnk",
+ "ten": "NVIDIA",
+ "so": 15,
+ "moi_phut": 1.04,
+ "doan_dai_tv_s": 42.2,
+ "pct_roi_khe_cau": 53.3,
+ "doi_muc_tuyet_doi_tv_db": 12.9,
+ "ds": [
+  {
+   "t": 72.0,
+   "do_doi": 0.0079,
+   "nen_truoc_sau_db": [
+    -28.5,
+    -49.0
+   ],
+   "giua_cau": false,
+   "cau": "He eventually made it to Oregon State, then Stanford."
+  },
+  {
+   "t": 188.5,
+   "do_doi": 0.0095,
+   "nen_truoc_sau_db": [
+    -48.6,
+    -24.5
+   ],
+   "giua_cau": false,
+   "cau": "You're doing the Sega math again, aren't you?"
+  },
+  {
+   "t": 205.5,
+   "do_doi": 0.005,
+   "nen_truoc_sau_db": [
+    -31.2,
+    -30.8
+   ],
+   "giua_cau": true,
+   "cau": "If we're going to die, let's die building the right chip."
+  },
+  {
+   "t": 324.0,
+   "do_doi": 0.0107,
+   "nen_truoc_sau_db": [
+    -47.2,
+    -29.8
+   ],
+   "giua_cau": false,
+   "cau": "So do you."
+  },
+  {
+   "t": 361.0,
+   "do_doi": 0.0063,
+   "nen_truoc_sau_db": [
+    -31.8,
+    -43.7
+   ],
+   "giua_cau": true,
+   "cau": "The chip launched in 1997, and this time NVIDIA did not miss."
+  },
+  {
+   "t": 402.5,
+   "do_doi": 0.0061,
+   "nen_truoc_sau_db": [
+    -43.6,
+    -37.8
+   ],
+   "giua_cau": true,
+   "cau": "For gamers, this meant smoother worlds, better lighting, and monsters that looked slightly less like"
+  },
+  {
+   "t": 427.5,
+   "do_doi": 0.0063,
+   "nen_truoc_sau_db": [
+    -42.2,
+    -44.4
+   ],
+   "giua_cau": true,
+   "cau": "keep making better gaming chips, sell them to gamers, become rich, buy a very large leather jacket m"
+  },
+  {
+   "t": 546.0,
+   "do_doi": 0.0124,
+   "nen_truoc_sau_db": [
+    -52.8,
+    -24.6
+   ],
+   "giua_cau": false,
+   "cau": "Six years passed."
+  },
+  {
+   "t": 561.5,
+   "do_doi": 0.0055,
+   "nen_truoc_sau_db": [
+    -28.9,
+    -41.8
+   ],
+   "giua_cau": false,
+   "cau": "Every year, the world's top AI researchers compete in a challenge called ImageNet."
+  },
+  {
+   "t": 604.0,
+   "do_doi": 0.0079,
+   "nen_truoc_sau_db": [
+    -45.2,
+    -29.0
+   ],
+   "giua_cau": true,
+   "cau": "For years, researchers had been trying to teach computers how to see by manually designing the featu"
+  },
+  {
+   "t": 661.5,
+   "do_doi": 0.0062,
+   "nen_truoc_sau_db": [
+    -47.0,
+    -31.6
+   ],
+   "giua_cau": true,
+   "cau": "Until in 2022, Washington made a phone call."
+  },
+  {
+   "t": 703.5,
+   "do_doi": 0.0069,
+   "nen_truoc_sau_db": [
+    -33.8,
+    -30.2
+   ],
+   "giua_cau": false,
+   "cau": "So in 2020, Jensen made his move."
+  },
+  {
+   "t": 797.5,
+   "do_doi": 0.0064,
+   "nen_truoc_sau_db": [
+    -42.0,
+    -43.6
+   ],
+   "giua_cau": false,
+   "cau": "NVIDIA was now a strategic weapon in America's technology war with China."
+  },
+  {
+   "t": 841.0,
+   "do_doi": 0.007,
+   "nen_truoc_sau_db": [
+    -44.4,
+    -28.9
+   ],
+   "giua_cau": true,
+   "cau": "Not bad for a company that once had 30 days of cash left."
+  },
+  {
+   "t": 861.0,
+   "do_doi": 0.0104,
+   "nen_truoc_sau_db": [
+    -37.9,
+    -26.7
+   ],
+   "giua_cau": false,
+   "cau": "As what he himself said, my will to survive exceeds everybody else's will to kill me."
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+{
+ "ma": "PJ4QiFvgr6E",
+ "ten": "Escobar",
+ "dai_s": 1227.7,
+ "tron": {
+  "I": -18.2,
+  "LRA": 2.9,
+  "dinh": -1.6
+ },
+ "lang": {
+  "-50": {
+   "so": 11,
+   "giua_bai": 10,
+   "giua_moi_phut": 0.49,
+   "ds": [
+    {
+     "t0": 129.47,
+     "dai": 0.92,
+     "pct": 10.5,
+     "chu_truoc": "knew every route. And the profit?",
+     "het_cau_truoc": true,
+     "chu_sau": "the mid -1970s, a kilo of",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 180.75,
+     "dai": 0.72,
+     "pct": 14.7,
+     "chu_truoc": "Good. And what's inside the shoes?",
+     "het_cau_truoc": true,
+     "chu_sau": "You idiot sandwich. Again. From the",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 184.76,
+     "dai": 0.52,
+     "pct": 15.0,
+     "chu_truoc": "shoes? Cocaine. You idiot sandwich. Again.",
+     "het_cau_truoc": true,
+     "chu_sau": "the top. And that was just",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 436.69,
+     "dai": 0.64,
+     "pct": 35.6,
+     "chu_truoc": "was his. And it was brilliant.",
+     "het_cau_truoc": true,
+     "chu_sau": "big planes flew cocaine out of",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 655.03,
+     "dai": 0.59,
+     "pct": 53.4,
+     "chu_truoc": "answered the only way he knew.",
+     "het_cau_truoc": true,
+     "chu_sau": "The justice minister was shot dead",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 663.32,
+     "dai": 0.73,
+     "pct": 54.0,
+     "chu_truoc": "hitman on a motorcycle. Big mistake.",
+     "het_cau_truoc": true,
+     "chu_sau": "Lara's funeral, the president announced the",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 712.86,
+     "dai": 0.54,
+     "pct": 58.1,
+     "chu_truoc": "everyone's sake, make the right choice.",
+     "het_cau_truoc": true,
+     "chu_sau": "government said no. And now they",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 721.81,
+     "dai": 0.75,
+     "pct": 58.8,
+     "chu_truoc": "Pablo meant by the right choice.",
+     "het_cau_truoc": true,
+     "chu_sau": "Bogota, 1985. Gunmen storm the Palace",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1121.45,
+     "dai": 0.73,
+     "pct": 91.3,
+     "chu_truoc": "the clay -tiled rooftops. And suddenly,",
+     "het_cau_truoc": false,
+     "chu_sau": "Pablo Escobar died on that rooftop.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1123.72,
+     "dai": 1.34,
+     "pct": 91.5,
+     "chu_truoc": "the clay -tiled rooftops. And suddenly,",
+     "het_cau_truoc": false,
+     "chu_sau": "Escobar died on that rooftop. It",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1227.19,
+     "dai": 0.54,
+     "pct": 100.0,
+     "chu_truoc": "say, Plata, all plomo. Your choice.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 16,
+   "giua_bai": 15,
+   "giua_moi_phut": 0.73,
+   "ds": [
+    {
+     "t0": 129.46,
+     "dai": 0.93,
+     "pct": 10.5,
+     "chu_truoc": "knew every route. And the profit?",
+     "het_cau_truoc": true,
+     "chu_sau": "the mid -1970s, a kilo of",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 180.74,
+     "dai": 0.73,
+     "pct": 14.7,
+     "chu_truoc": "Good. And what's inside the shoes?",
+     "het_cau_truoc": true,
+     "chu_sau": "You idiot sandwich. Again. From the",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 184.59,
+     "dai": 0.7,
+     "pct": 15.0,
+     "chu_truoc": "shoes? Cocaine. You idiot sandwich. Again.",
+     "het_cau_truoc": true,
+     "chu_sau": "the top. And that was just",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 261.82,
+     "dai": 0.53,
+     "pct": 21.3,
+     "chu_truoc": "LLM by Abacus AI. Just kidding.",
+     "het_cau_truoc": true,
+     "chu_sau": "be real for a second. Right",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 334.52,
+     "dai": 0.57,
+     "pct": 27.2,
+     "chu_truoc": "you. Okay, back to the video.",
+     "het_cau_truoc": true,
+     "chu_sau": "Mr. Escobar, two agents found that",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 408.54,
+     "dai": 0.56,
+     "pct": 33.3,
+     "chu_truoc": "obsession, airplanes. His idea was simple.",
+     "het_cau_truoc": true,
+     "chu_sau": "fly straight to America. Make a",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 436.61,
+     "dai": 0.72,
+     "pct": 35.6,
+     "chu_truoc": "was his. And it was brilliant.",
+     "het_cau_truoc": true,
+     "chu_sau": "big planes flew cocaine out of",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 549.29,
+     "dai": 0.53,
+     "pct": 44.7,
+     "chu_truoc": "own zoo. Giraffes, elephants, zebras, hippos.",
+     "het_cau_truoc": true,
+     "chu_sau": "the entrance, he mounted a small",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 654.91,
+     "dai": 0.81,
+     "pct": 53.3,
+     "chu_truoc": "answered the only way he knew.",
+     "het_cau_truoc": true,
+     "chu_sau": "The justice minister was shot dead",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 663.32,
+     "dai": 0.73,
+     "pct": 54.0,
+     "chu_truoc": "hitman on a motorcycle. Big mistake.",
+     "het_cau_truoc": true,
+     "chu_sau": "Lara's funeral, the president announced the",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 712.65,
+     "dai": 0.78,
+     "pct": 58.0,
+     "chu_truoc": "everyone's sake, make the right choice.",
+     "het_cau_truoc": true,
+     "chu_sau": "government said no. And now they",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 714.51,
+     "dai": 0.66,
+     "pct": 58.2,
+     "chu_truoc": "right choice. The government said no.",
+     "het_cau_truoc": true,
+     "chu_sau": "And now they were about to",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 721.7,
+     "dai": 0.86,
+     "pct": 58.8,
+     "chu_truoc": "Pablo meant by the right choice.",
+     "het_cau_truoc": true,
+     "chu_sau": "Bogota, 1985. Gunmen storm the Palace",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1121.44,
+     "dai": 0.84,
+     "pct": 91.3,
+     "chu_truoc": "the clay -tiled rooftops. And suddenly,",
+     "het_cau_truoc": false,
+     "chu_sau": "Pablo Escobar died on that rooftop.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1123.54,
+     "dai": 1.53,
+     "pct": 91.5,
+     "chu_truoc": "the clay -tiled rooftops. And suddenly,",
+     "het_cau_truoc": false,
+     "chu_sau": "Escobar died on that rooftop. It",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1227.17,
+     "dai": 0.57,
+     "pct": 100.0,
+     "chu_truoc": "say, Plata, all plomo. Your choice.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2986,
+  "chu_moi_phut_ca_bai": 147.5,
+  "so_cau": 398,
+  "chu_moi_cau_tv": 6.0,
+  "khe_giua_cau_s": [
+   0.34,
+   0.46,
+   0.62,
+   0.82
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.42,
+  "pct_thoi_gian_co_loi": 77.0,
+  "chu_dau_s": 0.0,
+  "cau_dau": "This is Pablo Escobar, one of the richest criminals in history.",
+  "sau_chu_cuoi_s": 13.0
+ },
+ "moc_M_tv": -18.3,
+ "ket_M_tv": -18.6,
+ "than_M_tv": -18.2
+}

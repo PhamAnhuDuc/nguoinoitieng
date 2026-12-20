@@ -1,0 +1,94 @@
+{
+ "ma": "1GowFTjbUnk",
+ "ten": "NVIDIA",
+ "dai_s": 869.4,
+ "tron": {
+  "I": -18.2,
+  "LRA": 3.9,
+  "dinh": 0.0
+ },
+ "lang": {
+  "-50": {
+   "so": 2,
+   "giua_bai": 2,
+   "giua_moi_phut": 0.14,
+   "ds": [
+    {
+     "t0": 101.38,
+     "dai": 0.66,
+     "pct": 11.7,
+     "chu_truoc": "I think it should be us.",
+     "het_cau_truoc": true,
+     "chu_sau": "I have a mortgage, a stable",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 107.98,
+     "dai": 0.65,
+     "pct": 12.4,
+     "chu_truoc": "currently believes I make responsible decisions.",
+     "het_cau_truoc": true,
+     "chu_sau": "Then this will be exciting. So",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 2,
+   "giua_bai": 2,
+   "giua_moi_phut": 0.14,
+   "ds": [
+    {
+     "t0": 101.36,
+     "dai": 0.68,
+     "pct": 11.7,
+     "chu_truoc": "I think it should be us.",
+     "het_cau_truoc": true,
+     "chu_sau": "I have a mortgage, a stable",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 107.81,
+     "dai": 0.82,
+     "pct": 12.4,
+     "chu_truoc": "currently believes I make responsible decisions.",
+     "het_cau_truoc": true,
+     "chu_sau": "Then this will be exciting. So",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2154,
+  "chu_moi_phut_ca_bai": 150.9,
+  "so_cau": 295,
+  "chu_moi_cau_tv": 6.0,
+  "khe_giua_cau_s": [
+   0.34,
+   0.44,
+   0.6,
+   0.85
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.18,
+  "pct_thoi_gian_co_loi": 76.7,
+  "chu_dau_s": 0.0,
+  "cau_dau": "This dishwasher boy built a $5 trillion empire from the table of a Denny's Diner.",
+  "sau_chu_cuoi_s": 12.7
+ },
+ "moc_M_tv": -18.5,
+ "ket_M_tv": -25.0,
+ "than_M_tv": -18.9
+}

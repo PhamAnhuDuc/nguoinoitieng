@@ -1,0 +1,94 @@
+{
+ "glk": {
+  "lech": 12,
+  "lech2": 12
+ },
+ "tbell": {
+  "lech": 0
+ },
+ "glass": {
+  "lech": 12,
+  "lech2": 12
+ },
+ "vln": {
+  "lech": 12
+ },
+ "vln_pizz": {
+  "lech": 12
+ },
+ "vln_spic": {
+  "lech": 12
+ },
+ "vln_trem": {
+  "lech": 12
+ },
+ "vla": {
+  "lech": 12
+ },
+ "vla_pizz": {
+  "lech": 12
+ },
+ "vc": {
+  "lech": 12
+ },
+ "vc_pizz": {
+  "lech": 12
+ },
+ "vc_trem": {
+  "lech": 12
+ },
+ "vc_spic": {
+  "lech": 12
+ },
+ "cb": {
+  "lech": 12
+ },
+ "cb_pizz": {
+  "lech": 12
+ },
+ "cb_trem": {
+  "lech": 12
+ },
+ "harp": {
+  "lech": 12
+ },
+ "harp_ct": {
+  "lech": 0
+ },
+ "psal": {
+  "lech": 12
+ },
+ "fl": {
+  "lech": 12
+ },
+ "fl_stac": {
+  "lech": 12
+ },
+ "ob": {
+  "lech": 12
+ },
+ "cl": {
+  "lech": 12
+ },
+ "cl_stac": {
+  "lech": 12
+ },
+ "bn": {
+  "lech": 12
+ },
+ "bn_stac": {
+  "lech": 12
+ },
+ "hn": {
+  "lech": 12
+ },
+ "hn_stac": {
+  "lech": 12
+ },
+ "tba": {
+  "lech": 12
+ },
+ "tba_stac": {
+  "lech": 12
+ }
+}

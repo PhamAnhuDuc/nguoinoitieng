@@ -1,0 +1,403 @@
+{
+ "ma": "KE-WJevx-7c",
+ "ten": "2008",
+ "dai_s": 805.4,
+ "tron": {
+  "I": -16.9,
+  "LRA": 3.8,
+  "dinh": -1.0
+ },
+ "lang": {
+  "-50": {
+   "so": 9,
+   "giua_bai": 7,
+   "giua_moi_phut": 0.52,
+   "ds": [
+    {
+     "t0": 20.52,
+     "dai": 2.74,
+     "pct": 2.5,
+     "chu_truoc": "Why rent when you can own?",
+     "het_cau_truoc": true,
+     "chu_sau": "the upbeat music. It's 2002. America",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 130.6,
+     "dai": 0.72,
+     "pct": 16.2,
+     "chu_truoc": "doubled in value in six months?",
+     "het_cau_truoc": true,
+     "chu_sau": "Even McDonald's part -timers and baristas",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 144.11,
+     "dai": 0.84,
+     "pct": 17.9,
+     "chu_truoc": "got launched straight out the window.",
+     "het_cau_truoc": true,
+     "chu_sau": "Traditional lending standards? Too slow. Risk",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 182.2,
+     "dai": 0.8,
+     "pct": 22.6,
+     "chu_truoc": "Everything. But we're just getting started.",
+     "het_cau_truoc": true,
+     "chu_sau": "2005, buying a house wasn't about",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 415.26,
+     "dai": 0.83,
+     "pct": 51.6,
+     "chu_truoc": "the floor quietly cracked beneath them.",
+     "het_cau_truoc": true,
+     "chu_sau": "first, it was a whisper. A",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 686.04,
+     "dai": 0.51,
+     "pct": 85.2,
+     "chu_truoc": "cook. And guess what? It kinda",
+     "het_cau_truoc": false,
+     "chu_sau": "Markets calmed down. Banks unclenched. The",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 701.16,
+     "dai": 0.71,
+     "pct": 87.1,
+     "chu_truoc": "on smoke. The aftermath was brutal.",
+     "het_cau_truoc": true,
+     "chu_sau": "hit 10%. 8 million jobs. Gone.",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 790.83,
+     "dai": 4.41,
+     "pct": 98.2,
+     "chu_truoc": "harmless. Profitable? Inevitable? Until it isn't.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 804.38,
+     "dai": 1.08,
+     "pct": 99.9,
+     "chu_truoc": "harmless. Profitable? Inevitable? Until it isn't.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 24,
+   "giua_bai": 21,
+   "giua_moi_phut": 1.56,
+   "ds": [
+    {
+     "t0": 20.12,
+     "dai": 3.14,
+     "pct": 2.5,
+     "chu_truoc": "Why rent when you can own?",
+     "het_cau_truoc": true,
+     "chu_sau": "the upbeat music. It's 2002. America",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 59.34,
+     "dai": 0.7,
+     "pct": 7.4,
+     "chu_truoc": "we make $40 ,000 a year.",
+     "het_cau_truoc": true,
+     "chu_sau": "a problem. Adjustable rate. Balloon payment.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 63.62,
+     "dai": 0.57,
+     "pct": 7.9,
+     "chu_truoc": "Adjustable rate. Balloon payment. Ninja loan.",
+     "het_cau_truoc": true,
+     "chu_sau": "what's a ninja loan? No income,",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 77.52,
+     "dai": 0.52,
+     "pct": 9.6,
+     "chu_truoc": "walls. It was the American dream.",
+     "het_cau_truoc": true,
+     "chu_sau": "meant stability, status, suburban bliss. And",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 89.37,
+     "dai": 0.88,
+     "pct": 11.1,
+     "chu_truoc": "Why rent when you can own?",
+     "het_cau_truoc": true,
+     "chu_sau": "agreed. In fact, They agreed so",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 90.82,
+     "dai": 0.52,
+     "pct": 11.3,
+     "chu_truoc": "when you can own? Banks agreed.",
+     "het_cau_truoc": true,
+     "chu_sau": "fact, They agreed so hard they",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 110.11,
+     "dai": 0.56,
+     "pct": 13.7,
+     "chu_truoc": "even is? Bad credit? No credit?",
+     "het_cau_truoc": true,
+     "chu_sau": "in a van? You, sir, qualify",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 130.58,
+     "dai": 0.74,
+     "pct": 16.2,
+     "chu_truoc": "doubled in value in six months?",
+     "het_cau_truoc": true,
+     "chu_sau": "Even McDonald's part -timers and baristas",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 144.01,
+     "dai": 0.94,
+     "pct": 17.9,
+     "chu_truoc": "got launched straight out the window.",
+     "het_cau_truoc": true,
+     "chu_sau": "Traditional lending standards? Too slow. Risk",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 181.77,
+     "dai": 1.24,
+     "pct": 22.6,
+     "chu_truoc": "Everything. But we're just getting started.",
+     "het_cau_truoc": true,
+     "chu_sau": "2005, buying a house wasn't about",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 210.83,
+     "dai": 0.52,
+     "pct": 26.2,
+     "chu_truoc": "penthouse in Miami. This wasn't investing.",
+     "het_cau_truoc": true,
+     "chu_sau": "was a national obsession. Buy, flip,",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 268.75,
+     "dai": 0.51,
+     "pct": 33.4,
+     "chu_truoc": "they don't put on the brochure.",
+     "het_cau_truoc": true,
+     "chu_sau": "ratings agencies were getting paid by",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 414.51,
+     "dai": 0.67,
+     "pct": 51.5,
+     "chu_truoc": "the floor quietly cracked beneath them.",
+     "het_cau_truoc": true,
+     "chu_sau": "At first, it was a whisper.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 415.22,
+     "dai": 0.89,
+     "pct": 51.6,
+     "chu_truoc": "the floor quietly cracked beneath them.",
+     "het_cau_truoc": true,
+     "chu_sau": "first, it was a whisper. A",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 587.34,
+     "dai": 0.53,
+     "pct": 72.9,
+     "chu_truoc": "The Great Recession had officially begun.",
+     "het_cau_truoc": true,
+     "chu_sau": "The U .S. government had one",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 685.95,
+     "dai": 0.61,
+     "pct": 85.2,
+     "chu_truoc": "cook. And guess what? It kinda",
+     "het_cau_truoc": false,
+     "chu_sau": "Markets calmed down. Banks unclenched. The",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 701.15,
+     "dai": 0.72,
+     "pct": 87.1,
+     "chu_truoc": "on smoke. The aftermath was brutal.",
+     "het_cau_truoc": true,
+     "chu_sau": "hit 10%. 8 million jobs. Gone.",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 718.43,
+     "dai": 0.82,
+     "pct": 89.2,
+     "chu_truoc": "were worth. And people were pissed.",
+     "het_cau_truoc": true,
+     "chu_sau": "Street bonuses are back. I just",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 760.88,
+     "dai": 0.51,
+     "pct": 94.5,
+     "chu_truoc": "Wall Street CEO went to jail.",
+     "het_cau_truoc": true,
+     "chu_sau": "handcuffs. No perp walks. Just golden",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 768.35,
+     "dai": 0.63,
+     "pct": 95.4,
+     "chu_truoc": "retirements. The system survived. But trust",
+     "het_cau_truoc": false,
+     "chu_sau": "to the ground. A generation grew",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 779.31,
+     "dai": 0.52,
+     "pct": 96.8,
+     "chu_truoc": "Because if 2008 taught us anything,",
+     "het_cau_truoc": false,
+     "chu_sau": "that the next crisis doesn't look",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 788.67,
+     "dai": 0.6,
+     "pct": 97.9,
+     "chu_truoc": "harmless. Profitable? Inevitable? Until it isn't.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 789.51,
+     "dai": 5.73,
+     "pct": 98.0,
+     "chu_truoc": "harmless. Profitable? Inevitable? Until it isn't.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 804.09,
+     "dai": 1.36,
+     "pct": 99.8,
+     "chu_truoc": "harmless. Profitable? Inevitable? Until it isn't.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 1883,
+  "chu_moi_phut_ca_bai": 143.3,
+  "so_cau": 314,
+  "chu_moi_cau_tv": 5.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.44,
+   0.64,
+   0.95
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 6.78,
+  "pct_thoi_gian_co_loi": 73.6,
+  "chu_dau_s": 0.0,
+  "cau_dau": "September 2008.",
+  "sau_chu_cuoi_s": 17.0
+ },
+ "moc_M_tv": -18.1,
+ "ket_M_tv": -33.2,
+ "than_M_tv": -17.9
+}

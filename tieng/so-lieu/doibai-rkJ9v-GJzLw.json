@@ -1,0 +1,291 @@
+{
+ "ma": "rkJ9v-GJzLw",
+ "ten": "Jobs",
+ "so": 28,
+ "moi_phut": 1.31,
+ "doan_dai_tv_s": 38.0,
+ "pct_roi_khe_cau": 28.6,
+ "doi_muc_tuyet_doi_tv_db": 5.9,
+ "ds": [
+  {
+   "t": 16.0,
+   "do_doi": 0.0068,
+   "nen_truoc_sau_db": [
+    -46.1,
+    -54.5
+   ],
+   "giua_cau": true,
+   "cau": "So how does a guy who can't build anything end up running the most valuable company on earth?"
+  },
+  {
+   "t": 54.0,
+   "do_doi": 0.0043,
+   "nen_truoc_sau_db": [
+    -45.1,
+    -49.2
+   ],
+   "giua_cau": true,
+   "cau": "Radios, engines, machines, anything that could be taken apart and hopefully put back together withou"
+  },
+  {
+   "t": 184.0,
+   "do_doi": 0.0105,
+   "nen_truoc_sau_db": [
+    -54.0,
+    -38.8
+   ],
+   "giua_cau": true,
+   "cau": "Waz wouldn't learn the truth for a decade and continue working with him."
+  },
+  {
+   "t": 205.5,
+   "do_doi": 0.0048,
+   "nen_truoc_sau_db": [
+    -39.6,
+    -36.5
+   ],
+   "giua_cau": true,
+   "cau": "It all started at the Homebrew Computer Club, where Waz and Jobs were regulars."
+  },
+  {
+   "t": 223.0,
+   "do_doi": 0.0095,
+   "nen_truoc_sau_db": [
+    -37.0,
+    -41.8
+   ],
+   "giua_cau": true,
+   "cau": "This is a product, and we're going to sell it."
+  },
+  {
+   "t": 273.5,
+   "do_doi": 0.0049,
+   "nen_truoc_sau_db": [
+    -56.5,
+    -52.1
+   ],
+   "giua_cau": true,
+   "cau": "I canceled plans, forgot my best friend's birthday, and lay awake replaying conversations from three"
+  },
+  {
+   "t": 291.5,
+   "do_doi": 0.0064,
+   "nen_truoc_sau_db": [
+    -50.7,
+    -40.9
+   ],
+   "giua_cau": true,
+   "cau": "Back then, even talking felt like too much."
+  },
+  {
+   "t": 356.5,
+   "do_doi": 0.0076,
+   "nen_truoc_sau_db": [
+    -40.2,
+    -57.4
+   ],
+   "giua_cau": false,
+   "cau": "Nobody cares what it looks like."
+  },
+  {
+   "t": 384.0,
+   "do_doi": 0.0053,
+   "nen_truoc_sau_db": [
+    -55.0,
+    -47.3
+   ],
+   "giua_cau": true,
+   "cau": "If the Apple I was a circuit board for hobbyists, the Apple II was a finished, beautiful machine you"
+  },
+  {
+   "t": 431.5,
+   "do_doi": 0.0047,
+   "nen_truoc_sau_db": [
+    -49.4,
+    -52.7
+   ],
+   "giua_cau": true,
+   "cau": "Most people would cash out here, take a vacation, pop some champagne, but Jobs was restless."
+  },
+  {
+   "t": 468.0,
+   "do_doi": 0.0058,
+   "nen_truoc_sau_db": [
+    -55.6,
+    -45.4
+   ],
+   "giua_cau": true,
+   "cau": "They had invented the future and had absolutely no idea what they were sitting on."
+  },
+  {
+   "t": 597.0,
+   "do_doi": 0.0071,
+   "nen_truoc_sau_db": [
+    -54.1,
+    -46.0
+   ],
+   "giua_cau": true,
+   "cau": "And if that's not bad enough, there was another hard -to -swallow pill."
+  },
+  {
+   "t": 638.5,
+   "do_doi": 0.0045,
+   "nen_truoc_sau_db": [
+    -44.8,
+    -46.0
+   ],
+   "giua_cau": false,
+   "cau": "Next."
+  },
+  {
+   "t": 703.5,
+   "do_doi": 0.006,
+   "nen_truoc_sau_db": [
+    -55.9,
+    -54.8
+   ],
+   "giua_cau": true,
+   "cau": "The short films were brilliant, but paid exactly zero bills."
+  },
+  {
+   "t": 716.5,
+   "do_doi": 0.0053,
+   "nen_truoc_sau_db": [
+    -56.6,
+    -48.0
+   ],
+   "giua_cau": true,
+   "cau": "Over the course of a decade, he sank more than $50 million of his own fortune into Pixar."
+  },
+  {
+   "t": 782.0,
+   "do_doi": 0.0063,
+   "nen_truoc_sau_db": [
+    -40.8,
+    -38.1
+   ],
+   "giua_cau": true,
+   "cau": "Meanwhile, back at Apple, things had gone from bad to apocalyptic."
+  },
+  {
+   "t": 832.5,
+   "do_doi": 0.0063,
+   "nen_truoc_sau_db": [
+    -39.7,
+    -47.8
+   ],
+   "giua_cau": true,
+   "cau": "slashed Apple's product line from 70 computers to only four."
+  },
+  {
+   "t": 873.5,
+   "do_doi": 0.005,
+   "nen_truoc_sau_db": [
+    -48.6,
+    -55.6
+   ],
+   "giua_cau": false,
+   "cau": "What color is that?"
+  },
+  {
+   "t": 919.5,
+   "do_doi": 0.0052,
+   "nen_truoc_sau_db": [
+    -54.0,
+    -44.4
+   ],
+   "giua_cau": false,
+   "cau": "Apple was unmistakably back."
+  },
+  {
+   "t": 944.5,
+   "do_doi": 0.0068,
+   "nen_truoc_sau_db": [
+    -49.9,
+    -52.3
+   ],
+   "giua_cau": true,
+   "cau": "Jobs looked at this chaos and saw something nobody else could."
+  },
+  {
+   "t": 978.5,
+   "do_doi": 0.0069,
+   "nen_truoc_sau_db": [
+    -54.9,
+    -47.7
+   ],
+   "giua_cau": true,
+   "cau": "But 3 ,000 miles away, in a hospital room, a routine kidney stone scan found something else."
+  },
+  {
+   "t": 993.5,
+   "do_doi": 0.0059,
+   "nen_truoc_sau_db": [
+    -47.5,
+    -48.9
+   ],
+   "giua_cau": true,
+   "cau": "For nine months, while Apple's golden goose kept laying eggs, the man behind it quietly tried to neg"
+  },
+  {
+   "t": 1019.0,
+   "do_doi": 0.0049,
+   "nen_truoc_sau_db": [
+    -55.9,
+    -47.8
+   ],
+   "giua_cau": false,
+   "cau": "How do they sound?"
+  },
+  {
+   "t": 1109.5,
+   "do_doi": 0.0064,
+   "nen_truoc_sau_db": [
+    -54.7,
+    -51.0
+   ],
+   "giua_cau": false,
+   "cau": "Jobs understood that the iPhone was a revolution and said, When we walk off that stage, every phone "
+  },
+  {
+   "t": 1158.5,
+   "do_doi": 0.0129,
+   "nen_truoc_sau_db": [
+    -45.2,
+    -45.8
+   ],
+   "giua_cau": true,
+   "cau": "In 2007, Nokia controlled half the entire global phone market."
+  },
+  {
+   "t": 1233.5,
+   "do_doi": 0.0061,
+   "nen_truoc_sau_db": [
+    -52.7,
+    -50.9
+   ],
+   "giua_cau": true,
+   "cau": "And yet death is the destination we all share."
+  },
+  {
+   "t": 1257.5,
+   "do_doi": 0.005,
+   "nen_truoc_sau_db": [
+    -56.6,
+    -53.4
+   ],
+   "giua_cau": false,
+   "cau": "Every industry he touched, computers, music, film, phones, he left unrecognizable, and then he ran o"
+  },
+  {
+   "t": 1275.0,
+   "do_doi": 0.0206,
+   "nen_truoc_sau_db": [
+    -67.5,
+    -38.0
+   ],
+   "giua_cau": false,
+   "cau": "As he himself once said, stay hungry, stay foolish."
+  }
+ ]
+}

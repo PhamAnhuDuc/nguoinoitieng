@@ -1,0 +1,73 @@
+{
+ "ma": "1GowFTjbUnk",
+ "ten": "NVIDIA",
+ "ung_vien": 1388,
+ "so_cum": 1,
+ "tieng_lap_tong": 15,
+ "tieng_lap_moi_phut": 1.04,
+ "cum": [
+  {
+   "so_lan": 15,
+   "moi_phut": 1.04,
+   "t": [
+    129.88,
+    296.92,
+    298.58,
+    301.15,
+    306.25,
+    454.18,
+    549.82,
+    566.51,
+    568.42,
+    641.91,
+    642.65,
+    644.09,
+    645.12,
+    645.89,
+    777.18
+   ],
+   "dai_s": 0.024,
+   "tam_pho_hz": 965,
+   "dinh_so_giong_p50": -1.4,
+   "pct_luc_noi": 60.0,
+   "khop": {
+    "bat": {
+     "pct": 6.7,
+     "ngau_nhien": 7.5,
+     "lech_hinh_p25_p50_p75": [
+      -4.2,
+      -2.4,
+      0.3
+     ]
+    },
+    "cat": {
+     "pct": 20.0,
+     "ngau_nhien": 5.7,
+     "lech_hinh_p25_p50_p75": [
+      2.4,
+      2.4,
+      2.4
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.228
+    ],
+    [
+     "Drip",
+     0.02
+    ],
+    [
+     "Speech",
+     0.012
+    ],
+    [
+     "Music for children",
+     0.008
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,306 @@
+{
+ "ma": "AKrjI9m6fpk",
+ "ten": "Epstein",
+ "dai_s": 752.4,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   5.2,
+   15.5,
+   26.7
+  ],
+  "pct_day_le15": 47.7,
+  "pct_mong_ge25": 15.3,
+  "pct_rat_mong_ge35": 0.0,
+  "theo_doan": {
+   "0-10": 10.6,
+   "10-55": 13.6,
+   "55-85": 16.7,
+   "85-100": 19.1
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -0.9,
+   1.3,
+   5.1
+  ],
+  "so_khe": 67,
+  "tuong_quan_giong_nen": -0.08
+ },
+ "nen_co_mat_pct": 91.8,
+ "nen_tat_duoi_loi": {
+  "so": 0,
+  "moi_phut": 0.0,
+  "ds": []
+ },
+ "sfx": {
+  "ung_vien": 534,
+  "bo_vi_nhip_nhac": 14,
+  "so": 520,
+  "moi_phut": 41.5,
+  "dai_moi_phut": {
+   "<0.15": 21.0,
+   "0.15-0.6": 19.1,
+   "0.6-1.5": 1.0,
+   ">=1.5": 0.4
+  },
+  "dai_p50": 0.14,
+  "dinh_so_giong_p10_p50_p90": [
+   -12.3,
+   -1.7,
+   7.0
+  ],
+  "tren_san_p50": 11.5,
+  "pct_luc_noi": 75.4,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.7,
+   1.7
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 36.7,
+   "10-55": 45.2,
+   "55-85": 37.5,
+   "85-100": 41.5
+  },
+  "moc_0_30_moi_phut": 50.0,
+  "bat": {
+   "so_bat": 348,
+   "bat_moi_phut": 27.8,
+   "pct_bat_co_tieng": 23.9,
+   "ngau_nhien": 17.9,
+   "lech_hinh_p25_p50_p75": [
+    -1.8,
+    0.0,
+    2.7
+   ],
+   "pct_tieng_co_bat": 17.9,
+   "pct_tieng_co_bat_ngau_nhien": 13.2,
+   "hist_lech_hinh_-10_10": [
+    5,
+    3,
+    3,
+    4,
+    6,
+    12,
+    7,
+    13,
+    14,
+    15,
+    8,
+    8,
+    6,
+    11,
+    16,
+    12,
+    8,
+    4,
+    9,
+    6,
+    3
+   ]
+  },
+  "cat": {
+   "so_cat": 179,
+   "pct_cat_co_tieng_120ms": 24.6,
+   "ngau_nhien": 17.2
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    35
+   ],
+   [
+    "Plop",
+    19
+   ],
+   [
+    "Marimba, xylophone",
+    13
+   ],
+   [
+    "Percussion",
+    13
+   ],
+   [
+    "Timpani",
+    12
+   ],
+   [
+    "Singing bowl",
+    10
+   ],
+   [
+    "Chirp tone",
+    10
+   ],
+   [
+    "Bowed string instrument",
+    9
+   ],
+   [
+    "Guitar",
+    9
+   ],
+   [
+    "Thunk",
+    8
+   ],
+   [
+    "Vibraphone",
+    6
+   ],
+   [
+    "Drum",
+    4
+   ],
+   [
+    "Police car (siren)",
+    3
+   ],
+   [
+    "Cello",
+    3
+   ],
+   [
+    "Drip",
+    3
+   ],
+   [
+    "Chink, clink",
+    2
+   ],
+   [
+    "Double bass",
+    2
+   ],
+   [
+    "Computer keyboard",
+    2
+   ],
+   [
+    "Typing",
+    2
+   ],
+   [
+    "Drum kit",
+    1
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   204.0,
+   237.5,
+   270.0,
+   407.0,
+   587.5,
+   630.5
+  ],
+  "so_lon": 6,
+  "lon_moi_phut": 0.48,
+  "bai_dai_tv_s": 121.9,
+  "gat": [
+   {
+    "t": 174.5,
+    "z": 6.3,
+    "doi_muc_db": -2.2,
+    "cau": "By the 1990s, he owned properties on three continents."
+   },
+   {
+    "t": 270.0,
+    "z": 6.9,
+    "doi_muc_db": 6.0,
+    "cau": "Start with his closest partner, Ghislaine Maxwell."
+   },
+   {
+    "t": 630.5,
+    "z": 7.1,
+    "doi_muc_db": -4.7,
+    "cau": "Six weeks later, guards found him dead in his cell."
+   }
+  ],
+  "so_gat": 3,
+  "gat_moi_phut": 0.24
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 18.1,
+  "nen_0_1s_dbfs": -37.7,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 14.7,
+  "nen_sau_chu_cuoi_tv_dbfs": -40.9,
+  "giong_tv_dbfs": -21.8,
+  "nhac_het_truoc_cuoi_s": 0.1
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   72.0,
+   103.0,
+   157.0
+  ],
+  "pho_bang_db": [
+   -6.2,
+   -3.7,
+   -6.9,
+   -11.9,
+   -17.1,
+   -17.4,
+   -16.9,
+   -27.8
+  ],
+  "dinh_tren_rms_db": 10.0
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Marimba, xylophone",
+   0.017
+  ],
+  [
+   "Vibraphone",
+   0.013
+  ],
+  [
+   "Percussion",
+   0.011
+  ],
+  [
+   "Singing bowl",
+   0.009
+  ],
+  [
+   "Mallet percussion",
+   0.007
+  ],
+  [
+   "Glockenspiel",
+   0.007
+  ],
+  [
+   "Guitar",
+   0.005
+  ],
+  [
+   "Drum",
+   0.004
+  ],
+  [
+   "Bowed string instrument",
+   0.004
+  ],
+  [
+   "Plucked string instrument",
+   0.003
+  ],
+  [
+   "Drum kit",
+   0.003
+  ],
+  [
+   "Orchestra",
+   0.003
+  ]
+ ],
+ "pct_khung_nhan_music": 82.3
+}

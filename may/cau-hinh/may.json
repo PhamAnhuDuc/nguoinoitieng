@@ -1,0 +1,10 @@
+{
+    "_ghi_may": "ffmpeg / ffprobe để trống = máy tự tìm (PATH, chỗ winget cài, C:\\ffmpeg, C:\\tools\\ffmpeg…). Cài chỗ khác thì ghi đường đầy đủ tới ffmpeg.exe / ffprobe.exe.",
+    "ffmpeg": "",
+    "ffprobe": "",
+    "_ghi_giong": "Giọng mặc định của kiểu (đoạn ví dụ Blockbuster): Brian — giọng mẫu sẵn của ElevenLabs, nam trầm kể chuyện, không nhái ai. Đọc qua GenMax, mô hình eleven_v3, ~0,8–1 credit / ký tự (đo thật: 876 ký tự = 701 credit; 741 ký tự = 667 credit).",
+    "giong_mac_dinh": "nPczCjzI2devNBz1zQrb",
+    "mo_giong": "eleven_v3",
+    "ngon_ngu": "en",
+    "lang_chuong_giay": 1.9
+}

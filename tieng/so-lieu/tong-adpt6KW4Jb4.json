@@ -1,0 +1,69 @@
+{
+ "ma": "adpt6KW4Jb4",
+ "ten": "Margin Call",
+ "dai_s": 824.2,
+ "tron": {
+  "I": -18.0,
+  "LRA": 4.5,
+  "dinh": 0.1
+ },
+ "lang": {
+  "-50": {
+   "so": 0,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": []
+  },
+  "-40": {
+   "so": 2,
+   "giua_bai": 1,
+   "giua_moi_phut": 0.07,
+   "ds": [
+    {
+     "t0": 192.72,
+     "dai": 0.53,
+     "pct": 23.4,
+     "chu_truoc": "half full, my friend. AAA. Next.",
+     "het_cau_truoc": true,
+     "chu_sau": "funds bought them. Retirement accounts bought",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 823.24,
+     "dai": 0.64,
+     "pct": 99.9,
+     "chu_truoc": "speech. Because I need the money.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2089,
+  "chu_moi_phut_ca_bai": 154.3,
+  "so_cau": 281,
+  "chu_moi_cau_tv": 6.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.44,
+   0.6,
+   0.87
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.68,
+  "pct_thoi_gian_co_loi": 77.5,
+  "chu_dau_s": 0.0,
+  "cau_dau": "September 2008, Peter drops a bomb.",
+  "sau_chu_cuoi_s": 11.9
+ },
+ "moc_M_tv": -18.2,
+ "ket_M_tv": -30.8,
+ "than_M_tv": -18.8
+}

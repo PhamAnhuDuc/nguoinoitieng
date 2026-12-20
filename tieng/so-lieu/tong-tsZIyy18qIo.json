@@ -1,0 +1,78 @@
+{
+ "ma": "tsZIyy18qIo",
+ "ten": "JP Morgan",
+ "dai_s": 999.6,
+ "tron": {
+  "I": -17.9,
+  "LRA": 4.1,
+  "dinh": 0.1
+ },
+ "lang": {
+  "-50": {
+   "so": 0,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": []
+  },
+  "-40": {
+   "so": 3,
+   "giua_bai": 1,
+   "giua_moi_phut": 0.06,
+   "ds": [
+    {
+     "t0": 435.85,
+     "dai": 0.53,
+     "pct": 43.6,
+     "chu_truoc": "I want to buy his company.",
+     "het_cau_truoc": true,
+     "chu_sau": "will never sell. Everyone sells, not",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 988.72,
+     "dai": 0.88,
+     "pct": 98.9,
+     "chu_truoc": "you'll be able to see farther.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 998.74,
+     "dai": 0.95,
+     "pct": 99.9,
+     "chu_truoc": "you'll be able to see farther.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2637,
+  "chu_moi_phut_ca_bai": 160.6,
+  "so_cau": 335,
+  "chu_moi_cau_tv": 7.0,
+  "khe_giua_cau_s": [
+   0.34,
+   0.48,
+   0.68,
+   0.9
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 7.14,
+  "pct_thoi_gian_co_loi": 76.2,
+  "chu_dau_s": 0.0,
+  "cau_dau": "This is J .P.",
+  "sau_chu_cuoi_s": 14.5
+ },
+ "moc_M_tv": -18.8,
+ "ket_M_tv": -31.4,
+ "than_M_tv": -18.7
+}

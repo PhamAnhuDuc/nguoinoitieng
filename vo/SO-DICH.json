@@ -1,0 +1,427 @@
+{
+ "_ghi": "Số đích máy soát kiểu kênh mẫu — đo trên 10 video đời mới (02–12/2026, 2.783 cảnh), cùng thước do_nhip.py + do_mau.py. 'dai' = dải min–max giữa 10 video (trung vị từng video). Video mình dựng: đo bằng đúng 2 máy này, nằm ngoài dải = cảnh báo, không tự động là hỏng (đoạn ngắn 60 s dao động hơn video 15 phút). Tạo 2026-12-11.",
+ "nhip": {
+  "canh_tv": {
+   "tv": 3.37,
+   "dai": [
+    2.5,
+    4.43
+   ],
+   "don_vi": "giây, độ dài cảnh trung vị"
+  },
+  "canh_p10_p90_gop": {
+   "p10": 0.61,
+   "p50": 3.17,
+   "p90": 6.83,
+   "ghi": "gộp mọi cảnh; 11,2 % cảnh < 1 s, 5,7 % cảnh > 8 s"
+  },
+  "cat_moi_phut": {
+   "tv": 15.05,
+   "dai": [
+    12.6,
+    21.2
+   ]
+  },
+  "bat_moi_phut": {
+   "tv": 30.75,
+   "dai": [
+    25.5,
+    38.1
+   ],
+   "ghi": "cú bật = đồ hiện, đổi dáng, chữ hiện (sau khi bù máy quay, 0,6–35 % điểm ảnh đổi)"
+  },
+  "cai_moi_kc_tv": {
+   "tv": 0.89,
+   "dai": [
+    0.77,
+    0.97
+   ],
+   "don_vi": "giây giữa 2 cái mới (cắt hoặc bật)"
+  },
+  "cai_moi_kc_p90": {
+   "tv": 2.96,
+   "dai": [
+    2.07,
+    3.55
+   ],
+   "ghi": "không để quá ~3,5 s không có gì mới"
+  }
+ },
+ "may_quay": {
+  "thoi_gian_may_yen": {
+   "tv": 0.23,
+   "dai": [
+    0.03,
+    0.26
+   ],
+   "ghi": "đời cũ 0,35–0,88 — KHÔNG theo đời cũ"
+  },
+  "canh_co_phong": {
+   "tv": 0.6,
+   "dai": [
+    0.5,
+    0.9
+   ],
+   "ghi": "tỉ lệ cảnh có zoom ≥ 0,3 %/s"
+  },
+  "toc_do_zoom_khi_co": {
+   "p25": 0.67,
+   "p50": 1.48,
+   "p90": 9.65,
+   "don_vi": "%/giây; p90 là cú đẩy / kéo nhanh"
+  }
+ },
+ "mau_anh_sang": {
+  "sang": {
+   "tv": 46.2,
+   "dai": [
+    39.1,
+    50.3
+   ],
+   "don_vi": "L Lab 0–100, khung giữa mỗi cảnh"
+  },
+  "tuong_phan": {
+   "tv": 22.6,
+   "dai": [
+    18.7,
+    25.7
+   ]
+  },
+  "vien_giua": {
+   "tv": 0.92,
+   "dai": [
+    0.89,
+    1.0
+   ],
+   "ghi": "< 1 = viền tối hơn giữa; ~31 % cảnh có viền/giữa < 0,8 (tối dồn)"
+  },
+  "canh_toi_vien": {
+   "tv": 0.315,
+   "ghi": "tỉ lệ cảnh viền/giữa < 0,8"
+  },
+  "so_mau": {
+   "tv": 23.5,
+   "dai": [
+    19,
+    46
+   ],
+   "ghi": "màu chiếm ≥ 0,2 % khung; Escobar + NVIDIA Scandal 40–46 (nền đông vật)"
+  },
+  "net": {
+   "tv": 3.28,
+   "dai": [
+    2.58,
+    3.89
+   ],
+   "don_vi": "% điểm ảnh là nét (Canny 80/160)"
+  }
+ },
+ "loi": {
+  "chu_moi_phut": {
+   "tv": 151,
+   "dai": [
+    143,
+    158
+   ]
+  }
+ },
+ "dich_ban_dung": {
+  "_ghi": "Dải ĐẠT cho video mình dựng, đo bằng may/cong-cu/do_sang.py và do_bao_hoa.py (khung giữa mỗi cảnh, 1280×720, bỏ thẻ đen). Hai máy in ĐẠT / TRƯỢT theo các dải này. Lấy từ bản ví dụ đã qua (giám khảo 8/10) + đo kênh mẫu. · v1.3: dải nét, viền/giữa, % trắng, p98 HIỆU CHỈNH bằng chính máy của bộ trên 5 video kênh mẫu đời mới (1GowFT, AKrjI9, H5GYXh, PJ4QiF, tsZIyy; khung giữa mỗi cảnh theo mốc cảnh đã đo, 1280×720, bỏ thẻ đen) — cùng máy, cùng cỡ khung với bản dựng. Số từng video ở mục \"hieu_chinh_v13\".",
+  "sang": {
+   "dai": [
+    40,
+    48
+   ],
+   "don_vi": "L Lab 0–100, trung vị cảnh"
+  },
+  "vien_giua": {
+   "dai": [
+    0.85,
+    0.96
+   ],
+   "ghi": "v1.3 kiểm lại bằng máy của bộ: kênh mẫu 0,90 · 0,90 · 0,94 · 0,95 · 0,94 (trung vị cảnh; viền = 15 % mỗi mép). Giữ dải. Trần tối góc KIEU.tone.vigMax 0,30 để cảnh đêm không kéo viền/giữa xuống quá"
+  },
+  "trang_p98": {
+   "dai": [
+    209,
+    255
+   ],
+   "don_vi": "mức xám 0–255, trung vị cảnh",
+   "ghi": "v1.3: kênh mẫu 254 · 254 · 220 · 215 · 237 → trần 253 → 255"
+  },
+  "pct_khung_co_trang": {
+   "dai": [
+    17,
+    78
+   ],
+   "don_vi": "% cảnh có ≥ 0,5 % điểm ảnh R, G, B ≥ 235",
+   "ghi": "v1.3: kênh mẫu đo bằng máy của bộ 74 · 75 · 62 · 31 · 77 % → nới trần 68 → 78 (bài thử bàn giao 3 trượt ở 70 % là trượt oan). Quá trần: xem HUONG-DAN bước 14"
+  },
+  "pct_canh_toi_vien": {
+   "dai": [
+    15,
+    40
+   ],
+   "don_vi": "% cảnh có viền/giữa < 0,8",
+   "ghi": "v1.3: kênh mẫu đo bằng máy của bộ 33 · 37 · 28 · 28 · 28 % → trần 41 → 38. v1.5.1: nới trần 38 → 40 để không báo trượt bản chủ kênh đã duyệt (John Law 40 %, anh xem 'ổn'; Blockbuster 37 %, Chú Hỏa 25 %) — luật Tab A 12/12: không để máy báo trượt bản anh đã khen. Sát trần thì vẫn nên bỏ bớt VIG_DEM / hạ tối góc ở cảnh không phải đêm"
+  },
+  "bao_hoa": {
+   "dai": [
+    11,
+    31
+   ],
+   "don_vi": "S (HSV) trung vị khung, %, trung vị cảnh",
+   "ghi": "v1.5.1 · MỘT thước (do_bao_hoa.py: khung giữa mỗi cảnh 1280×720, bỏ thẻ đen). Kênh mẫu 5 video đời mới: 1GowFT 16,9 · AKrjI9 11,4 · H5GYXh 11,4 · PJ4QiF 21,0 · tsZIyy 22,8 → khoảng 11,4–22,8 (sàn 11). Bản chủ kênh đã duyệt: Blockbuster y chang 24,7 · John Law 22,9 · Chú Hỏa 30,4 → trần NỚI tới 31 để không báo trượt bản chủ kênh đã duyệt (Chú Hỏa, Blockbuster nằm trên khoảng kênh mẫu). Dải cũ 20–31 (v1.1) lấy từ bản ví dụ, sàn 20 cao hơn cả 3/5 video kênh mẫu"
+  },
+  "am_lanh": {
+   "dai": [
+    -10,
+    17
+   ],
+   "don_vi": "trung bình (R − B) của khung, thang 0–255, trung vị cảnh; dương = ấm"
+  },
+  "may_yen": {
+   "dai": [
+    0.03,
+    0.26
+   ],
+   "ghi": "đoạn 60 s cũng dùng dải này; do_nhip.py tính \"yên\" theo điểm ảnh khung liền nhau gần như không đổi, nên đoạn GIỮ của CAM.ease, CAM.hold và thẻ đen/thẻ chương đều tính là yên · từ v1.3 chỉ để so (thước cũ khung liền nhau không thấy phóng chậm 1–1,6 %/s); chấm theo may_yen_cua_so"
+  },
+  "mat_do_net": {
+   "dai": [
+    6.9,
+    8.3
+   ],
+   "don_vi": "% điểm ảnh là nét, Canny 50/150 trên ảnh 480×270 (thu từ khung 1280×720), trung vị cảnh",
+   "ghi": "v1.3 hiệu chỉnh bằng máy của bộ: kênh mẫu 1GowFT 7,47 · AKrjI9 7,66 · H5GYXh 6,94 · PJ4QiF 8,18 · tsZIyy 8,24. Dải cũ 7,9–9,2 đo bằng thước khác (của giám khảo) nên không so được với số máy này. Cờ NỀN MỎNG từng cảnh vẫn < 5,5"
+  },
+  "xam_trung_tinh": {
+   "toi_da": 25,
+   "don_vi": "% điểm ảnh S < 12 % và sáng vừa (bỏ nét đen, trắng), từng cảnh"
+  },
+  "canh_dai_toi_da": {
+   "giay": 5,
+   "ghi": "cảnh > 5 s phải cắt, hoặc có ≥ 2 cú bật / 1 cú đẩy máy (danh sách kiểm K11)"
+  },
+  "bat_nguong": {
+   "gia_tri": 0.006,
+   "ghi": "do_nhip.py chỉ đếm 1 cú bật khi ≥ 0,6 % điểm ảnh đổi (sau khi bù máy quay): vật nhỏ hơn không được đếm — cú bật phải đủ to (đồ hiện, đổi dáng cả người, chữ to)"
+  },
+  "canh_le": {
+   "_ghi": "Ngưỡng CẢNH LẺ (do_bao_hoa.py đánh dấu ⚠): rộng hơn dải trung vị cả đoạn. Đặt để bắt cảnh lệch xa (bài thử Seward: S01, S17 lạnh xám; S10, S11, S15 ấm quá) mà không báo nhầm bản ví dụ đã qua. Cờ lạnh / rực / nền mỏng được miễn khi khung kênh mẫu cùng loại cũng vậy (bản đồ biển, biểu đồ nền tối); ấm quá không miễn.",
+   "am_lanh": [
+    -18,
+    40
+   ],
+   "xam_lanh": {
+    "xam_tren": 25,
+    "am_duoi": 0
+   },
+   "xam_toi_da": 45,
+   "bao_hoa_toi_da": 48,
+   "net_toi_thieu": 5.5
+  },
+  "may_yen_cua_so": {
+   "dai": [
+    0.03,
+    0.35
+   ],
+   "ghi": "v1.3 · THƯỚC CHẤM của do_nhip.py: so khung cách nhau 0,5 s trong từng cảnh (thấy được phóng chậm 1–1,8 %/s). Đo trên 5 video kênh mẫu đời mới bằng đúng thước này: 1GowFT 0,29 · AKrjI9 0,30 · H5GYXh 0,17 · PJ4QiF 0,13 · tsZIyy 0,26. Dải = khoảng 5 video nới 0,05 (đoạn 60 s dao động hơn video 15 phút): trần 0,35; sàn giữ 0,03 vì đoạn 60 s ít thẻ / ít cảnh giữ. Đo thử: Blockbuster 0,33 · John Law 0,07"
+  },
+  "canh_co_phong_cua_so": {
+   "dai": [
+    0.5,
+    0.92
+   ],
+   "ghi": "v1.3 · tỉ lệ cảnh có phóng ≥ 0,3 %/s theo thước cửa sổ 0,5 s. 5 video kênh mẫu: 1GowFT 0,54 · AKrjI9 0,62 · H5GYXh 0,58 · PJ4QiF 0,87 · tsZIyy 0,62 · dải = khoảng 5 video nới 0,05 (làm tròn): 0,50–0,92. Đo thử: Blockbuster 0,52 · John Law 0,91"
+  }
+ },
+ "mau_nen_mac_dinh": {
+  "_ghi": "Màu nền mặc định theo loại cảnh, lấy từ các cảnh đã qua của bản ví dụ (khung kênh mẫu nguồn trong ngoặc). Đầy đủ: NEN_MAU trong vo/nen.js. Đề mới: vẫn lấy mẫu từ khung cùng loại bằng do_bao_hoa.py --mau, bảng này là điểm xuất phát.",
+  "tuong_kem": {
+   "tuong": "#f0ece1",
+   "go": "#895c45",
+   "kinh": "#c9d8e3",
+   "nguon": "S20 (1GowFT 227.0)"
+  },
+  "tuong_be_van_phong": {
+   "tuong": "#bead97",
+   "khung_cua": "#5a4232",
+   "kinh": "#b8d2e7",
+   "ban": "#5a3f33",
+   "nguon": "S04, S13 (AKrjI9 46.5)"
+  },
+  "tuong_do_gach": {
+   "tuong": "#a54e47",
+   "van": "#88343e",
+   "cot_kem": "#e8d5ba",
+   "nguon": "S06 (1GowFT 108.5)"
+  },
+  "mat_tien_gach": {
+   "tuong": "#8f4a3e",
+   "co": "#737d50",
+   "he": "#7a756b",
+   "nguon": "S02 (AKrjI9 54.0)"
+  },
+  "pho_duong": {
+   "nhua": "#4b4f53",
+   "co": "#6f8550",
+   "troi": "#9cc4c9",
+   "nguon": "S14 (AKrjI9 54.0)"
+  },
+  "phong_hop_dem": {
+   "tuong": "#5b524b",
+   "kinh_dem": "#2f3a4c",
+   "go": "#8a5b43",
+   "nguon": "S03 (1GowFT 502.0)"
+  },
+  "phong_hop_trong": {
+   "tuong": "#9e9282",
+   "san": "#53514c",
+   "go": "#936850",
+   "nguon": "S21 (1GowFT 553.0)"
+  },
+  "cua_hang": {
+   "tuong": "#968e73",
+   "ke": "#344036",
+   "san": "#6f6958",
+   "nguon": "S12 (1GowFT 170.0, PJ4QiF 340)"
+  },
+  "canh_lap_ngay": {
+   "troi": "#cfe2ea",
+   "co": "#777f56",
+   "doi": "#7d876c",
+   "nguon": "S18 (tsZIyy 24.5)"
+  },
+  "ban_do": {
+   "bien": "#1e6466",
+   "bien_nong": "#2c848c",
+   "dat": "#9ad660",
+   "lang_gieng": "#52702c",
+   "ghim": "#c4423b",
+   "nguon": "vo/nen.js banDo (1GowFT 206.5–208.5)"
+  },
+  "ngoai_troi_co": {
+   "troi": "#a7c8d2",
+   "co": "#7f8a59",
+   "co_truoc": "#565e40",
+   "cay": "#707b50",
+   "toi_mep": "#474f37",
+   "nguon": "vo/nen.js nenNgoaiTroiCo (tsZIyy 24.5)"
+  },
+  "ngoai_troi_tuyet": {
+   "troi": "#a6c1cf",
+   "tuyet": "#d6cab2",
+   "tuyet_toi": "#c1b59b",
+   "thong": "#3f5443",
+   "vat_am": "#8a5a3c / đèn #f2cf6a / cờ #c4423b",
+   "nguon": "vo/nen.js nenNgoaiTroiTuyet; tuyết KEM hơi ấm, không trắng tinh, không xám xanh"
+  },
+  "ben_cang": {
+   "nuoc": "#5f8f8c",
+   "nuoc_toi": "#507c7b",
+   "nguon": "vo/nen.js nenBenCang (1GowFT 374.0)"
+  },
+  "tuong_kem_lanh": {
+   "tuong": "#bec7c2",
+   "mep_toi": "#a1aaa5",
+   "san": "#3c454a",
+   "nguon": "eS1zZK 308.0 (f00617): tường (590,60)–(680,380), mép tối (1250,30)–(1280,380), dải sàn tối (560,500)–(1280,560)",
+   "ghi": "v1.3 · tông mát (ấm-lạnh ≈ −4): luôn kèm vật ấm (gỗ, sofa, cây); NEN_MAU.kemLanh trong vo/nen.js"
+  },
+  "tuong_xam_xanh": {
+   "tuong": "#9ca3ab",
+   "san": "#d7d9d6",
+   "cot": "#666a6d",
+   "nguon": "H5GYXh 72.0 (f00145): tường (20,20)–(260,180), sàn sáng (1150,430)–(1280,520), cột (860,0)–(915,280); gần 1GowFT 14.0 tường #a0adb5",
+   "ghi": "v1.3 · tông mát (ấm-lạnh ≈ −15, dễ bị cờ LẠNH): bắt buộc có vật ấm trong cảnh; NEN_MAU.xamXanh"
+  }
+ },
+ "hieu_chinh_v13": {
+  "_ghi": "đo bằng máy của bộ (hàm của do_sang.py + do_bao_hoa.py, khung giữa mỗi cảnh 1280×720, bỏ thẻ đen) và thước cửa sổ 0,5 s của do_nhip.py; trung vị cảnh",
+  "1GowFT": {
+   "sang": 40.4,
+   "vien_giua": 0.91,
+   "p98": 254,
+   "pct_trang": 74,
+   "bao_hoa": 16.9,
+   "am_lanh": 5.4,
+   "xam": 13.2,
+   "net": 7.47,
+   "may_yen_cua_so": 0.29,
+   "co_phong_cua_so": 0.54,
+   "pct_toi_vien": 33
+  },
+  "AKrjI9": {
+   "sang": 45.4,
+   "vien_giua": 0.9,
+   "p98": 254,
+   "pct_trang": 75,
+   "bao_hoa": 11.4,
+   "am_lanh": 2.9,
+   "xam": 15.6,
+   "net": 7.66,
+   "may_yen_cua_so": 0.3,
+   "co_phong_cua_so": 0.62,
+   "pct_toi_vien": 37
+  },
+  "H5GYXh": {
+   "sang": 46.3,
+   "vien_giua": 0.94,
+   "p98": 220,
+   "pct_trang": 62,
+   "bao_hoa": 11.4,
+   "am_lanh": 1.6,
+   "xam": 21.5,
+   "net": 6.94,
+   "may_yen_cua_so": 0.17,
+   "co_phong_cua_so": 0.58,
+   "pct_toi_vien": 28
+  },
+  "PJ4QiF": {
+   "sang": 48.7,
+   "vien_giua": 0.95,
+   "p98": 215,
+   "pct_trang": 31,
+   "bao_hoa": 21.0,
+   "am_lanh": 16.9,
+   "xam": 8.8,
+   "net": 8.18,
+   "may_yen_cua_so": 0.13,
+   "co_phong_cua_so": 0.87,
+   "pct_toi_vien": 28
+  },
+  "tsZIyy": {
+   "sang": 44.1,
+   "vien_giua": 0.94,
+   "p98": 237,
+   "pct_trang": 77,
+   "bao_hoa": 22.8,
+   "am_lanh": 9.8,
+   "xam": 6.8,
+   "net": 8.24,
+   "may_yen_cua_so": 0.26,
+   "co_phong_cua_so": 0.62,
+   "pct_toi_vien": 28
+  },
+  "chua_doi": "v1.5.1: đã đổi dải bão hoà thành 11–31 (kênh mẫu 11,4–22,8, nới trần phủ bản đã duyệt Chú Hỏa 30,4). Xem dich_ban_dung.bao_hoa"
+ },
+ "hieu_chinh_v151": {
+  "_ghi": "đo lại 12/12 bằng do_bao_hoa.py trên bản chủ kênh đã duyệt (bản chép canh.json, không sửa thư mục bài)",
+  "blockbuster_y_chang": {
+   "bao_hoa": 24.7,
+   "am_lanh": 16.2,
+   "net": 7.39
+  },
+  "john_law": {
+   "bao_hoa": 22.9,
+   "am_lanh": 15.9,
+   "net": 8.08
+  },
+  "chu_hoa": {
+   "bao_hoa": 30.4,
+   "am_lanh": 13.1,
+   "net": 7.83
+  }
+ }
+}

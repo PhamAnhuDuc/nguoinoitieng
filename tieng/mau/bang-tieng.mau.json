@@ -1,0 +1,186 @@
+{
+ "_ghi": "BẢNG TIẾNG MẪU CHUNG (v1.2) cho 1 đoạn 60 giây: móc → bùm cuối móc → thẻ chương → kể → kết. Mốc cảnh theo vo/vi-du-day-du/canh.json (S05 thẻ đen, S10 thẻ chương). Chép thành <du-an>/tieng/bang-tieng.json rồi đổi mốc, công thức, lời tả theo cảnh của bạn. Cách viết từng ô: tieng/mau/BANG-TIENG.md. Khoá bắt đầu bằng _ là ghi chú, máy bỏ qua. 16 tiếng / 65,7 s = 14,6 / phút (luật ≤ 15): không tiếng cho chữ hiện, nhãn, số chạy, thẻ đen, cú cắt; bùm chỉ 1 lần; bộp 2 lần cho đồ hiện; đoạn kết để nhạc kết làm việc.",
+ "_ev_can": "6 tiếng dưới dùng mốc phụ \"S03.dat\", \"S04.dap\", \"S06.hien\", \"S07.roi\", \"S14.hien\", \"S18.tat\". Mốc phụ khai trong canh.json của cảnh, đơn vị GIÂY CẢ VIDEO (không tính từ đầu cảnh): thử trên bản chép của vo/vi-du-day-du thì thêm vào canh.json  S03 \"ev\": {\"dat\": 6.4} · S04 \"ev\": {\"dap\": 10.9} · S06 \"ev\": {\"hien\": 15.9} · S07 \"ev\": {\"roi\": 18.6} · S14 \"ev\": {\"hien\": 39.2} · S18 \"ev\": {\"tat\": 54.1}, rồi chạy lại shots_json.py.",
+ "tieng": [
+  {"_phan": "MÓC (S01–S09): mở bằng nơi chốn, rồi mỗi vật mới thấy được có 1 tiếng"},
+  {
+   "ten": "nen-pho",
+   "luc": "S01+0.02",
+   "kieu": "nen_pho",
+   "kg": "ngoai",
+   "muc": -23,
+   "dai": 2.4,
+   "ta": "City street ambience, distant traffic rumble, one car passing, people murmuring nearby",
+   "hanh_dong": "khung mở: phố có xe và người",
+   "vi_sao": "lớp nền mở nơi chốn ngay khung đầu (nhạc + nền vào cùng chữ đầu)"
+  },
+  {
+   "ten": "buoc-chan",
+   "luc": "S02+0.05",
+   "kieu": "buoc_chan",
+   "kg": "sanh",
+   "muc": -22,
+   "dai": 2.2,
+   "ta": "Two people in hard shoes walking across a polished stone lobby floor, light echo",
+   "hanh_dong": "nhân vật đi ngang sảnh",
+   "vi_sao": "chân bước thấy rõ, người dịch chuyển thật"
+  },
+  {
+   "ten": "giay-truot",
+   "luc": "S03.dat",
+   "kieu": "giay_truot",
+   "kg": "phong",
+   "muc": -18,
+   "dai": 0.8,
+   "ta": "A sheet of paper sliding across a wooden desk and stopping",
+   "hanh_dong": "tờ hồ sơ trượt vào bàn",
+   "vi_sao": "vật mới vào khung, mốc phụ đặt đúng khung tờ giấy dừng"
+  },
+  {
+   "ten": "dap-xuong",
+   "luc": "S04.dap",
+   "kieu": "dap_xuong",
+   "kg": "phong",
+   "muc": -18,
+   "dai": 0.8,
+   "ta": "A rubber stamp thumping hard onto a paper document on a desk",
+   "hanh_dong": "con dấu đập xuống tờ giấy",
+   "vi_sao": "vật chạm giấy, chốt ý của câu"
+  },
+  {
+   "ten": "bop-1",
+   "luc": "S06.hien",
+   "kieu": "bop",
+   "kg": "kho",
+   "muc": -14,
+   "dai": 0.12,
+   "ta": "Short soft cartoon pop",
+   "hanh_dong": "đồ chính bật ra (biểu đồ / ảnh / con số lớn)",
+   "vi_sao": "T4: bộp riêng của kiểu ở hình đầu tiên đồ hiện (lần 1 / 2)"
+  },
+  {
+   "ten": "xu-roi",
+   "luc": "S07.roi",
+   "kieu": "kim_loai_roi",
+   "kg": "phong",
+   "muc": -18,
+   "dai": 1.0,
+   "ta": "A single metal coin dropping onto a wooden table, small ringing bounce",
+   "hanh_dong": "đồng xu rơi xuống bàn",
+   "vi_sao": "vật mới chạm mặt bàn đúng khung, kim loại"
+  },
+  {
+   "ten": "to-bao",
+   "luc": "S08+0.1",
+   "kieu": "vut_vao",
+   "kg": "phong",
+   "muc": -18,
+   "dai": 1.2,
+   "ta": "A newspaper spinning in with a whoosh, paper rustle, then slapping down on a desk",
+   "hanh_dong": "tờ báo xoay vào khung rồi nằm xuống",
+   "vi_sao": "vật mới vào khung"
+  },
+  {"_phan": "BÙM CUỐI MÓC + THẺ CHƯƠNG (S10): chỉ 1 tiếng bùm, máy nhạc im suốt thẻ"},
+  {
+   "ten": "bum",
+   "luc": "S10",
+   "kieu": "bum",
+   "kg": "rong",
+   "muc": -8,
+   "dai": 2.5,
+   "ta": "Deep cinematic boom impact with a long dark tail, trailer hit",
+   "hanh_dong": "hết móc, vào thẻ chương",
+   "vi_sao": "T2: bùm ngay sau câu chốt móc, rồi bài nhạc mới"
+  },
+  {"_phan": "KỂ (S11–S19): mỗi nơi mới 1 lớp nền, mỗi hành động có tiếng 1 tiếng"},
+  {
+   "ten": "gio",
+   "luc": "S11+0.02",
+   "kieu": "gio",
+   "kg": "ngoai",
+   "muc": -24,
+   "dai": 2.6,
+   "ta": "Cold wind blowing across an open snowy plain, gusts rising and falling",
+   "hanh_dong": "nơi mới: đồng trống lộng gió",
+   "vi_sao": "lớp nền nơi mới"
+  },
+  {
+   "ten": "buoc-tuyet",
+   "luc": "S12+0.1",
+   "kieu": "buoc_tuyet",
+   "kg": "ngoai",
+   "muc": -20,
+   "dai": 2.5,
+   "ta": "Slow footsteps crunching in deep fresh snow",
+   "hanh_dong": "người bước trên tuyết",
+   "vi_sao": "chân bước thấy rõ, chất nền khác (tuyết)"
+  },
+  {
+   "ten": "xe-keo",
+   "luc": "S13+0.05",
+   "kieu": "banh_go",
+   "kg": "ngoai",
+   "muc": -21,
+   "dai": 3.0,
+   "ta": "An old wooden cart rolling on a dirt road, wheels creaking, wooden bumps",
+   "hanh_dong": "xe kéo bánh gỗ lăn ngang khung",
+   "vi_sao": "vật lớn chuyển động suốt cảnh"
+  },
+  {
+   "ten": "bop-2",
+   "luc": "S14.hien",
+   "kieu": "bop_cao",
+   "kg": "kho",
+   "muc": -14,
+   "dai": 0.12,
+   "ta": "Short bright cartoon pop",
+   "hanh_dong": "bản đồ / con số chính hiện",
+   "vi_sao": "T4: biến thể bộp cao cho đồ hiện (lần 2 / 2)"
+  },
+  {
+   "ten": "song-nuoc",
+   "luc": "S15+0.05",
+   "kieu": "song_nuoc",
+   "kg": "ngoai",
+   "muc": -23,
+   "dai": 4.0,
+   "ta": "Gentle waves lapping against a wooden dock, water washing back",
+   "hanh_dong": "nơi mới: bến nước",
+   "vi_sao": "lớp nền nơi mới"
+  },
+  {
+   "ten": "dam-dong-xa",
+   "luc": "S16+0.05",
+   "kieu": "dam_dong_xa",
+   "kg": "rong",
+   "muc": -23,
+   "dai": 2.4,
+   "ta": "A large crowd murmuring in the distance at an outdoor harbor, indistinct voices",
+   "hanh_dong": "đám đông ở bến, nhìn từ xa",
+   "vi_sao": "lớp nền: nhiều người, ở xa"
+  },
+  {
+   "ten": "buoc-soi",
+   "luc": "S17+0.1",
+   "kieu": "buoc_soi",
+   "kg": "ngoai",
+   "muc": -21,
+   "dai": 2.0,
+   "ta": "Footsteps walking on a gravel path, small stones crunching",
+   "hanh_dong": "người bước trên đường sỏi",
+   "vi_sao": "chân bước thấy rõ, chất nền khác (sỏi)"
+  },
+  {
+   "ten": "tat-den",
+   "luc": "S18.tat",
+   "kieu": "tat_dien",
+   "kg": "ngoai",
+   "muc": -18,
+   "dai": 1.2,
+   "ta": "A large neon sign switching off, electrical relay clunk and buzzing fading out",
+   "hanh_dong": "biển hiệu tắt đèn",
+   "vi_sao": "vật đổi trạng thái có tiếng"
+  },
+  {"_phan": "KẾT (S20–S21): câu trích + nhạc kết, không thêm tiếng động"}
+ ]
+}

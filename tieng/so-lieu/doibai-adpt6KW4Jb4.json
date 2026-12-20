@@ -1,0 +1,171 @@
+{
+ "ma": "adpt6KW4Jb4",
+ "ten": "Margin Call",
+ "so": 16,
+ "moi_phut": 1.16,
+ "doan_dai_tv_s": 41.5,
+ "pct_roi_khe_cau": 50.0,
+ "doi_muc_tuyet_doi_tv_db": 9.0,
+ "ds": [
+  {
+   "t": 16.5,
+   "do_doi": 0.0043,
+   "nen_truoc_sau_db": [
+    -42.6,
+    -28.9
+   ],
+   "giua_cau": false,
+   "cau": "This is the story of the greatest financial collapse and how it unravels within 24 hours."
+  },
+  {
+   "t": 75.5,
+   "do_doi": 0.0052,
+   "nen_truoc_sau_db": [
+    -28.4,
+    -39.9
+   ],
+   "giua_cau": true,
+   "cau": "But as Eric packed his desk, a young analyst named Peter Sullivan was waiting outside."
+  },
+  {
+   "t": 118.5,
+   "do_doi": 0.0147,
+   "nen_truoc_sau_db": [
+    -50.5,
+    -24.7
+   ],
+   "giua_cau": false,
+   "cau": "To understand why this tiny USB drive was about to bring down the global economy, you need to unders"
+  },
+  {
+   "t": 244.5,
+   "do_doi": 0.0098,
+   "nen_truoc_sau_db": [
+    -36.0,
+    -26.8
+   ],
+   "giua_cau": false,
+   "cau": "Have you ever Googled yourself and felt exposed?"
+  },
+  {
+   "t": 266.5,
+   "do_doi": 0.0093,
+   "nen_truoc_sau_db": [
+    -30.5,
+    -37.8
+   ],
+   "giua_cau": true,
+   "cau": "I signed up for Incogni in minutes."
+  },
+  {
+   "t": 308.0,
+   "do_doi": 0.0067,
+   "nen_truoc_sau_db": [
+    -37.1,
+    -34.3
+   ],
+   "giua_cau": false,
+   "cau": "Now back to the real finding."
+  },
+  {
+   "t": 347.0,
+   "do_doi": 0.0082,
+   "nen_truoc_sau_db": [
+    -37.8,
+    -29.7
+   ],
+   "giua_cau": false,
+   "cau": "The losses, sitting on the firm's books, had already blown past anything the model thought was possi"
+  },
+  {
+   "t": 403.0,
+   "do_doi": 0.0095,
+   "nen_truoc_sau_db": [
+    -25.4,
+    -27.2
+   ],
+   "giua_cau": true,
+   "cau": "Hadn't been in this building in two years."
+  },
+  {
+   "t": 480.0,
+   "do_doi": 0.0078,
+   "nen_truoc_sau_db": [
+    -27.9,
+    -34.3
+   ],
+   "giua_cau": false,
+   "cau": "So, what you're telling me, Mr."
+  },
+  {
+   "t": 538.0,
+   "do_doi": 0.0092,
+   "nen_truoc_sau_db": [
+    -38.0,
+    -28.5
+   ],
+   "giua_cau": true,
+   "cau": "Then Tool turned to Sarah Robertson, the chief risk officer."
+  },
+  {
+   "t": 575.5,
+   "do_doi": 0.0053,
+   "nen_truoc_sau_db": [
+    -29.9,
+    -41.2
+   ],
+   "giua_cau": false,
+   "cau": "7 .30am."
+  },
+  {
+   "t": 614.5,
+   "do_doi": 0.0104,
+   "nen_truoc_sau_db": [
+    -43.3,
+    -32.1
+   ],
+   "giua_cau": true,
+   "cau": "The traders sit down and pick up their phones."
+  },
+  {
+   "t": 650.0,
+   "do_doi": 0.0067,
+   "nen_truoc_sau_db": [
+    -38.0,
+    -32.4
+   ],
+   "giua_cau": true,
+   "cau": "The buyers start to panic."
+  },
+  {
+   "t": 681.5,
+   "do_doi": 0.0078,
+   "nen_truoc_sau_db": [
+    -36.1,
+    -27.4
+   ],
+   "giua_cau": true,
+   "cau": "Now, Margin Call is a movie."
+  },
+  {
+   "t": 734.0,
+   "do_doi": 0.0085,
+   "nen_truoc_sau_db": [
+    -31.1,
+    -37.9
+   ],
+   "giua_cau": true,
+   "cau": "And back at the firm, the lights were off."
+  },
+  {
+   "t": 816.0,
+   "do_doi": 0.006,
+   "nen_truoc_sau_db": [
+    -44.0,
+    -33.1
+   ],
+   "giua_cau": false,
+   "cau": "Because I need the money."
+  }
+ ]
+}

@@ -1,0 +1,327 @@
+{
+ "ma": "LuEcoqizj0o",
+ "ten": "Depression",
+ "dai_s": 988.8,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   11.2,
+   20.7,
+   30.9
+  ],
+  "pct_day_le15": 22.8,
+  "pct_mong_ge25": 32.2,
+  "pct_rat_mong_ge35": 1.5,
+  "theo_doan": {
+   "0-10": 18.9,
+   "10-55": 22.7,
+   "55-85": 20.1,
+   "85-100": 19.8
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -0.7,
+   1.9,
+   4.2
+  ],
+  "so_khe": 87,
+  "tuong_quan_giong_nen": -0.1
+ },
+ "nen_co_mat_pct": 84.4,
+ "nen_tat_duoi_loi": {
+  "so": 6,
+  "moi_phut": 0.36,
+  "ds": [
+   [
+    76.0,
+    0.8
+   ],
+   [
+    425.8,
+    0.5
+   ],
+   [
+    495.9,
+    0.6
+   ],
+   [
+    498.0,
+    0.8
+   ],
+   [
+    675.6,
+    0.5
+   ],
+   [
+    843.9,
+    0.7
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 525,
+  "bo_vi_nhip_nhac": 13,
+  "so": 512,
+  "moi_phut": 31.1,
+  "dai_moi_phut": {
+   "<0.15": 14.4,
+   "0.15-0.6": 15.5,
+   "0.6-1.5": 0.8,
+   ">=1.5": 0.3
+  },
+  "dai_p50": 0.15,
+  "dinh_so_giong_p10_p50_p90": [
+   -16.2,
+   -6.2,
+   6.1
+  ],
+  "tren_san_p50": 12.2,
+  "pct_luc_noi": 69.5,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.8,
+   1.9
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 55.8,
+   "10-55": 38.3,
+   "55-85": 23.5,
+   "85-100": 8.1
+  },
+  "moc_0_30_moi_phut": 30.0,
+  "bat": {
+   "so_bat": 450,
+   "bat_moi_phut": 27.3,
+   "pct_bat_co_tieng": 18.2,
+   "ngau_nhien": 11.9,
+   "lech_hinh_p25_p50_p75": [
+    -0.6,
+    0.8,
+    2.6
+   ],
+   "pct_tieng_co_bat": 17.2,
+   "pct_tieng_co_bat_ngau_nhien": 11.7,
+   "hist_lech_hinh_-10_10": [
+    2,
+    5,
+    5,
+    14,
+    4,
+    7,
+    10,
+    8,
+    10,
+    10,
+    12,
+    15,
+    15,
+    5,
+    14,
+    8,
+    3,
+    6,
+    4,
+    4,
+    2
+   ]
+  },
+  "cat": {
+   "so_cat": 190,
+   "pct_cat_co_tieng_120ms": 21.1,
+   "ngau_nhien": 11.1
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    12
+   ],
+   [
+    "Animal",
+    10
+   ],
+   [
+    "Timpani",
+    10
+   ],
+   [
+    "Singing bowl",
+    8
+   ],
+   [
+    "Thunk",
+    7
+   ],
+   [
+    "Chirp tone",
+    7
+   ],
+   [
+    "Percussion",
+    5
+   ],
+   [
+    "Typing",
+    5
+   ],
+   [
+    "Plop",
+    4
+   ],
+   [
+    "Drip",
+    4
+   ],
+   [
+    "Chewing, mastication",
+    4
+   ],
+   [
+    "Computer keyboard",
+    4
+   ],
+   [
+    "Brass instrument",
+    3
+   ],
+   [
+    "Cello",
+    3
+   ],
+   [
+    "Bowed string instrument",
+    3
+   ],
+   [
+    "Mechanisms",
+    2
+   ],
+   [
+    "Marimba, xylophone",
+    2
+   ],
+   [
+    "Liquid",
+    2
+   ],
+   [
+    "Sonar",
+    2
+   ],
+   [
+    "Drum",
+    2
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   526.5,
+   765.0
+  ],
+  "so_lon": 2,
+  "lon_moi_phut": 0.12,
+  "bai_dai_tv_s": 238.5,
+  "gat": [
+   {
+    "t": 47.0,
+    "z": 6.3,
+    "doi_muc_db": 7.9,
+    "cau": "The economy is booming."
+   },
+   {
+    "t": 426.5,
+    "z": 6.9,
+    "doi_muc_db": 23.1,
+    "cau": "And yet, amidst the panic, came the denial."
+   },
+   {
+    "t": 765.5,
+    "z": 7.6,
+    "doi_muc_db": 4.7,
+    "cau": "And who, if anyone, could lead them out of the wreckage?"
+   }
+  ],
+  "so_gat": 3,
+  "gat_moi_phut": 0.18
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 11.9,
+  "nen_0_1s_dbfs": -32.2,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 21.1,
+  "nen_sau_chu_cuoi_tv_dbfs": -36.7,
+  "giong_tv_dbfs": -21.4,
+  "nhac_het_truoc_cuoi_s": 0.1
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   67.0,
+   91.0,
+   149.0
+  ],
+  "pho_bang_db": [
+   -5.8,
+   -3.8,
+   -7.3,
+   -11.2,
+   -16.7,
+   -18.1,
+   -16.9,
+   -27.9
+  ],
+  "dinh_tren_rms_db": 10.0
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Brass instrument",
+   0.007
+  ],
+  [
+   "Orchestra",
+   0.007
+  ],
+  [
+   "Percussion",
+   0.006
+  ],
+  [
+   "Marimba, xylophone",
+   0.005
+  ],
+  [
+   "French horn",
+   0.004
+  ],
+  [
+   "Drum",
+   0.004
+  ],
+  [
+   "Drum kit",
+   0.004
+  ],
+  [
+   "Vibraphone",
+   0.003
+  ],
+  [
+   "Bowed string instrument",
+   0.003
+  ],
+  [
+   "Violin, fiddle",
+   0.003
+  ],
+  [
+   "Mallet percussion",
+   0.003
+  ],
+  [
+   "Glockenspiel",
+   0.003
+  ]
+ ],
+ "pct_khung_nhan_music": 74.6
+}

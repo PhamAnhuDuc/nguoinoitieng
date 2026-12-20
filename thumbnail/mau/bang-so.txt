@@ -1,0 +1,37 @@
+| 0 | mới | thường | How Pablo Escobar Actually Built His Drug  | 41.6 | 20.9 | 0.1 | 33.7 | 0.81 | 18.8 |
+| 1 | mới | thường | The $6.3 Billion Binance Hack Explained Li | 17.2 | 57.7 | 2.7 | 19.3 | 1.80 | 53.6 |
+| 2 | mới | THẮNG | NVIDIA Scandal Explained Like You're 5 | 46.4 | 48.2 | 7.8 | 34.9 | 0.65 | 12.1 |
+| 3 | mới | giữa | J.P. Morgan: The Most Powerful Man in Amer | 30.5 | 39.0 | 0.0 | 34.1 | 0.75 | 22.3 |
+| 4 | mới | thường | How Steve Jobs Actually Built Apple | 42.9 | 42.9 | 0.2 | 31.5 | 0.63 | 15.0 |
+| 5 | mới | THẮNG | The Rise of Anthropic Explained Like You'r | 35.4 | 48.3 | 0.0 | 30.5 | 0.53 | 22.1 |
+| 6 | mới | giữa | The First Big Victim of the AI Bubble | 38.2 | 48.8 | 1.3 | 26.9 | 0.74 | 19.0 |
+| 7 | mới | giữa | BYD: The Copycat That Beat Tesla (And How  | 31.1 | 29.1 | 6.2 | 27.0 | 0.53 | 23.8 |
+| 8 | mới | giữa | TSMC Explained Like You're 5 | 39.5 | 39.5 | 0.3 | 24.4 | 0.23 | 21.6 |
+| 9 | mới | THẮNG | Elon Musk: The First Confirmed Trillionair | 59.4 | 30.3 | 0.3 | 33.6 | 0.88 | 11.0 |
+| 10 | mới | thường | Ozempic Explained Like You're 5 | 59.4 | 31.9 | 1.0 | 37.3 | 0.97 | 11.7 |
+| 11 | mới | thường | How Jeffrey Epstein Actually Got So Rich | 46.7 | 49.1 | 5.5 | 34.0 | 0.83 | 12.3 |
+| 12 | mới | THẮNG | NVIDIA Explained Like You're 5 | 31.5 | 46.5 | 2.7 | 28.7 | 0.51 | 15.5 |
+| 13 | mới | thường | The Greatest Slave System Ever Created | 38.9 | 9.0 | 0.0 | 22.6 | 0.72 | 26.0 |
+| 14 | mới | thường | Why The Richest Company in History Went Ba | 50.5 | 34.0 | 3.5 | 26.4 | 0.70 | 4.9 |
+| 15 | mới | thường | The Economic Secret of WW2 | 20.2 | 25.9 | 0.0 | 19.9 | 0.57 | 21.2 |
+| 16 | mới | giữa | Petrodollar Explained Like You're 5 | 28.0 | 34.5 | 3.2 | 29.9 | 0.57 | 28.5 |
+| 17 | mới | thường | Iran War Explained Like You're 5 | 45.8 | 26.3 | 2.7 | 29.4 | 0.47 | 13.0 |
+| 18 | mới | giữa | Margin Call Scandal Explained Like You're  | 39.5 | 26.7 | 0.9 | 34.2 | 0.70 | 19.6 |
+| 19 | mới | giữa | The Worst Time to be Rich as a Human | 42.9 | 38.5 | 0.0 | 34.9 | 0.58 | 13.4 |
+| 20 | mới | THẮNG | Rockefeller: The First Confirmed Billionai | 35.5 | 35.2 | 3.6 | 27.1 | 0.48 | 12.5 |
+| 21 | cũ | thường | Xi Jinping: China’s Most Powerful Leader ( | 48.2 | 47.5 | 9.1 | 29.6 | 0.95 | 6.9 |
+| 22 | cũ | thường | 5000 Years of Gold Explained in 16 Minutes | 60.5 | 45.5 | 1.1 | 36.8 | 1.01 | 4.0 |
+| 23 | cũ | THẮNG | Palantir Technologies Explained Like You’r | 33.1 | 62.0 | 5.2 | 22.7 | 1.13 | 26.8 |
+| 24 | cũ | giữa | The Man Who Built Singapore in One Generat | 45.8 | 32.7 | 0.0 | 31.8 | 0.89 | 13.7 |
+| 25 | cũ | thường | The AI Bubble Explained Like You're 5 | 51.8 | 48.4 | 6.4 | 31.6 | 0.65 | 5.8 |
+| 26 | cũ | giữa | How Jeff Bezos Actually Built Amazon | 27.0 | 66.3 | 0.1 | 20.4 | 0.17 | 19.0 |
+| 27 | cũ | thường | The Dot-Com Bubble Explained Like You're 5 | 24.9 | 10.1 | 1.7 | 11.2 | 0.73 | 21.9 |
+| 28 | cũ | THẮNG | The Wolf of Wall Street Scam Explained Lik | 42.4 | 28.1 | 0.0 | 34.7 | 0.76 | 10.5 |
+| 29 | cũ | giữa | The ENTIRE History of Elizabeth Holmes Exp | 61.1 | 33.2 | 5.5 | 20.7 | 0.73 | 7.1 |
+| 30 | cũ | THẮNG | The Great Depression Explained Like You’re | 29.8 | 20.2 | 4.8 | 31.9 | 0.90 | 15.1 |
+| 31 | cũ | giữa | The $63 BILLION Company That Sold Nothing | 29.1 | 20.4 | 2.6 | 22.5 | 0.49 | 34.2 |
+| 32 | cũ | thường | Bitcoin Explained Like You're 5 | 31.0 | 74.8 | 0.0 | 22.4 | 0.85 | 7.6 |
+| 33 | cũ | thường | The Rise of Paypal Explained Like You're 5 | 17.4 | 80.6 | 0.0 | 16.0 | 0.46 | 35.2 |
+| 34 | cũ | THẮNG | The 2008 Financial Crisis Explained Like Y | 36.6 | 30.0 | 2.2 | 32.7 | 1.13 | 8.8 |
+| 35 | cũ | thường | How One Man Pulled Off a $65 Billion Scam | 23.0 | 8.8 | 2.2 | 16.8 | 0.25 | 45.5 |
+| 36 | cũ | thường | Every Financial Crisis Explained in 10 Min | 76.8 | 29.5 | 5.2 | 29.2 | 1.33 | 9.1 |

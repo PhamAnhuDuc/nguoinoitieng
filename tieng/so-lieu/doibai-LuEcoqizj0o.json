@@ -1,0 +1,241 @@
+{
+ "ma": "LuEcoqizj0o",
+ "ten": "Depression",
+ "so": 23,
+ "moi_phut": 1.4,
+ "doan_dai_tv_s": 34.8,
+ "pct_roi_khe_cau": 43.5,
+ "doi_muc_tuyet_doi_tv_db": 8.0,
+ "ds": [
+  {
+   "t": 19.5,
+   "do_doi": 0.0066,
+   "nen_truoc_sau_db": [
+    -33.5,
+    -25.5
+   ],
+   "giua_cau": false,
+   "cau": "To the party before the fall."
+  },
+  {
+   "t": 38.0,
+   "do_doi": 0.008,
+   "nen_truoc_sau_db": [
+    -27.1,
+    -40.0
+   ],
+   "giua_cau": false,
+   "cau": "New York's skyline shoots up like it's on steroids."
+  },
+  {
+   "t": 80.5,
+   "do_doi": 0.0052,
+   "nen_truoc_sau_db": [
+    -41.5,
+    -43.5
+   ],
+   "giua_cau": true,
+   "cau": "As cities flourish with electricity and luxury, America falls in love with gadgets like radios."
+  },
+  {
+   "t": 168.0,
+   "do_doi": 0.0055,
+   "nen_truoc_sau_db": [
+    -40.3,
+    -29.1
+   ],
+   "giua_cau": false,
+   "cau": "You know things are bad when your barber, your butcher, and your dog all start giving stock tips."
+  },
+  {
+   "t": 246.0,
+   "do_doi": 0.0059,
+   "nen_truoc_sau_db": [
+    -43.8,
+    -44.3
+   ],
+   "giua_cau": false,
+   "cau": "What could possibly go wrong?"
+  },
+  {
+   "t": 293.0,
+   "do_doi": 0.0048,
+   "nen_truoc_sau_db": [
+    -37.7,
+    -41.9
+   ],
+   "giua_cau": true,
+   "cau": "Outside the stock exchange."
+  },
+  {
+   "t": 427.0,
+   "do_doi": 0.0088,
+   "nen_truoc_sau_db": [
+    -51.2,
+    -33.1
+   ],
+   "giua_cau": true,
+   "cau": "And yet, amidst the panic, came the denial."
+  },
+  {
+   "t": 484.0,
+   "do_doi": 0.0045,
+   "nen_truoc_sau_db": [
+    -32.7,
+    -51.2
+   ],
+   "giua_cau": true,
+   "cau": "By 1931, the music was completely gone, the lights were off, the party was over."
+  },
+  {
+   "t": 502.5,
+   "do_doi": 0.0092,
+   "nen_truoc_sau_db": [
+    -52.3,
+    -33.0
+   ],
+   "giua_cau": true,
+   "cau": "Unemployment soared to 25%."
+  },
+  {
+   "t": 527.0,
+   "do_doi": 0.008,
+   "nen_truoc_sau_db": [
+    -34.7,
+    -48.5
+   ],
+   "giua_cau": true,
+   "cau": "Cities sagged under the weight of need."
+  },
+  {
+   "t": 569.0,
+   "do_doi": 0.0067,
+   "nen_truoc_sau_db": [
+    -50.8,
+    -38.8
+   ],
+   "giua_cau": false,
+   "cau": "Marriage rates collapsed."
+  },
+  {
+   "t": 631.5,
+   "do_doi": 0.0052,
+   "nen_truoc_sau_db": [
+    -41.5,
+    -27.9
+   ],
+   "giua_cau": true,
+   "cau": "In Washington, President Hoover tried to hold the center."
+  },
+  {
+   "t": 672.5,
+   "do_doi": 0.0081,
+   "nen_truoc_sau_db": [
+    -28.3,
+    -40.8
+   ],
+   "giua_cau": true,
+   "cau": "And then, something cracked."
+  },
+  {
+   "t": 708.5,
+   "do_doi": 0.007,
+   "nen_truoc_sau_db": [
+    -43.6,
+    -37.3
+   ],
+   "giua_cau": true,
+   "cau": "And for the first time, Americans watched in disbelief."
+  },
+  {
+   "t": 723.5,
+   "do_doi": 0.0081,
+   "nen_truoc_sau_db": [
+    -39.6,
+    -36.9
+   ],
+   "giua_cau": false,
+   "cau": "Crime surged."
+  },
+  {
+   "t": 742.5,
+   "do_doi": 0.0068,
+   "nen_truoc_sau_db": [
+    -39.4,
+    -37.9
+   ],
+   "giua_cau": true,
+   "cau": "Not belief, not optimism, but endurance."
+  },
+  {
+   "t": 766.0,
+   "do_doi": 0.012,
+   "nen_truoc_sau_db": [
+    -39.7,
+    -36.1
+   ],
+   "giua_cau": false,
+   "cau": "By March 1933, Franklin Delano Roosevelt stood at the podium for his inauguration."
+  },
+  {
+   "t": 786.0,
+   "do_doi": 0.0068,
+   "nen_truoc_sau_db": [
+    -39.4,
+    -41.2
+   ],
+   "giua_cau": true,
+   "cau": "Roosevelt didn't wait."
+  },
+  {
+   "t": 819.5,
+   "do_doi": 0.0045,
+   "nen_truoc_sau_db": [
+    -46.6,
+    -41.9
+   ],
+   "giua_cau": true,
+   "cau": "In the Tennessee Valley, FDR launched the TVA."
+  },
+  {
+   "t": 845.0,
+   "do_doi": 0.0116,
+   "nen_truoc_sau_db": [
+    -47.5,
+    -36.4
+   ],
+   "giua_cau": true,
+   "cau": "People dared to imagine a future again."
+  },
+  {
+   "t": 908.5,
+   "do_doi": 0.0095,
+   "nen_truoc_sau_db": [
+    -37.9,
+    -44.7
+   ],
+   "giua_cau": false,
+   "cau": "In the middle of a depression, Americans still dreamed."
+  },
+  {
+   "t": 933.5,
+   "do_doi": 0.0043,
+   "nen_truoc_sau_db": [
+    -39.5,
+    -44.1
+   ],
+   "giua_cau": false,
+   "cau": "The world was shifting again."
+  },
+  {
+   "t": 969.5,
+   "do_doi": 0.0082,
+   "nen_truoc_sau_db": [
+    -40.9,
+    -30.8
+   ],
+   "giua_cau": false,
+   "cau": "And this time, the whole world would feel it."
+  }
+ ]
+}

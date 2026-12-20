@@ -1,0 +1,313 @@
+{
+ "ma": "tsZIyy18qIo",
+ "ten": "JP Morgan",
+ "dai_s": 999.7,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   6.5,
+   16.4,
+   26.5
+  ],
+  "pct_day_le15": 44.2,
+  "pct_mong_ge25": 13.4,
+  "pct_rat_mong_ge35": 0.9,
+  "theo_doan": {
+   "0-10": 16.0,
+   "10-55": 18.8,
+   "55-85": 12.4,
+   "85-100": 15.9
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -1.7,
+   1.5,
+   4.3
+  ],
+  "so_khe": 121,
+  "tuong_quan_giong_nen": -0.09
+ },
+ "nen_co_mat_pct": 90.4,
+ "nen_tat_duoi_loi": {
+  "so": 4,
+  "moi_phut": 0.24,
+  "ds": [
+   [
+    359.2,
+    0.6
+   ],
+   [
+    435.7,
+    0.8
+   ],
+   [
+    438.6,
+    0.9
+   ],
+   [
+    442.1,
+    0.9
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 813,
+  "bo_vi_nhip_nhac": 15,
+  "so": 798,
+  "moi_phut": 47.9,
+  "dai_moi_phut": {
+   "<0.15": 22.1,
+   "0.15-0.6": 24.0,
+   "0.6-1.5": 1.3,
+   ">=1.5": 0.5
+  },
+  "dai_p50": 0.16,
+  "dinh_so_giong_p10_p50_p90": [
+   -12.2,
+   -3.0,
+   6.8
+  ],
+  "tren_san_p50": 12.1,
+  "pct_luc_noi": 72.8,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.6,
+   1.3
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 48.6,
+   "10-55": 61.1,
+   "55-85": 38.0,
+   "85-100": 27.6
+  },
+  "moc_0_30_moi_phut": 34.0,
+  "bat": {
+   "so_bat": 492,
+   "bat_moi_phut": 29.5,
+   "pct_bat_co_tieng": 20.7,
+   "ngau_nhien": 19.9,
+   "lech_hinh_p25_p50_p75": [
+    -1.5,
+    0.0,
+    2.3
+   ],
+   "pct_tieng_co_bat": 14.7,
+   "pct_tieng_co_bat_ngau_nhien": 12.7,
+   "hist_lech_hinh_-10_10": [
+    4,
+    15,
+    13,
+    13,
+    12,
+    11,
+    14,
+    15,
+    18,
+    12,
+    13,
+    13,
+    20,
+    9,
+    14,
+    19,
+    9,
+    11,
+    8,
+    11,
+    5
+   ]
+  },
+  "cat": {
+   "so_cat": 233,
+   "pct_cat_co_tieng_120ms": 21.9,
+   "ngau_nhien": 16.3
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    70
+   ],
+   [
+    "Plop",
+    53
+   ],
+   [
+    "Bowed string instrument",
+    38
+   ],
+   [
+    "Thunk",
+    31
+   ],
+   [
+    "Rowboat, canoe, kayak",
+    28
+   ],
+   [
+    "Marimba, xylophone",
+    20
+   ],
+   [
+    "Cello",
+    19
+   ],
+   [
+    "Percussion",
+    18
+   ],
+   [
+    "Timpani",
+    13
+   ],
+   [
+    "Boat, Water vehicle",
+    12
+   ],
+   [
+    "Shatter",
+    11
+   ],
+   [
+    "Pour",
+    9
+   ],
+   [
+    "Guitar",
+    8
+   ],
+   [
+    "Drum kit",
+    8
+   ],
+   [
+    "Drum",
+    7
+   ],
+   [
+    "Drip",
+    6
+   ],
+   [
+    "Typing",
+    5
+   ],
+   [
+    "Computer keyboard",
+    5
+   ],
+   [
+    "Chink, clink",
+    5
+   ],
+   [
+    "Glass",
+    5
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   21.0,
+   217.0,
+   249.0,
+   281.0,
+   451.5,
+   499.0,
+   524.5,
+   585.0,
+   614.5,
+   655.5,
+   694.0,
+   729.5,
+   767.5,
+   794.5,
+   923.0
+  ],
+  "so_lon": 15,
+  "lon_moi_phut": 0.9,
+  "bai_dai_tv_s": 38.2,
+  "gat": [],
+  "so_gat": 0,
+  "gat_moi_phut": 0.0
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 18.1,
+  "nen_0_1s_dbfs": -37.4,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 14.6,
+  "nen_sau_chu_cuoi_tv_dbfs": -37.4,
+  "giong_tv_dbfs": -21.5,
+  "nhac_het_truoc_cuoi_s": 0.1
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   65.0,
+   99.0,
+   168.0
+  ],
+  "pho_bang_db": [
+   -6.0,
+   -3.7,
+   -7.1,
+   -11.4,
+   -17.1,
+   -18.1,
+   -17.5,
+   -28.3
+  ],
+  "dinh_tren_rms_db": 10.0
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Percussion",
+   0.011
+  ],
+  [
+   "Drum kit",
+   0.009
+  ],
+  [
+   "Bowed string instrument",
+   0.009
+  ],
+  [
+   "Drum",
+   0.009
+  ],
+  [
+   "Marimba, xylophone",
+   0.008
+  ],
+  [
+   "Vibraphone",
+   0.006
+  ],
+  [
+   "Guitar",
+   0.005
+  ],
+  [
+   "Cello",
+   0.005
+  ],
+  [
+   "Bass drum",
+   0.005
+  ],
+  [
+   "Mallet percussion",
+   0.004
+  ],
+  [
+   "Glockenspiel",
+   0.004
+  ],
+  [
+   "Pizzicato",
+   0.004
+  ]
+ ],
+ "pct_khung_nhan_music": 82.4
+}

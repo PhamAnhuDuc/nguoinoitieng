@@ -1,0 +1,52 @@
+{
+ "_ghi": "tờ cảnh ví dụ (1 cảnh S06 của vo/vi-du-day-du)",
+ "ma_video": {
+  "1GowFT": "1GowFTjbUnk",
+  "AKrjI9": "AKrjI9m6fpk",
+  "eS1zZK": "eS1zZKHFzwE",
+  "PJ4QiF": "PJ4QiFvgr6E",
+  "tsZIyy": "tsZIyy18qIo",
+  "H5GYXh": "H5GYXhpE5yI",
+  "rkJ9v-": "rkJ9v-GJzLw",
+  "npoPed": "npoPedEq3hs",
+  "GSkySD": "GSkySDNmjV8",
+  "adpt6K": "adpt6KW4Jb4",
+  "sMH8Wc": "sMH8WchxQR8",
+  "LuEcoq": "LuEcoqizj0o"
+ },
+ "canh": [
+  {
+   "ma": "S06",
+   "t0": 15.15,
+   "t1": 17.7,
+   "mau": [
+    [
+     "PJ4QiF",
+     1.0
+    ],
+    [
+     "1GowFT",
+     202.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    108.5
+   ],
+   "the_den": false
+  }
+ ],
+ "noi": {},
+ "dat_canh": [
+  [
+   "cận 2 người cảnh ngày (S06)",
+   [
+    "1GowFT",
+    108.5
+   ],
+   0,
+   17.2,
+   "mạnh"
+  ]
+ ]
+}

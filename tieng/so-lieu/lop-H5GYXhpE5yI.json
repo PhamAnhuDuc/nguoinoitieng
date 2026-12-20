@@ -1,0 +1,330 @@
+{
+ "ma": "H5GYXhpE5yI",
+ "ten": "Anthropic",
+ "dai_s": 1070.2,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   7.9,
+   16.0,
+   28.0
+  ],
+  "pct_day_le15": 43.6,
+  "pct_mong_ge25": 17.4,
+  "pct_rat_mong_ge35": 0.7,
+  "theo_doan": {
+   "0-10": 14.9,
+   "10-55": 16.7,
+   "55-85": 14.1,
+   "85-100": 18.3
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -1.8,
+   1.1,
+   4.3
+  ],
+  "so_khe": 126,
+  "tuong_quan_giong_nen": -0.07
+ },
+ "nen_co_mat_pct": 88.0,
+ "nen_tat_duoi_loi": {
+  "so": 9,
+  "moi_phut": 0.5,
+  "ds": [
+   [
+    62.1,
+    0.5
+   ],
+   [
+    62.7,
+    0.5
+   ],
+   [
+    143.6,
+    0.6
+   ],
+   [
+    185.4,
+    0.6
+   ],
+   [
+    293.8,
+    0.7
+   ],
+   [
+    326.5,
+    1.4
+   ],
+   [
+    657.5,
+    0.6
+   ],
+   [
+    810.4,
+    0.6
+   ],
+   [
+    836.2,
+    1.0
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 959,
+  "bo_vi_nhip_nhac": 26,
+  "so": 933,
+  "moi_phut": 52.3,
+  "dai_moi_phut": {
+   "<0.15": 18.2,
+   "0.15-0.6": 32.5,
+   "0.6-1.5": 1.2,
+   ">=1.5": 0.4
+  },
+  "dai_p50": 0.19,
+  "dinh_so_giong_p10_p50_p90": [
+   -11.4,
+   -0.9,
+   7.2
+  ],
+  "tren_san_p50": 12.2,
+  "pct_luc_noi": 76.8,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.7,
+   1.3
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 34.8,
+   "10-55": 57.3,
+   "55-85": 57.0,
+   "85-100": 39.6
+  },
+  "moc_0_30_moi_phut": 38.0,
+  "bat": {
+   "so_bat": 567,
+   "bat_moi_phut": 31.8,
+   "pct_bat_co_tieng": 23.8,
+   "ngau_nhien": 22.4,
+   "lech_hinh_p25_p50_p75": [
+    -1.2,
+    0.3,
+    2.9
+   ],
+   "pct_tieng_co_bat": 16.1,
+   "pct_tieng_co_bat_ngau_nhien": 14.1,
+   "hist_lech_hinh_-10_10": [
+    6,
+    8,
+    18,
+    13,
+    18,
+    15,
+    13,
+    17,
+    17,
+    22,
+    16,
+    13,
+    21,
+    12,
+    24,
+    20,
+    16,
+    9,
+    26,
+    9,
+    9
+   ]
+  },
+  "cat": {
+   "so_cat": 372,
+   "pct_cat_co_tieng_120ms": 19.1,
+   "ngau_nhien": 18.5
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    104
+   ],
+   [
+    "Plop",
+    40
+   ],
+   [
+    "Bowed string instrument",
+    15
+   ],
+   [
+    "Vibraphone",
+    15
+   ],
+   [
+    "Brass instrument",
+    14
+   ],
+   [
+    "Percussion",
+    14
+   ],
+   [
+    "Marimba, xylophone",
+    14
+   ],
+   [
+    "Animal",
+    13
+   ],
+   [
+    "Timpani",
+    12
+   ],
+   [
+    "Cello",
+    11
+   ],
+   [
+    "Tuning fork",
+    10
+   ],
+   [
+    "Drum",
+    10
+   ],
+   [
+    "Computer keyboard",
+    9
+   ],
+   [
+    "Typing",
+    9
+   ],
+   [
+    "Double bass",
+    9
+   ],
+   [
+    "French horn",
+    5
+   ],
+   [
+    "Chirp tone",
+    4
+   ],
+   [
+    "Domestic animals, pets",
+    4
+   ],
+   [
+    "Violin, fiddle",
+    3
+   ],
+   [
+    "Singing bowl",
+    3
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   27.0,
+   63.5,
+   116.0,
+   188.0,
+   326.5,
+   414.5,
+   518.0,
+   571.5,
+   597.5,
+   627.0,
+   660.5,
+   875.0
+  ],
+  "so_lon": 12,
+  "lon_moi_phut": 0.67,
+  "bai_dai_tv_s": 53.5,
+  "gat": [],
+  "so_gat": 0,
+  "gat_moi_phut": 0.0
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 14.9,
+  "nen_0_1s_dbfs": -36.8,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 13.4,
+  "nen_sau_chu_cuoi_tv_dbfs": -36.3,
+  "giong_tv_dbfs": -21.8,
+  "nhac_het_truoc_cuoi_s": 0.2
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   66.0,
+   96.0,
+   152.0
+  ],
+  "pho_bang_db": [
+   -5.9,
+   -3.7,
+   -7.2,
+   -11.5,
+   -17.1,
+   -18.0,
+   -17.0,
+   -27.5
+  ],
+  "dinh_tren_rms_db": 10.0
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Percussion",
+   0.009
+  ],
+  [
+   "Marimba, xylophone",
+   0.008
+  ],
+  [
+   "Bowed string instrument",
+   0.006
+  ],
+  [
+   "Vibraphone",
+   0.006
+  ],
+  [
+   "Mallet percussion",
+   0.005
+  ],
+  [
+   "Brass instrument",
+   0.005
+  ],
+  [
+   "Glockenspiel",
+   0.005
+  ],
+  [
+   "Cello",
+   0.004
+  ],
+  [
+   "Singing bowl",
+   0.004
+  ],
+  [
+   "Orchestra",
+   0.004
+  ],
+  [
+   "Drum",
+   0.004
+  ],
+  [
+   "Double bass",
+   0.004
+  ]
+ ],
+ "pct_khung_nhan_music": 72.9
+}

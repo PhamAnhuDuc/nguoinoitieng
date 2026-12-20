@@ -1,0 +1,69 @@
+{
+ "_ghi": "Bảng nhạc đoạn 60 s Blockbuster (L-25) · vòng sửa 1: mốc dời theo câu 0 đọc lại (+1,28 s), mọi đoạn có 'lot' = lớp dây giữ hợp âm liền suốt đoạn (T1: dày liền sát dưới giọng, không thưa ngắt quãng; giám khảo đo bản cũ −20…−39 dB, hụt dưới −40 dB ở giây 5,6). T2 móc kết bằng bùm rồi bài mới · T3 đổi bài ở mốc chuyện · T8 câu trích → nhạc rút → nhạc kết ngắn.",
+ "hat": 23,
+ "nhip_hoa": 4,
+ "ranh_sach": true,
+ "can_giong": true,
+ "doan": [
+  {
+   "tu": 0.0,
+   "den": 26.03,
+   "kieu": "tomo",
+   "cuong": 0.55,
+   "lot": true,
+   "lot_cuong": 0.5,
+   "ghi": "móc: tò mò, gảy dây đi bè 8 + lớp dây liền"
+  },
+  {
+   "tu": 27.78,
+   "den": 42.35,
+   "kieu": "vp",
+   "cuong": 0.5,
+   "lot": true,
+   "lot_cuong": 0.45,
+   "ghi": "chương The Late Fee: văn phòng / tiền phí trễ"
+  },
+  {
+   "tu": 42.35,
+   "den": 49.21,
+   "kieu": "dang",
+   "cuong": 0.55,
+   "ghi": "internet nhanh lên → cửa hàng tắt dần, dâng tới tờ báo"
+  },
+  {
+   "tu": 49.21,
+   "den": 57.6,
+   "kieu": "lanh",
+   "cuong": 0.5,
+   "lot": true,
+   "lot_cuong": 0.45,
+   "ghi": "phá sản, cửa hàng cuối cùng"
+  },
+  {
+   "tu": 57.6,
+   "den": 63.4,
+   "kieu": "lanh",
+   "cuong": 0.35,
+   "lot": true,
+   "lot_cuong": 0.35,
+   "muc": -4,
+   "ghi": "câu trích: nhạc rút mỏng (vẫn liền)"
+  },
+  {
+   "tu": 63.4,
+   "den": 65.72,
+   "kieu": "tomo",
+   "cuong": 0.5,
+   "lot": true,
+   "lot_cuong": 0.4,
+   "ghi": "nhạc kết ngắn"
+  }
+ ],
+ "diem": [
+  {
+   "t": 26.03,
+   "loai": "im",
+   "den": 27.78
+  }
+ ]
+}

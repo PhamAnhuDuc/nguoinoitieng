@@ -1,0 +1,189 @@
+{
+ "ma": "sMH8WchxQR8",
+ "ten": "Rockefeller",
+ "dai_s": 1214.2,
+ "tron": {
+  "I": -18.4,
+  "LRA": 3.7,
+  "dinh": 0.0
+ },
+ "lang": {
+  "-50": {
+   "so": 3,
+   "giua_bai": 2,
+   "giua_moi_phut": 0.1,
+   "ds": [
+    {
+     "t0": 77.09,
+     "dai": 0.61,
+     "pct": 6.3,
+     "chu_truoc": "his own family the same way.",
+     "het_cau_truoc": true,
+     "chu_sau": "cheat my boys every chance I",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 338.43,
+     "dai": 0.51,
+     "pct": 27.9,
+     "chu_truoc": "paraffin wax. He didn't stop there.",
+     "het_cau_truoc": true,
+     "chu_sau": "bought his own forests to make",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1213.71,
+     "dai": 2.04,
+     "pct": 100.0,
+     "chu_truoc": "to the dictates of my conscience.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 10,
+   "giua_bai": 9,
+   "giua_moi_phut": 0.44,
+   "ds": [
+    {
+     "t0": 69.86,
+     "dai": 0.59,
+     "pct": 5.8,
+     "chu_truoc": "their secrets to swindle them later.",
+     "het_cau_truoc": true,
+     "chu_sau": "didn't just want their money. He",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 77.08,
+     "dai": 0.62,
+     "pct": 6.3,
+     "chu_truoc": "his own family the same way.",
+     "het_cau_truoc": true,
+     "chu_sau": "cheat my boys every chance I",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 125.63,
+     "dai": 0.52,
+     "pct": 10.3,
+     "chu_truoc": "a double life for 50 years.",
+     "het_cau_truoc": true,
+     "chu_sau": "abandoned his family, left them penniless,",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 180.5,
+     "dai": 0.68,
+     "pct": 14.9,
+     "chu_truoc": "moment just to keep you sharp.",
+     "het_cau_truoc": true,
+     "chu_sau": "John didn't argue. He took the",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 272.16,
+     "dai": 0.53,
+     "pct": 22.4,
+     "chu_truoc": "was already reaching for his coat,",
+     "het_cau_truoc": false,
+     "chu_sau": "he'd just won. Until... 72 ,500.",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 288.18,
+     "dai": 0.53,
+     "pct": 23.7,
+     "chu_truoc": "threw up his hands. I'm done.",
+     "het_cau_truoc": true,
+     "chu_sau": "business is yours. John D. Rockefeller",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 296.2,
+     "dai": 0.56,
+     "pct": 24.4,
+     "chu_truoc": "of the room, and later said,",
+     "het_cau_truoc": false,
+     "chu_sau": "was the day that determined my",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 338.41,
+     "dai": 0.53,
+     "pct": 27.9,
+     "chu_truoc": "paraffin wax. He didn't stop there.",
+     "het_cau_truoc": true,
+     "chu_sau": "bought his own forests to make",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 679.79,
+     "dai": 0.64,
+     "pct": 56.0,
+     "chu_truoc": "produced the acid needed for refining.",
+     "het_cau_truoc": true,
+     "chu_sau": "Suddenly, his competitors found that even",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1213.7,
+     "dai": 2.05,
+     "pct": 100.0,
+     "chu_truoc": "to the dictates of my conscience.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 3093,
+  "chu_moi_phut_ca_bai": 154.4,
+  "so_cau": 318,
+  "chu_moi_cau_tv": 8.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.44,
+   0.64,
+   0.92
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 4.35,
+  "pct_thoi_gian_co_loi": 80.5,
+  "chu_dau_s": 0.0,
+  "cau_dau": "This man controlled 90 % of America's oil, and when the government shattered his empire to stop him, he actually became richer.",
+  "sau_chu_cuoi_s": 12.4
+ },
+ "moc_M_tv": -19.0,
+ "ket_M_tv": -26.4,
+ "than_M_tv": -18.9
+}

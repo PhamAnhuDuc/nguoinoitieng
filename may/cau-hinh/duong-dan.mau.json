@@ -1,0 +1,11 @@
+{
+ "_ghi": "Chép tệp này thành duong-dan.local.json (git bỏ qua, không đi theo kho) rồi trỏ từng khoá tới thư mục THẬT trên máy của bạn. Khung / video / thumbnail kênh mẫu là tư liệu nội bộ, không đưa vào kho. KHÔNG CÓ khung / video kênh mẫu (thành viên thường không có) thì để trống chuỗi \"\" ở khoá đó: mọi công cụ vẫn chạy, chỉ báo \"bỏ qua phần so khung\". Khi đó dùng dung/CHI-MUC-KHUNG.md làm chỉ dẫn bằng chữ (loại cảnh → khung kênh mẫu có gì).",
+ "khung_kenh_mau": "<thư mục khung kênh mẫu 1280x720, 2 hình/giây: <mã video>/khung/fNNNNN.jpg (NNNNN = giây*2+1)>",
+ "video_kenh_mau": "<thư mục video kênh mẫu đã tải: <mã video>.mp4>",
+ "thumb_kenh_mau": "<thư mục thumbnail kênh mẫu: có tai-ve/<kênh>/anh/<id>.jpg và ra/nhom.json>",
+ "thumb_anh": "<thư mục ảnh thumbnail kênh mẫu: <id>.jpg>",
+ "thumb_nhom": "<tệp json nhóm thumbnail kênh mẫu>",
+ "tieng_kenh_mau": "<thư mục tách tiếng kênh mẫu (nguồn + lớp tách + ảnh phổ)>",
+ "do_kenh_mau": "<thư mục số đo kênh mẫu: <mã>-tu.json, <mã>-nhip.json>",
+ "env": "<tệp .env chứa dòng GENMAX=... (không bao giờ in khoá)>"
+}

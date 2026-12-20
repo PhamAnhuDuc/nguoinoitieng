@@ -1,0 +1,19 @@
+{
+ "ma": "tsZIyy18qIo",
+ "ten": "JP Morgan",
+ "nen_0_8_so_giong": -20.1,
+ "nen_8_30_so_giong": -13.9,
+ "bum_moc": {
+  "t": 21.5,
+  "vot_db": 16.6,
+  "duoi_s": 1.6,
+  "cau_truoc": "Well, meet young Morgan."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 14.5,
+  "rut_duoi_giong_30db_s": 1.6,
+  "nhac_ket_ngang_giong_s": 3.0,
+  "nhac_ket_so_giong_db": -11.3,
+  "cau_cuoi": "you'll be able to see farther."
+ }
+}

@@ -1,0 +1,32 @@
+# ───── Sản phẩm từng dự án (nặng, sinh lại được) ─────
+_lam/
+
+# ───── Model TTS VieNeu (454 MB, tải riêng) ─────
+giong-vieneu/model/
+
+# ───── Thư viện cài bằng npm / pip ─────
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# ───── Ảnh bìa & khung sinh ra khi chạy thử ─────
+thumbnail/ra/
+**/xem/
+**/out/
+**/_dem/
+**/bo-tieng-nhac/
+
+# ───── Khoá & cấu hình riêng từng máy ─────
+.env
+.env.*
+*.local.json
+may/cau-hinh/duong-dan.local.json
+
+# ───── Tệp nén & rác hệ điều hành ─────
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store

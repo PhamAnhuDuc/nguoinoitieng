@@ -1,0 +1,114 @@
+{
+ "ma": "rkJ9v-GJzLw",
+ "ten": "Jobs",
+ "ung_vien": 1547,
+ "so_cum": 2,
+ "tieng_lap_tong": 8,
+ "tieng_lap_moi_phut": 0.37,
+ "cum": [
+  {
+   "so_lan": 4,
+   "moi_phut": 0.19,
+   "t": [
+    41.02,
+    910.92,
+    924.89,
+    1223.89
+   ],
+   "dai_s": 0.031,
+   "tam_pho_hz": 702,
+   "dinh_so_giong_p50": -4.5,
+   "pct_luc_noi": 25.0,
+   "khop": {
+    "bat": {
+     "pct": 25.0,
+     "ngau_nhien": 10.7,
+     "lech_hinh_p25_p50_p75": [
+      -3.3,
+      -2.4,
+      -1.3
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 5.3,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.044
+    ],
+    [
+     "Percussion",
+     0.025
+    ],
+    [
+     "Drum",
+     0.021
+    ],
+    [
+     "Musical instrument",
+     0.021
+    ]
+   ]
+  },
+  {
+   "so_lan": 4,
+   "moi_phut": 0.19,
+   "t": [
+    373.22,
+    554.47,
+    681.51,
+    682.78
+   ],
+   "dai_s": 0.115,
+   "tam_pho_hz": 421,
+   "dinh_so_giong_p50": -7.6,
+   "pct_luc_noi": 25.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 10.0,
+     "lech_hinh_p25_p50_p75": [
+      -5.7,
+      -5.7,
+      -5.7
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 5.7,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.032
+    ],
+    [
+     "Chink, clink",
+     0.021
+    ],
+    [
+     "Glass",
+     0.019
+    ],
+    [
+     "Inside, large room or hall",
+     0.012
+    ]
+   ]
+  }
+ ]
+}

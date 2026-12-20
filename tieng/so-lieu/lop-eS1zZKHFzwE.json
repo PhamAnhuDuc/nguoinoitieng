@@ -1,0 +1,349 @@
+{
+ "ma": "eS1zZKHFzwE",
+ "ten": "NVIDIA Scandal",
+ "dai_s": 869.8,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   8.0,
+   14.6,
+   24.0
+  ],
+  "pct_day_le15": 52.9,
+  "pct_mong_ge25": 8.4,
+  "pct_rat_mong_ge35": 1.2,
+  "theo_doan": {
+   "0-10": 13.2,
+   "10-55": 15.0,
+   "55-85": 13.8,
+   "85-100": 15.3
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -3.6,
+   1.5,
+   4.2
+  ],
+  "so_khe": 93,
+  "tuong_quan_giong_nen": -0.06
+ },
+ "nen_co_mat_pct": 91.0,
+ "nen_tat_duoi_loi": {
+  "so": 13,
+  "moi_phut": 0.9,
+  "ds": [
+   [
+    36.9,
+    0.7
+   ],
+   [
+    134.3,
+    0.6
+   ],
+   [
+    250.2,
+    0.7
+   ],
+   [
+    316.9,
+    1.1
+   ],
+   [
+    318.1,
+    0.7
+   ],
+   [
+    319.3,
+    0.8
+   ],
+   [
+    358.9,
+    0.7
+   ],
+   [
+    475.3,
+    0.9
+   ],
+   [
+    597.8,
+    0.7
+   ],
+   [
+    624.6,
+    0.8
+   ],
+   [
+    686.1,
+    1.0
+   ],
+   [
+    728.8,
+    1.2
+   ],
+   [
+    730.9,
+    1.0
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 650,
+  "bo_vi_nhip_nhac": 12,
+  "so": 638,
+  "moi_phut": 44.0,
+  "dai_moi_phut": {
+   "<0.15": 15.9,
+   "0.15-0.6": 26.4,
+   "0.6-1.5": 1.4,
+   ">=1.5": 0.3
+  },
+  "dai_p50": 0.19,
+  "dinh_so_giong_p10_p50_p90": [
+   -10.0,
+   -2.4,
+   2.6
+  ],
+  "tren_san_p50": 12.5,
+  "pct_luc_noi": 77.7,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.6,
+   1.3
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 52.4,
+   "10-55": 59.0,
+   "55-85": 37.3,
+   "85-100": 6.9
+  },
+  "moc_0_30_moi_phut": 38.0,
+  "bat": {
+   "so_bat": 552,
+   "bat_moi_phut": 38.1,
+   "pct_bat_co_tieng": 18.3,
+   "ngau_nhien": 17.5,
+   "lech_hinh_p25_p50_p75": [
+    -1.2,
+    0.6,
+    2.7
+   ],
+   "pct_tieng_co_bat": 16.1,
+   "pct_tieng_co_bat_ngau_nhien": 16.5,
+   "hist_lech_hinh_-10_10": [
+    4,
+    8,
+    11,
+    15,
+    7,
+    9,
+    22,
+    12,
+    15,
+    9,
+    11,
+    13,
+    15,
+    11,
+    13,
+    15,
+    14,
+    9,
+    17,
+    9,
+    5
+   ]
+  },
+  "cat": {
+   "so_cat": 307,
+   "pct_cat_co_tieng_120ms": 22.1,
+   "ngau_nhien": 18.1
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    83
+   ],
+   [
+    "Bowed string instrument",
+    25
+   ],
+   [
+    "Cello",
+    19
+   ],
+   [
+    "Marimba, xylophone",
+    8
+   ],
+   [
+    "Drum kit",
+    7
+   ],
+   [
+    "Guitar",
+    7
+   ],
+   [
+    "Drum",
+    6
+   ],
+   [
+    "Computer keyboard",
+    6
+   ],
+   [
+    "Typing",
+    5
+   ],
+   [
+    "Vibraphone",
+    5
+   ],
+   [
+    "Tuning fork",
+    5
+   ],
+   [
+    "Double bass",
+    4
+   ],
+   [
+    "Brass instrument",
+    4
+   ],
+   [
+    "Thunk",
+    4
+   ],
+   [
+    "Singing bowl",
+    3
+   ],
+   [
+    "Percussion",
+    2
+   ],
+   [
+    "Chink, clink",
+    2
+   ],
+   [
+    "Crack",
+    2
+   ],
+   [
+    "Animal",
+    2
+   ],
+   [
+    "Domestic animals, pets",
+    2
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   83.0,
+   135.5,
+   261.0,
+   428.5,
+   551.5,
+   598.5,
+   685.5,
+   824.0
+  ],
+  "so_lon": 8,
+  "lon_moi_phut": 0.55,
+  "bai_dai_tv_s": 87.0,
+  "gat": [
+   {
+    "t": 195.5,
+    "z": 6.6,
+    "doi_muc_db": -8.4,
+    "cau": "And let's follow the chips."
+   }
+  ],
+  "so_gat": 1,
+  "gat_moi_phut": 0.07
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 15.1,
+  "nen_0_1s_dbfs": -37.2,
+  "giong_bat_dau_s": 0.05
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 14.5,
+  "nen_sau_chu_cuoi_tv_dbfs": -25.4,
+  "giong_tv_dbfs": -20.6,
+  "nhac_het_truoc_cuoi_s": 0.6
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   65.0,
+   101.0,
+   149.0
+  ],
+  "pho_bang_db": [
+   -6.3,
+   -3.8,
+   -7.8,
+   -11.8,
+   -16.8,
+   -14.8,
+   -12.9,
+   -23.8
+  ],
+  "dinh_tren_rms_db": 10.6
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Bowed string instrument",
+   0.008
+  ],
+  [
+   "Cello",
+   0.006
+  ],
+  [
+   "Percussion",
+   0.005
+  ],
+  [
+   "Marimba, xylophone",
+   0.005
+  ],
+  [
+   "Double bass",
+   0.004
+  ],
+  [
+   "Orchestra",
+   0.004
+  ],
+  [
+   "Vibraphone",
+   0.004
+  ],
+  [
+   "Brass instrument",
+   0.003
+  ],
+  [
+   "Glockenspiel",
+   0.003
+  ],
+  [
+   "Drum",
+   0.003
+  ],
+  [
+   "Mallet percussion",
+   0.003
+  ],
+  [
+   "Pizzicato",
+   0.003
+  ]
+ ],
+ "pct_khung_nhan_music": 84.6
+}

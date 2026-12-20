@@ -1,0 +1,317 @@
+{
+ "ma": "y51JjcymEAY",
+ "ten": "Singapore",
+ "dai_s": 968.0,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   7.6,
+   18.0,
+   28.4
+  ],
+  "pct_day_le15": 36.7,
+  "pct_mong_ge25": 20.2,
+  "pct_rat_mong_ge35": 0.7,
+  "theo_doan": {
+   "0-10": 19.0,
+   "10-55": 16.3,
+   "55-85": 15.8,
+   "85-100": 22.0
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -1.3,
+   1.8,
+   5.8
+  ],
+  "so_khe": 90,
+  "tuong_quan_giong_nen": -0.1
+ },
+ "nen_co_mat_pct": 88.0,
+ "nen_tat_duoi_loi": {
+  "so": 6,
+  "moi_phut": 0.37,
+  "ds": [
+   [
+    755.6,
+    0.7
+   ],
+   [
+    818.8,
+    0.8
+   ],
+   [
+    820.0,
+    0.5
+   ],
+   [
+    825.9,
+    1.1
+   ],
+   [
+    849.8,
+    0.7
+   ],
+   [
+    876.2,
+    0.6
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 902,
+  "bo_vi_nhip_nhac": 18,
+  "so": 884,
+  "moi_phut": 54.8,
+  "dai_moi_phut": {
+   "<0.15": 23.4,
+   "0.15-0.6": 29.4,
+   "0.6-1.5": 1.9,
+   ">=1.5": 0.1
+  },
+  "dai_p50": 0.17,
+  "dinh_so_giong_p10_p50_p90": [
+   -12.7,
+   -3.9,
+   4.7
+  ],
+  "tren_san_p50": 11.7,
+  "pct_luc_noi": 75.8,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.6,
+   1.3
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 76.2,
+   "10-55": 60.6,
+   "55-85": 49.0,
+   "85-100": 34.7
+  },
+  "moc_0_30_moi_phut": 108.0,
+  "bat": {
+   "so_bat": 502,
+   "bat_moi_phut": 31.1,
+   "pct_bat_co_tieng": 25.9,
+   "ngau_nhien": 22.1,
+   "lech_hinh_p25_p50_p75": [
+    -0.6,
+    1.2,
+    2.9
+   ],
+   "pct_tieng_co_bat": 15.7,
+   "pct_tieng_co_bat_ngau_nhien": 13.7,
+   "hist_lech_hinh_-10_10": [
+    12,
+    11,
+    13,
+    14,
+    18,
+    15,
+    20,
+    8,
+    15,
+    17,
+    16,
+    23,
+    17,
+    18,
+    22,
+    13,
+    13,
+    15,
+    10,
+    6,
+    9
+   ]
+  },
+  "cat": {
+   "so_cat": 170,
+   "pct_cat_co_tieng_120ms": 30.0,
+   "ngau_nhien": 18.5
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    106
+   ],
+   [
+    "Bowed string instrument",
+    35
+   ],
+   [
+    "Plop",
+    29
+   ],
+   [
+    "Animal",
+    28
+   ],
+   [
+    "Cello",
+    23
+   ],
+   [
+    "Livestock, farm animals, working animals",
+    12
+   ],
+   [
+    "Marimba, xylophone",
+    12
+   ],
+   [
+    "Vibraphone",
+    11
+   ],
+   [
+    "Timpani",
+    11
+   ],
+   [
+    "Double bass",
+    11
+   ],
+   [
+    "Thunk",
+    11
+   ],
+   [
+    "Guitar",
+    8
+   ],
+   [
+    "Percussion",
+    8
+   ],
+   [
+    "Pizzicato",
+    5
+   ],
+   [
+    "Typing",
+    5
+   ],
+   [
+    "Computer keyboard",
+    5
+   ],
+   [
+    "Glass",
+    5
+   ],
+   [
+    "Goat",
+    4
+   ],
+   [
+    "Bird",
+    4
+   ],
+   [
+    "Brass instrument",
+    4
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   12.0,
+   44.0,
+   71.5,
+   187.5,
+   214.5,
+   283.5,
+   319.0,
+   360.0,
+   465.5,
+   759.0,
+   907.0
+  ],
+  "so_lon": 11,
+  "lon_moi_phut": 0.68,
+  "bai_dai_tv_s": 51.0,
+  "gat": [],
+  "so_gat": 0,
+  "gat_moi_phut": 0.0
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 23.3,
+  "nen_0_1s_dbfs": -52.5,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 10.9,
+  "nen_sau_chu_cuoi_tv_dbfs": -35.4,
+  "giong_tv_dbfs": -21.3,
+  "nhac_het_truoc_cuoi_s": 0.1
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   69.0,
+   99.0,
+   151.0
+  ],
+  "pho_bang_db": [
+   -6.0,
+   -3.7,
+   -7.0,
+   -11.6,
+   -17.3,
+   -17.5,
+   -17.4,
+   -28.5
+  ],
+  "dinh_tren_rms_db": 9.9
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Bowed string instrument",
+   0.011
+  ],
+  [
+   "Cello",
+   0.009
+  ],
+  [
+   "Percussion",
+   0.007
+  ],
+  [
+   "Marimba, xylophone",
+   0.007
+  ],
+  [
+   "Double bass",
+   0.007
+  ],
+  [
+   "Brass instrument",
+   0.006
+  ],
+  [
+   "Vibraphone",
+   0.006
+  ],
+  [
+   "Orchestra",
+   0.005
+  ],
+  [
+   "Guitar",
+   0.005
+  ],
+  [
+   "Pizzicato",
+   0.004
+  ],
+  [
+   "Violin, fiddle",
+   0.004
+  ],
+  [
+   "Piano",
+   0.004
+  ]
+ ],
+ "pct_khung_nhan_music": 85.1
+}

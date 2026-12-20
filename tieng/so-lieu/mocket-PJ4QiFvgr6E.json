@@ -1,0 +1,19 @@
+{
+ "ma": "PJ4QiFvgr6E",
+ "ten": "Escobar",
+ "nen_0_8_so_giong": -27.8,
+ "nen_8_30_so_giong": -15.7,
+ "bum_moc": {
+  "t": 24.6,
+  "vot_db": 17.7,
+  "duoi_s": 1.2,
+  "cau_truoc": "Well, it began with a very poor kid and one very simple rule."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 13.0,
+  "rut_duoi_giong_30db_s": 0.9,
+  "nhac_ket_ngang_giong_s": 10.0,
+  "nhac_ket_so_giong_db": -1.5,
+  "cau_cuoi": "Your choice."
+ }
+}

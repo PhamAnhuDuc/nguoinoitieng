@@ -1,0 +1,177 @@
+{
+ "ma": "tsZIyy18qIo",
+ "ten": "JP Morgan",
+ "ung_vien": 1771,
+ "so_cum": 3,
+ "tieng_lap_tong": 23,
+ "tieng_lap_moi_phut": 1.38,
+ "cum": [
+  {
+   "so_lan": 9,
+   "moi_phut": 0.54,
+   "t": [
+    135.18,
+    136.41,
+    158.79,
+    258.42,
+    364.55,
+    366.65,
+    368.85,
+    370.32,
+    491.72
+   ],
+   "dai_s": 0.028,
+   "tam_pho_hz": 958,
+   "dinh_so_giong_p50": 5.7,
+   "pct_luc_noi": 66.7,
+   "khop": {
+    "bat": {
+     "pct": 22.2,
+     "ngau_nhien": 8.3,
+     "lech_hinh_p25_p50_p75": [
+      -1.5,
+      -1.5,
+      0.1
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 6.3,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.271
+    ],
+    [
+     "Drip",
+     0.027
+    ],
+    [
+     "Ding",
+     0.01
+    ],
+    [
+     "Speech",
+     0.008
+    ]
+   ]
+  },
+  {
+   "so_lan": 8,
+   "moi_phut": 0.48,
+   "t": [
+    125.43,
+    167.56,
+    167.76,
+    374.56,
+    374.72,
+    689.36,
+    699.2,
+    960.89
+   ],
+   "dai_s": 0.028,
+   "tam_pho_hz": 803,
+   "dinh_so_giong_p50": -1.1,
+   "pct_luc_noi": 62.5,
+   "khop": {
+    "bat": {
+     "pct": 25.0,
+     "ngau_nhien": 8.1,
+     "lech_hinh_p25_p50_p75": [
+      -1.9,
+      -0.6,
+      0.5
+     ]
+    },
+    "cat": {
+     "pct": 25.0,
+     "ngau_nhien": 6.2,
+     "lech_hinh_p25_p50_p75": [
+      2.8,
+      2.9,
+      2.9
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.319
+    ],
+    [
+     "Drip",
+     0.033
+    ],
+    [
+     "Speech",
+     0.009
+    ],
+    [
+     "Music for children",
+     0.006
+    ]
+   ]
+  },
+  {
+   "so_lan": 6,
+   "moi_phut": 0.36,
+   "t": [
+    142.6,
+    144.03,
+    267.0,
+    326.81,
+    668.67,
+    674.12
+   ],
+   "dai_s": 0.12,
+   "tam_pho_hz": 449,
+   "dinh_so_giong_p50": -8.2,
+   "pct_luc_noi": 33.3,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 8.2,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 6.3,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Cello",
+     0.045
+    ],
+    [
+     "Bowed string instrument",
+     0.042
+    ],
+    [
+     "Musical instrument",
+     0.036
+    ],
+    [
+     "Rowboat, canoe, kayak",
+     0.033
+    ]
+   ]
+  }
+ ]
+}

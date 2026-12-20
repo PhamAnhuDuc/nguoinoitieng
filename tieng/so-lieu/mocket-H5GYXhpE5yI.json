@@ -1,0 +1,19 @@
+{
+ "ma": "H5GYXhpE5yI",
+ "ten": "Anthropic",
+ "nen_0_8_so_giong": -15.2,
+ "nen_8_30_so_giong": -14.0,
+ "bum_moc": {
+  "t": 24.8,
+  "vot_db": 23.1,
+  "duoi_s": 1.6,
+  "cau_truoc": "Well, it all started with a kid named Dario."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 13.3,
+  "rut_duoi_giong_30db_s": 1.7,
+  "nhac_ket_ngang_giong_s": 5.3,
+  "nhac_ket_so_giong_db": -8.9,
+  "cau_cuoi": "man once said, a principle isn't a principle until it costs you money."
+ }
+}

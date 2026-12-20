@@ -1,0 +1,200 @@
+{
+ "ma": "H5GYXhpE5yI",
+ "ten": "Anthropic",
+ "dai_s": 1070.1,
+ "tron": {
+  "I": -18.1,
+  "LRA": 3.4,
+  "dinh": -0.0
+ },
+ "lang": {
+  "-50": {
+   "so": 3,
+   "giua_bai": 2,
+   "giua_moi_phut": 0.11,
+   "ds": [
+    {
+     "t0": 164.25,
+     "dai": 1.06,
+     "pct": 15.3,
+     "chu_truoc": "Professor Mike Oxlong. Now that's bad.",
+     "het_cau_truoc": true,
+     "chu_sau": "So Dario helps develop a solution.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 326.6,
+     "dai": 0.95,
+     "pct": 30.5,
+     "chu_truoc": "actually from Incogni, today's video sponsor.",
+     "het_cau_truoc": true,
+     "chu_sau": "now, there are companies whose entire",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1059.14,
+     "dai": 0.97,
+     "pct": 99.0,
+     "chu_truoc": "principle until it costs you money.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 11,
+   "giua_bai": 10,
+   "giua_moi_phut": 0.56,
+   "ds": [
+    {
+     "t0": 61.97,
+     "dai": 0.64,
+     "pct": 5.8,
+     "chu_truoc": "PhD in theoretical physics at Princeton.",
+     "het_cau_truoc": true,
+     "chu_sau": "plan is to study the biggest",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 143.5,
+     "dai": 0.59,
+     "pct": 13.4,
+     "chu_truoc": "Over and over. Billions of times.",
+     "het_cau_truoc": true,
+     "chu_sau": "first, it's incredibly dumb. A toaster",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 164.04,
+     "dai": 1.27,
+     "pct": 15.3,
+     "chu_truoc": "Professor Mike Oxlong. Now that's bad.",
+     "het_cau_truoc": true,
+     "chu_sau": "So Dario helps develop a solution.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 185.34,
+     "dai": 0.57,
+     "pct": 17.3,
+     "chu_truoc": "the symptom, not the disease underneath.",
+     "het_cau_truoc": true,
+     "chu_sau": "would happen when these things get",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 215.75,
+     "dai": 0.63,
+     "pct": 20.2,
+     "chu_truoc": "don't understand what's happening inside them.",
+     "het_cau_truoc": true,
+     "chu_sau": "doesn't stop if we slow down,",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 293.77,
+     "dai": 0.54,
+     "pct": 27.5,
+     "chu_truoc": "easy to write. Judgment is not.",
+     "het_cau_truoc": true,
+     "chu_sau": "do I kill a frozen process",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 326.35,
+     "dai": 1.19,
+     "pct": 30.5,
+     "chu_truoc": "actually from Incogni, today's video sponsor.",
+     "het_cau_truoc": true,
+     "chu_sau": "now, there are companies whose entire",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 491.37,
+     "dai": 0.64,
+     "pct": 45.9,
+     "chu_truoc": "you still believe in it too.",
+     "het_cau_truoc": true,
+     "chu_sau": "Claude cannot win by becoming a",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 810.25,
+     "dai": 0.64,
+     "pct": 75.7,
+     "chu_truoc": "is beginning to act like one.",
+     "het_cau_truoc": true,
+     "chu_sau": "that attracts a very different kind",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 836.37,
+     "dai": 0.62,
+     "pct": 78.2,
+     "chu_truoc": "and kill targets entirely by themselves.",
+     "het_cau_truoc": true,
+     "chu_sau": "first, the Pentagon accepts the limits.",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 1058.79,
+     "dai": 1.33,
+     "pct": 98.9,
+     "chu_truoc": "principle until it costs you money.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2680,
+  "chu_moi_phut_ca_bai": 152.2,
+  "so_cau": 295,
+  "chu_moi_cau_tv": 8.0,
+  "khe_giua_cau_s": [
+   0.36,
+   0.52,
+   0.74,
+   0.99
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 6.73,
+  "pct_thoi_gian_co_loi": 78.3,
+  "chu_dau_s": 0.0,
+  "cau_dau": "This is Anthropic.",
+  "sau_chu_cuoi_s": 13.3
+ },
+ "moc_M_tv": -18.8,
+ "ket_M_tv": -30.2,
+ "than_M_tv": -18.5
+}

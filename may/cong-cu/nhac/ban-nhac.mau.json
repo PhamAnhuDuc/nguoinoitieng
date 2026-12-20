@@ -1,0 +1,30 @@
+{
+ "_ghi": "BẢNG NHẠC MẪU theo nhạc kênh mẫu (đoạn 60 giây Blockbuster, mốc cảnh của vo/vi-du-day-du/canh.json): móc → bùm cuối móc → lặng ở thẻ chương → đoạn kể → dâng → lạnh → rút mỏng khi trích dẫn → kết ngắn. Chép thành <du-an>/nhac/ban-nhac.json rồi đổi mốc S.. / loi.. theo dự án của bạn (hoặc chạy `soan_nhac.py lap <du-an>` để máy lập bảng nháp). Mọi khoá bắt đầu bằng _ là ghi chú, máy bỏ qua. Định dạng đầy đủ: BAN-NHAC.md.",
+ "_ghi_chu": "chủ âm cả bài (tên nốt hoặc số MIDI 50–72). Mặc định D4 (62).",
+ "chu": "D4",
+ "_ghi_hat": "hạt giống: cùng số → ra y hệt; đổi số → bản khác (cùng bảng).",
+ "hat": 23,
+ "_ghi_nhip_hoa": "trong 1 đoạn, hợp âm đổi mỗi bao nhiêu ô 4 phách (4 = đổi chậm, khí nhạc đứng yên dưới lời).",
+ "nhip_hoa": 4,
+ "ranh_sach": true,
+ "can_giong": true,
+ "nhuong_db": 3,
+ "doan": [
+  {"tu": 0, "den": "S10", "kieu": "tomo", "cuong": 0.55, "lot": true, "lot_cuong": 0.5,
+   "_ghi": "MÓC: nhạc vào cùng chữ đầu ở giây 0, tò mò (gảy dây đi bè 8) + lớp dây lót liền (T1). Kết đúng đầu thẻ chương S10 = chỗ tiếng BÙM cuối móc (bùm do tầng tiếng động tieng/may làm, không phải máy nhạc)."},
+  {"tu": "S11", "den": "S15", "kieu": "ke", "cuong": 0.5, "lot": true, "lot_cuong": 0.45,
+   "_ghi": "ĐOẠN KỂ: bài mới vào ngay khi hết thẻ chương (T2 · T3): phím gỗ rải móc 8 + bass + phím mềm phách 2–4."},
+  {"tu": "S15", "den": "S17", "kieu": "dang", "cuong": 0.55, "lot": true, "lot_cuong": 0.3,
+   "_ghi": "DÂNG: mốc chuyện 'internet nhanh lên' → dồn tới mốc lớn (phá sản ở S17). Lót nhỏ (0,3): đoạn dâng mỏng đầu rồi to dần, nhưng bộ CC0 vào chậm nên không lót thì hụt ~0,3 s ở đầu đoạn."},
+  {"tu": "S17", "den": "loi16", "kieu": "lanh", "cuong": 0.5, "lot": true, "lot_cuong": 0.45,
+   "_ghi": "ĐỔI ĐOẠN Ở MỐC LỚN: phá sản, cửa hàng cuối cùng — lạnh, thưa nhưng vẫn có lớp lót liền."},
+  {"tu": "loi16", "den": "S21", "kieu": "lanh", "cuong": 0.35, "lot": true, "lot_cuong": 0.35, "muc": -4,
+   "_ghi": "RÚT MỎNG KHI TRÍCH DẪN (T8): từ lúc câu trích (câu giọng i=16 'As Bill Gates once said…') bắt đầu, nhạc nhỏ đi 4 dB, vẫn liền."},
+  {"tu": "S21", "den": "cuoi", "kieu": "ket", "cuong": 0.5,
+   "_ghi": "KẾT NGẮN: vòng kết về chủ âm, ngân tới hết bài (máy tự mờ 0,6 s cuối). Video dài: để 10–12 s nhạc kết sau câu cuối (T8)."}
+ ],
+ "diem": [
+  {"t": "S10", "loai": "im", "den": "S11",
+   "_ghi": "LẶNG Ở THẺ CHƯƠNG: tắt cả nhạc (cả đuôi vang) suốt thẻ chương S10, để tiếng bùm + chữ chương 'đập' (T6). Video dài: im 0,6–0,9 s sau câu chốt, tối đa ~0,5 lần / phút."}
+ ]
+}

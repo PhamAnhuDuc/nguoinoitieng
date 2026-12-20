@@ -1,0 +1,112 @@
+{
+ "ma": "HawmGu7oNrc",
+ "ten": "Wolf",
+ "dai_s": 992.4,
+ "tron": {
+  "I": -17.7,
+  "LRA": 3.7,
+  "dinh": -0.0
+ },
+ "lang": {
+  "-50": {
+   "so": 1,
+   "giua_bai": 1,
+   "giua_moi_phut": 0.06,
+   "ds": [
+    {
+     "t0": 236.33,
+     "dai": 0.57,
+     "pct": 23.8,
+     "chu_truoc": "for 4 ,000 shares. Sound good?",
+     "het_cau_truoc": true,
+     "chu_sau": "Uh, I'm not really sure I",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 5,
+   "giua_bai": 3,
+   "giua_moi_phut": 0.18,
+   "ds": [
+    {
+     "t0": 229.37,
+     "dai": 0.6,
+     "pct": 23.1,
+     "chu_truoc": "not calling me to thank me.",
+     "het_cau_truoc": true,
+     "chu_sau": "calling me from your beach house",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 236.16,
+     "dai": 0.75,
+     "pct": 23.8,
+     "chu_truoc": "for 4 ,000 shares. Sound good?",
+     "het_cau_truoc": true,
+     "chu_sau": "Uh, I'm not really sure I",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 540.91,
+     "dai": 0.59,
+     "pct": 54.5,
+     "chu_truoc": "was aggressive, familiar, and increasingly reckless.",
+     "het_cau_truoc": true,
+     "chu_sau": "playbook. Overhype the stock, oversell the",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 981.55,
+     "dai": 0.85,
+     "pct": 98.9,
+     "chu_truoc": "punished. We wanted to be Him.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 991.54,
+     "dai": 0.64,
+     "pct": 99.9,
+     "chu_truoc": "punished. We wanted to be Him.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2472,
+  "chu_moi_phut_ca_bai": 151.3,
+  "so_cau": 357,
+  "chu_moi_cau_tv": 5.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.44,
+   0.59,
+   0.78
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.2,
+  "pct_thoi_gian_co_loi": 76.4,
+  "chu_dau_s": 0.0,
+  "cau_dau": "He lied about $1 stock, made millions, and only served 22 months in jail.",
+  "sau_chu_cuoi_s": 12.0
+ },
+ "moc_M_tv": -18.4,
+ "ket_M_tv": -30.8,
+ "than_M_tv": -18.4
+}

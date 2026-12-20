@@ -1,0 +1,177 @@
+{
+ "ma": "HawmGu7oNrc",
+ "ten": "Wolf",
+ "ung_vien": 1560,
+ "so_cum": 3,
+ "tieng_lap_tong": 23,
+ "tieng_lap_moi_phut": 1.39,
+ "cum": [
+  {
+   "so_lan": 15,
+   "moi_phut": 0.91,
+   "t": [
+    201.53,
+    302.83,
+    307.06,
+    383.29,
+    386.83,
+    399.46,
+    542.37,
+    567.16,
+    570.83,
+    612.43,
+    803.13,
+    806.79,
+    861.49,
+    920.76,
+    967.69
+   ],
+   "dai_s": 0.023,
+   "tam_pho_hz": 818,
+   "dinh_so_giong_p50": -2.2,
+   "pct_luc_noi": 66.7,
+   "khop": {
+    "bat": {
+     "pct": 26.7,
+     "ngau_nhien": 8.8,
+     "lech_hinh_p25_p50_p75": [
+      -2.6,
+      -0.7,
+      2.3
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 4.5,
+     "lech_hinh_p25_p50_p75": [
+      4.8,
+      4.8,
+      4.8
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.041
+    ],
+    [
+     "Speech",
+     0.032
+    ],
+    [
+     "Musical instrument",
+     0.025
+    ],
+    [
+     "Animal",
+     0.017
+    ]
+   ]
+  },
+  {
+   "so_lan": 4,
+   "moi_phut": 0.24,
+   "t": [
+    47.53,
+    534.7,
+    704.82,
+    905.56
+   ],
+   "dai_s": 0.095,
+   "tam_pho_hz": 5592,
+   "dinh_so_giong_p50": -4.5,
+   "pct_luc_noi": 0.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 9.5,
+     "lech_hinh_p25_p50_p75": [
+      5.7,
+      5.7,
+      5.7
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 4.5,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Marimba, xylophone",
+     0.025
+    ],
+    [
+     "Vibraphone",
+     0.019
+    ],
+    [
+     "Speech",
+     0.018
+    ],
+    [
+     "Musical instrument",
+     0.017
+    ]
+   ]
+  },
+  {
+   "so_lan": 4,
+   "moi_phut": 0.24,
+   "t": [
+    457.1,
+    464.47,
+    696.33,
+    929.13
+   ],
+   "dai_s": 0.055,
+   "tam_pho_hz": 764,
+   "dinh_so_giong_p50": -5.4,
+   "pct_luc_noi": 0.0,
+   "khop": {
+    "bat": {
+     "pct": 50.0,
+     "ngau_nhien": 9.2,
+     "lech_hinh_p25_p50_p75": [
+      0.8,
+      1.5,
+      2.3
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 4.4,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.019
+    ],
+    [
+     "Speech",
+     0.017
+    ],
+    [
+     "Animal",
+     0.009
+    ],
+    [
+     "Marimba, xylophone",
+     0.009
+    ]
+   ]
+  }
+ ]
+}

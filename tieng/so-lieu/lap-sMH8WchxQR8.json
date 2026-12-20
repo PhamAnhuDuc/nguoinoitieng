@@ -1,0 +1,499 @@
+{
+ "ma": "sMH8WchxQR8",
+ "ten": "Rockefeller",
+ "ung_vien": 1960,
+ "so_cum": 9,
+ "tieng_lap_tong": 57,
+ "tieng_lap_moi_phut": 2.81,
+ "cum": [
+  {
+   "so_lan": 13,
+   "moi_phut": 0.64,
+   "t": [
+    130.77,
+    131.41,
+    429.26,
+    430.59,
+    606.33,
+    612.26,
+    917.87,
+    923.13,
+    976.2,
+    1021.39,
+    1134.03,
+    1135.35,
+    1140.62
+   ],
+   "dai_s": 0.12,
+   "tam_pho_hz": 411,
+   "dinh_so_giong_p50": -1.0,
+   "pct_luc_noi": 38.5,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.1,
+     "lech_hinh_p25_p50_p75": [
+      -1.9,
+      -1.8,
+      -1.6
+     ]
+    },
+    "cat": {
+     "pct": 7.7,
+     "ngau_nhien": 7.9,
+     "lech_hinh_p25_p50_p75": [
+      -1.2,
+      -1.2,
+      -1.2
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.054
+    ],
+    [
+     "Vibraphone",
+     0.025
+    ],
+    [
+     "Percussion",
+     0.023
+    ],
+    [
+     "Marimba, xylophone",
+     0.016
+    ]
+   ]
+  },
+  {
+   "so_lan": 10,
+   "moi_phut": 0.49,
+   "t": [
+    417.5,
+    426.62,
+    703.65,
+    710.42,
+    716.89,
+    727.48,
+    984.78,
+    1022.28,
+    1029.92,
+    1030.22
+   ],
+   "dai_s": 0.12,
+   "tam_pho_hz": 330,
+   "dinh_so_giong_p50": 2.0,
+   "pct_luc_noi": 40.0,
+   "khop": {
+    "bat": {
+     "pct": 10.0,
+     "ngau_nhien": 6.8,
+     "lech_hinh_p25_p50_p75": [
+      -3.6,
+      -1.1,
+      2.5
+     ]
+    },
+    "cat": {
+     "pct": 40.0,
+     "ngau_nhien": 9.0,
+     "lech_hinh_p25_p50_p75": [
+      -1.5,
+      1.5,
+      2.7
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.103
+    ],
+    [
+     "Bowed string instrument",
+     0.032
+    ],
+    [
+     "Pizzicato",
+     0.024
+    ],
+    [
+     "Double bass",
+     0.024
+    ]
+   ]
+  },
+  {
+   "so_lan": 6,
+   "moi_phut": 0.3,
+   "t": [
+    345.37,
+    345.74,
+    464.8,
+    859.44,
+    1066.41,
+    1069.37
+   ],
+   "dai_s": 0.03,
+   "tam_pho_hz": 800,
+   "dinh_so_giong_p50": 10.9,
+   "pct_luc_noi": 100.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 8.2,
+     "lech_hinh_p25_p50_p75": [
+      0.2,
+      7.7,
+      9.2
+     ]
+    },
+    "cat": {
+     "pct": 33.3,
+     "ngau_nhien": 8.3,
+     "lech_hinh_p25_p50_p75": [
+      -3.3,
+      -0.9,
+      0.6
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.476
+    ],
+    [
+     "Boing",
+     0.019
+    ],
+    [
+     "Drip",
+     0.013
+    ],
+    [
+     "Music for children",
+     0.005
+    ]
+   ]
+  },
+  {
+   "so_lan": 6,
+   "moi_phut": 0.3,
+   "t": [
+    624.79,
+    632.71,
+    935.67,
+    943.58,
+    996.65,
+    1152.5
+   ],
+   "dai_s": 0.12,
+   "tam_pho_hz": 564,
+   "dinh_so_giong_p50": -1.1,
+   "pct_luc_noi": 83.3,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.1,
+     "lech_hinh_p25_p50_p75": [
+      -3.0,
+      -3.0,
+      -3.0
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.6,
+     "lech_hinh_p25_p50_p75": [
+      -4.8,
+      -4.8,
+      -4.8
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Marimba, xylophone",
+     0.061
+    ],
+    [
+     "Vibraphone",
+     0.04
+    ],
+    [
+     "Mallet percussion",
+     0.039
+    ],
+    [
+     "Glockenspiel",
+     0.037
+    ]
+   ]
+  },
+  {
+   "so_lan": 5,
+   "moi_phut": 0.25,
+   "t": [
+    390.14,
+    413.96,
+    692.77,
+    999.91,
+    1004.62
+   ],
+   "dai_s": 0.104,
+   "tam_pho_hz": 598,
+   "dinh_so_giong_p50": 3.1,
+   "pct_luc_noi": 60.0,
+   "khop": {
+    "bat": {
+     "pct": 20.0,
+     "ngau_nhien": 7.9,
+     "lech_hinh_p25_p50_p75": [
+      1.5,
+      2.4,
+      3.3
+     ]
+    },
+    "cat": {
+     "pct": 20.0,
+     "ngau_nhien": 7.5,
+     "lech_hinh_p25_p50_p75": [
+      -2.4,
+      -2.4,
+      -2.4
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.133
+    ],
+    [
+     "Double bass",
+     0.115
+    ],
+    [
+     "Cello",
+     0.074
+    ],
+    [
+     "Bowed string instrument",
+     0.072
+    ]
+   ]
+  },
+  {
+   "so_lan": 5,
+   "moi_phut": 0.25,
+   "t": [
+    698.64,
+    699.41,
+    737.94,
+    738.47,
+    877.87
+   ],
+   "dai_s": 0.029,
+   "tam_pho_hz": 891,
+   "dinh_so_giong_p50": 10.2,
+   "pct_luc_noi": 100.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.0,
+     "lech_hinh_p25_p50_p75": [
+      7.2,
+      7.2,
+      7.2
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.8,
+     "lech_hinh_p25_p50_p75": [
+      8.1,
+      8.1,
+      8.1
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.459
+    ],
+    [
+     "Drip",
+     0.015
+    ],
+    [
+     "Sound effect",
+     0.005
+    ],
+    [
+     "Speech",
+     0.003
+    ]
+   ]
+  },
+  {
+   "so_lan": 4,
+   "moi_phut": 0.2,
+   "t": [
+    1.23,
+    3.54,
+    734.33,
+    1108.01
+   ],
+   "dai_s": 0.107,
+   "tam_pho_hz": 1264,
+   "dinh_so_giong_p50": -2.2,
+   "pct_luc_noi": 50.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 6.9,
+     "lech_hinh_p25_p50_p75": [
+      9.0,
+      9.0,
+      9.0
+     ]
+    },
+    "cat": {
+     "pct": 25.0,
+     "ngau_nhien": 7.9,
+     "lech_hinh_p25_p50_p75": [
+      -1.8,
+      -1.8,
+      -1.8
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.025
+    ],
+    [
+     "Speech",
+     0.011
+    ],
+    [
+     "Bowed string instrument",
+     0.009
+    ],
+    [
+     "Computer keyboard",
+     0.009
+    ]
+   ]
+  },
+  {
+   "so_lan": 4,
+   "moi_phut": 0.2,
+   "t": [
+    118.83,
+    285.72,
+    290.17,
+    309.9
+   ],
+   "dai_s": 0.119,
+   "tam_pho_hz": 432,
+   "dinh_so_giong_p50": -7.5,
+   "pct_luc_noi": 50.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 6.8,
+     "lech_hinh_p25_p50_p75": [
+      -3.0,
+      -3.0,
+      -3.0
+     ]
+    },
+    "cat": {
+     "pct": 100.0,
+     "ngau_nhien": 7.7,
+     "lech_hinh_p25_p50_p75": [
+      -3.4,
+      -2.7,
+      -1.8
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.071
+    ],
+    [
+     "Cello",
+     0.067
+    ],
+    [
+     "Bowed string instrument",
+     0.061
+    ],
+    [
+     "Double bass",
+     0.042
+    ]
+   ]
+  },
+  {
+   "so_lan": 4,
+   "moi_phut": 0.2,
+   "t": [
+    624.14,
+    639.96,
+    935.0,
+    993.35
+   ],
+   "dai_s": 0.12,
+   "tam_pho_hz": 722,
+   "dinh_so_giong_p50": 2.0,
+   "pct_luc_noi": 50.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 7.2,
+     "lech_hinh_p25_p50_p75": [
+      6.9,
+      6.9,
+      6.9
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 8.2,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Marimba, xylophone",
+     0.038
+    ],
+    [
+     "Speech",
+     0.036
+    ],
+    [
+     "Vibraphone",
+     0.035
+    ],
+    [
+     "Musical instrument",
+     0.027
+    ]
+   ]
+  }
+ ]
+}

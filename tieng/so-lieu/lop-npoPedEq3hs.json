@@ -1,0 +1,354 @@
+{
+ "ma": "npoPedEq3hs",
+ "ten": "Elon",
+ "dai_s": 1149.9,
+ "giong_tren_nen": {
+  "p10_p50_p90": [
+   8.2,
+   19.7,
+   29.6
+  ],
+  "pct_day_le15": 34.5,
+  "pct_mong_ge25": 26.4,
+  "pct_rat_mong_ge35": 0.9,
+  "theo_doan": {
+   "0-10": 20.0,
+   "10-55": 19.0,
+   "55-85": 20.7,
+   "85-100": 19.8
+  }
+ },
+ "ne_giong": {
+  "nen_khe_tru_luc_noi_p25_p50_p75": [
+   -1.1,
+   1.1,
+   4.6
+  ],
+  "so_khe": 128,
+  "tuong_quan_giong_nen": -0.07
+ },
+ "nen_co_mat_pct": 85.1,
+ "nen_tat_duoi_loi": {
+  "so": 10,
+  "moi_phut": 0.52,
+  "ds": [
+   [
+    388.5,
+    0.6
+   ],
+   [
+    389.4,
+    0.6
+   ],
+   [
+    390.6,
+    0.6
+   ],
+   [
+    461.5,
+    1.0
+   ],
+   [
+    465.0,
+    0.9
+   ],
+   [
+    516.3,
+    0.5
+   ],
+   [
+    516.9,
+    0.6
+   ],
+   [
+    822.6,
+    0.6
+   ],
+   [
+    1031.6,
+    0.5
+   ],
+   [
+    1115.5,
+    0.6
+   ]
+  ]
+ },
+ "sfx": {
+  "ung_vien": 957,
+  "bo_vi_nhip_nhac": 17,
+  "so": 940,
+  "moi_phut": 49.0,
+  "dai_moi_phut": {
+   "<0.15": 21.7,
+   "0.15-0.6": 25.6,
+   "0.6-1.5": 1.8,
+   ">=1.5": 0.1
+  },
+  "dai_p50": 0.16,
+  "dinh_so_giong_p10_p50_p90": [
+   -14.1,
+   -5.0,
+   4.3
+  ],
+  "tren_san_p50": 11.8,
+  "pct_luc_noi": 72.9,
+  "khoang_cach_p25_p50_p75": [
+   0.3,
+   0.6,
+   1.3
+  ],
+  "theo_doan_moi_phut": {
+   "0-10": 42.8,
+   "10-55": 48.8,
+   "55-85": 52.7,
+   "85-100": 46.6
+  },
+  "moc_0_30_moi_phut": 8.0,
+  "bat": {
+   "so_bat": 558,
+   "bat_moi_phut": 29.1,
+   "pct_bat_co_tieng": 23.8,
+   "ngau_nhien": 19.0,
+   "lech_hinh_p25_p50_p75": [
+    -1.2,
+    0.6,
+    2.7
+   ],
+   "pct_tieng_co_bat": 14.9,
+   "pct_tieng_co_bat_ngau_nhien": 12.5,
+   "hist_lech_hinh_-10_10": [
+    6,
+    13,
+    10,
+    21,
+    8,
+    12,
+    12,
+    16,
+    19,
+    18,
+    16,
+    18,
+    19,
+    15,
+    20,
+    12,
+    17,
+    9,
+    9,
+    8,
+    7
+   ]
+  },
+  "cat": {
+   "so_cat": 270,
+   "pct_cat_co_tieng_120ms": 30.0,
+   "ngau_nhien": 18.7
+  },
+  "nhan_hay_gap": [
+   [
+    "Musical instrument",
+    124
+   ],
+   [
+    "Bowed string instrument",
+    45
+   ],
+   [
+    "Drum",
+    37
+   ],
+   [
+    "Cello",
+    36
+   ],
+   [
+    "Drum kit",
+    23
+   ],
+   [
+    "Thunk",
+    20
+   ],
+   [
+    "Double bass",
+    17
+   ],
+   [
+    "Guitar",
+    13
+   ],
+   [
+    "Plop",
+    10
+   ],
+   [
+    "Timpani",
+    8
+   ],
+   [
+    "Bass drum",
+    7
+   ],
+   [
+    "Animal",
+    6
+   ],
+   [
+    "Ding",
+    5
+   ],
+   [
+    "Percussion",
+    5
+   ],
+   [
+    "Computer keyboard",
+    5
+   ],
+   [
+    "Violin, fiddle",
+    4
+   ],
+   [
+    "Typing",
+    4
+   ],
+   [
+    "Dog",
+    4
+   ],
+   [
+    "Brass instrument",
+    3
+   ],
+   [
+    "Wind instrument, woodwind instrument",
+    3
+   ]
+  ]
+ },
+ "doi_bai": {
+  "lon": [
+   30.5,
+   99.5,
+   144.5,
+   183.0,
+   282.5,
+   347.5,
+   479.0,
+   534.0,
+   774.0,
+   816.0,
+   903.5,
+   1006.5,
+   1040.5
+  ],
+  "so_lon": 13,
+  "lon_moi_phut": 0.68,
+  "bai_dai_tv_s": 67.0,
+  "gat": [
+   {
+    "t": 774.0,
+    "z": 6.6,
+    "doi_muc_db": 21.8,
+    "cau": "Elon reaction?"
+   },
+   {
+    "t": 816.0,
+    "z": 7.0,
+    "doi_muc_db": 3.1,
+    "cau": "AI needs data."
+   },
+   {
+    "t": 1040.5,
+    "z": 6.3,
+    "doi_muc_db": 9.3,
+    "cau": "June 12, 2026."
+   }
+  ],
+  "so_gat": 3,
+  "gat_moi_phut": 0.16
+ },
+ "moc": {
+  "giong_tren_nen_tv_0_30": 20.6,
+  "nen_0_1s_dbfs": -35.2,
+  "giong_bat_dau_s": 0.1
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 12.7,
+  "nen_sau_chu_cuoi_tv_dbfs": -37.5,
+  "giong_tv_dbfs": -21.7,
+  "nhac_het_truoc_cuoi_s": 0.1
+ },
+ "giong": {
+  "cao_do_p10_p50_p90_hz": [
+   64.0,
+   92.0,
+   149.0
+  ],
+  "pho_bang_db": [
+   -5.8,
+   -3.9,
+   -7.1,
+   -11.4,
+   -17.0,
+   -17.8,
+   -17.1,
+   -27.9
+  ],
+  "dinh_tren_rms_db": 10.0
+ },
+ "nhac_cu_hay_gap": [
+  [
+   "Bowed string instrument",
+   0.011
+  ],
+  [
+   "Drum",
+   0.009
+  ],
+  [
+   "Cello",
+   0.008
+  ],
+  [
+   "Percussion",
+   0.008
+  ],
+  [
+   "Drum kit",
+   0.008
+  ],
+  [
+   "Orchestra",
+   0.007
+  ],
+  [
+   "Guitar",
+   0.006
+  ],
+  [
+   "Double bass",
+   0.005
+  ],
+  [
+   "Bass drum",
+   0.005
+  ],
+  [
+   "Violin, fiddle",
+   0.005
+  ],
+  [
+   "Snare drum",
+   0.004
+  ],
+  [
+   "Plucked string instrument",
+   0.004
+  ]
+ ],
+ "pct_khung_nhan_music": 85.8
+}

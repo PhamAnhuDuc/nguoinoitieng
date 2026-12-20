@@ -1,0 +1,130 @@
+{
+ "ma": "y51JjcymEAY",
+ "ten": "Singapore",
+ "ung_vien": 1691,
+ "so_cum": 2,
+ "tieng_lap_tong": 24,
+ "tieng_lap_moi_phut": 1.49,
+ "cum": [
+  {
+   "so_lan": 19,
+   "moi_phut": 1.18,
+   "t": [
+    5.03,
+    165.93,
+    172.66,
+    222.96,
+    287.96,
+    327.39,
+    327.59,
+    566.79,
+    569.26,
+    751.79,
+    756.99,
+    783.76,
+    784.16,
+    870.06,
+    873.33,
+    875.13,
+    922.29,
+    924.66,
+    938.66
+   ],
+   "dai_s": 0.024,
+   "tam_pho_hz": 818,
+   "dinh_so_giong_p50": 1.8,
+   "pct_luc_noi": 78.9,
+   "khop": {
+    "bat": {
+     "pct": 21.1,
+     "ngau_nhien": 9.4,
+     "lech_hinh_p25_p50_p75": [
+      -2.7,
+      0.9,
+      1.8
+     ]
+    },
+    "cat": {
+     "pct": 10.5,
+     "ngau_nhien": 4.6,
+     "lech_hinh_p25_p50_p75": [
+      -1.4,
+      -0.7,
+      -0.1
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Plop",
+     0.098
+    ],
+    [
+     "Musical instrument",
+     0.018
+    ],
+    [
+     "Speech",
+     0.016
+    ],
+    [
+     "Drip",
+     0.014
+    ]
+   ]
+  },
+  {
+   "so_lan": 5,
+   "moi_phut": 0.31,
+   "t": [
+    164.19,
+    182.75,
+    187.06,
+    782.57,
+    792.57
+   ],
+   "dai_s": 0.113,
+   "tam_pho_hz": 465,
+   "dinh_so_giong_p50": -10.3,
+   "pct_luc_noi": 60.0,
+   "khop": {
+    "bat": {
+     "pct": 0.0,
+     "ngau_nhien": 8.6,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    },
+    "cat": {
+     "pct": 0.0,
+     "ngau_nhien": 4.3,
+     "lech_hinh_p25_p50_p75": [
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   "nhan_panns": [
+    [
+     "Musical instrument",
+     0.025
+    ],
+    [
+     "Speech",
+     0.013
+    ],
+    [
+     "Accordion",
+     0.012
+    ],
+    [
+     "Brass instrument",
+     0.012
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "ma": "GSkySDNmjV8",
+ "ten": "Palantir",
+ "nen_0_8_so_giong": -24.8,
+ "nen_8_30_so_giong": -22.3,
+ "bum_moc": {
+  "t": 21.0,
+  "vot_db": 24.4,
+  "duoi_s": 3.2,
+  "cau_truoc": "This is Palantir, the most dangerous AI company in the world."
+ },
+ "ket": {
+  "sau_chu_cuoi_s": 10.6,
+  "rut_duoi_giong_30db_s": 0.7,
+  "nhac_ket_ngang_giong_s": 7.2,
+  "nhac_ket_so_giong_db": -8.5,
+  "cau_cuoi": "ion blurred, and now it helps shape the world it once tried to defend."
+ }
+}

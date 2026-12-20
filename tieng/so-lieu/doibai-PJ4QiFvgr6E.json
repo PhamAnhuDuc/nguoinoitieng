@@ -1,0 +1,431 @@
+{
+ "ma": "PJ4QiFvgr6E",
+ "ten": "Escobar",
+ "so": 42,
+ "moi_phut": 2.05,
+ "doan_dai_tv_s": 22.5,
+ "pct_roi_khe_cau": 35.7,
+ "doi_muc_tuyet_doi_tv_db": 4.9,
+ "ds": [
+  {
+   "t": 9.0,
+   "do_doi": 0.0104,
+   "nen_truoc_sau_db": [
+    -46.2,
+    -34.7
+   ],
+   "giua_cau": true,
+   "cau": "At his peak, he was bringing in up to $420 million a week, smuggling cocaine into America."
+  },
+  {
+   "t": 24.0,
+   "do_doi": 0.0075,
+   "nen_truoc_sau_db": [
+    -35.0,
+    -31.7
+   ],
+   "giua_cau": false,
+   "cau": "Well, it began with a very poor kid and one very simple rule."
+  },
+  {
+   "t": 55.0,
+   "do_doi": 0.0078,
+   "nen_truoc_sau_db": [
+    -32.8,
+    -31.6
+   ],
+   "giua_cau": true,
+   "cau": "And young Pablo isn't very interested in school."
+  },
+  {
+   "t": 92.5,
+   "do_doi": 0.0046,
+   "nen_truoc_sau_db": [
+    -42.3,
+    -31.0
+   ],
+   "giua_cau": true,
+   "cau": "Meanwhile, a thousand miles north, America was picking up a new hobby."
+  },
+  {
+   "t": 108.5,
+   "do_doi": 0.0072,
+   "nen_truoc_sau_db": [
+    -33.2,
+    -29.5
+   ],
+   "giua_cau": true,
+   "cau": "Here's how they made it."
+  },
+  {
+   "t": 168.5,
+   "do_doi": 0.0124,
+   "nen_truoc_sau_db": [
+    -27.1,
+    -35.0
+   ],
+   "giua_cau": false,
+   "cau": "Every mule had to be found, paid, packed by hand, and coached."
+  },
+  {
+   "t": 180.5,
+   "do_doi": 0.0136,
+   "nen_truoc_sau_db": [
+    -35.9,
+    -51.5
+   ],
+   "giua_cau": false,
+   "cau": "And what's inside the shoes?"
+  },
+  {
+   "t": 210.5,
+   "do_doi": 0.0152,
+   "nen_truoc_sau_db": [
+    -33.6,
+    -30.7
+   ],
+   "giua_cau": false,
+   "cau": "Until June 1976."
+  },
+  {
+   "t": 248.5,
+   "do_doi": 0.0066,
+   "nen_truoc_sau_db": [
+    -30.4,
+    -28.5
+   ],
+   "giua_cau": false,
+   "cau": "Because he does."
+  },
+  {
+   "t": 261.5,
+   "do_doi": 0.006,
+   "nen_truoc_sau_db": [
+    -31.8,
+    -38.7
+   ],
+   "giua_cau": false,
+   "cau": "Just kidding."
+  },
+  {
+   "t": 277.0,
+   "do_doi": 0.0056,
+   "nen_truoc_sau_db": [
+    -42.1,
+    -51.5
+   ],
+   "giua_cau": true,
+   "cau": "ChatLLM by Abacus AI puts them all in one place."
+  },
+  {
+   "t": 335.0,
+   "do_doi": 0.0055,
+   "nen_truoc_sau_db": [
+    -45.3,
+    -33.6
+   ],
+   "giua_cau": false,
+   "cau": "Okay, back to the video."
+  },
+  {
+   "t": 355.0,
+   "do_doi": 0.0111,
+   "nen_truoc_sau_db": [
+    -29.8,
+    -32.7
+   ],
+   "giua_cau": true,
+   "cau": "So that became Pablo's business model."
+  },
+  {
+   "t": 375.5,
+   "do_doi": 0.0108,
+   "nen_truoc_sau_db": [
+    -29.8,
+    -32.3
+   ],
+   "giua_cau": true,
+   "cau": "And now it's time to make it a lot bigger."
+  },
+  {
+   "t": 432.0,
+   "do_doi": 0.0048,
+   "nen_truoc_sau_db": [
+    -35.3,
+    -41.1
+   ],
+   "giua_cau": true,
+   "cau": "Then he stretched the airstrip to 3 ,300 feet and put radar on it."
+  },
+  {
+   "t": 487.0,
+   "do_doi": 0.0155,
+   "nen_truoc_sau_db": [
+    -30.7,
+    -38.4
+   ],
+   "giua_cau": true,
+   "cau": "The world gave this group a name, the Medellin Cartel."
+  },
+  {
+   "t": 511.5,
+   "do_doi": 0.0131,
+   "nen_truoc_sau_db": [
+    -35.8,
+    -39.7
+   ],
+   "giua_cau": false,
+   "cau": "Boss, we have a problem."
+  },
+  {
+   "t": 563.0,
+   "do_doi": 0.0097,
+   "nen_truoc_sau_db": [
+    -40.4,
+    -32.0
+   ],
+   "giua_cau": true,
+   "cau": "He also spent it on the poor."
+  },
+  {
+   "t": 580.5,
+   "do_doi": 0.0066,
+   "nen_truoc_sau_db": [
+    -31.5,
+    -33.9
+   ],
+   "giua_cau": true,
+   "cau": "He was El Patron, a Colombian Robin Hood."
+  },
+  {
+   "t": 604.5,
+   "do_doi": 0.0134,
+   "nen_truoc_sau_db": [
+    -32.9,
+    -35.0
+   ],
+   "giua_cau": true,
+   "cau": "Yet, this is also the exact time when everything started falling apart."
+  },
+  {
+   "t": 655.0,
+   "do_doi": 0.0083,
+   "nen_truoc_sau_db": [
+    -35.1,
+    -51.8
+   ],
+   "giua_cau": false,
+   "cau": "They seized about 13 .8 tons of cocaine, the biggest drug bust Latin America had ever seen, and Pabl"
+  },
+  {
+   "t": 683.5,
+   "do_doi": 0.0092,
+   "nen_truoc_sau_db": [
+    -33.9,
+    -38.8
+   ],
+   "giua_cau": true,
+   "cau": "So Pablo ran."
+  },
+  {
+   "t": 711.5,
+   "do_doi": 0.0127,
+   "nen_truoc_sau_db": [
+    -31.0,
+    -38.8
+   ],
+   "giua_cau": true,
+   "cau": "So for everyone's sake, make the right choice."
+  },
+  {
+   "t": 731.0,
+   "do_doi": 0.0117,
+   "nen_truoc_sau_db": [
+    -43.2,
+    -36.9
+   ],
+   "giua_cau": true,
+   "cau": "The same judges deciding whether the country could extradite its drug lords."
+  },
+  {
+   "t": 753.5,
+   "do_doi": 0.0137,
+   "nen_truoc_sau_db": [
+    -33.6,
+    -28.8
+   ],
+   "giua_cau": true,
+   "cau": "His campaign passed to a young economist named Cesar Gaviria."
+  },
+  {
+   "t": 769.5,
+   "do_doi": 0.0194,
+   "nen_truoc_sau_db": [
+    -27.6,
+    -38.1
+   ],
+   "giua_cau": true,
+   "cau": "$4 ,300 for every officer killed."
+  },
+  {
+   "t": 785.0,
+   "do_doi": 0.011,
+   "nen_truoc_sau_db": [
+    -38.0,
+    -37.1
+   ],
+   "giua_cau": true,
+   "cau": "Journalists and the children of Colombia's most powerful people were kidnapped, including the daught"
+  },
+  {
+   "t": 798.0,
+   "do_doi": 0.0127,
+   "nen_truoc_sau_db": [
+    -35.7,
+    -35.3
+   ],
+   "giua_cau": false,
+   "cau": "The country was exhausted."
+  },
+  {
+   "t": 828.5,
+   "do_doi": 0.0099,
+   "nen_truoc_sau_db": [
+    -30.8,
+    -31.1
+   ],
+   "giua_cau": false,
+   "cau": "What?"
+  },
+  {
+   "t": 847.5,
+   "do_doi": 0.0126,
+   "nen_truoc_sau_db": [
+    -30.0,
+    -29.7
+   ],
+   "giua_cau": false,
+   "cau": "And the prison he'd insisted on building himself?"
+  },
+  {
+   "t": 865.0,
+   "do_doi": 0.0086,
+   "nen_truoc_sau_db": [
+    -30.1,
+    -29.2
+   ],
+   "giua_cau": true,
+   "cau": "It had a soccer field, a bar, a jacuzzi, a waterfall, even a giant dollhouse for when his daughter v"
+  },
+  {
+   "t": 946.5,
+   "do_doi": 0.0131,
+   "nen_truoc_sau_db": [
+    -32.8,
+    -38.7
+   ],
+   "giua_cau": true,
+   "cau": "For the first time in his life, Pablo was the one being hunted."
+  },
+  {
+   "t": 1025.5,
+   "do_doi": 0.0068,
+   "nen_truoc_sau_db": [
+    -32.8,
+    -37.7
+   ],
+   "giua_cau": true,
+   "cau": "They bombed his properties, they hunted his lawyers, his accountants, his bodyguards."
+  },
+  {
+   "t": 1042.0,
+   "do_doi": 0.0159,
+   "nen_truoc_sau_db": [
+    -41.0,
+    -32.7
+   ],
+   "giua_cau": false,
+   "cau": "One by one, his network collapsed, his men surrendered or died."
+  },
+  {
+   "t": 1069.5,
+   "do_doi": 0.0053,
+   "nen_truoc_sau_db": [
+    -32.9,
+    -38.8
+   ],
+   "giua_cau": false,
+   "cau": "The day after his 44th birthday, Pablo made that call."
+  },
+  {
+   "t": 1093.5,
+   "do_doi": 0.0058,
+   "nen_truoc_sau_db": [
+    -37.3,
+    -37.5
+   ],
+   "giua_cau": true,
+   "cau": "Longer than he had ever stayed on a call."
+  },
+  {
+   "t": 1122.0,
+   "do_doi": 0.0092,
+   "nen_truoc_sau_db": [
+    -35.8,
+    -48.2
+   ],
+   "giua_cau": true,
+   "cau": "And suddenly, Pablo Escobar died on that rooftop."
+  },
+  {
+   "t": 1139.5,
+   "do_doi": 0.008,
+   "nen_truoc_sau_db": [
+    -37.4,
+    -37.4
+   ],
+   "giua_cau": true,
+   "cau": "Either way, he got exactly what he'd always wished for."
+  },
+  {
+   "t": 1152.5,
+   "do_doi": 0.0123,
+   "nen_truoc_sau_db": [
+    -35.0,
+    -40.0
+   ],
+   "giua_cau": true,
+   "cau": "The Cali Cartel, the same people who helped bankroll the hunt, simply took over his market."
+  },
+  {
+   "t": 1170.5,
+   "do_doi": 0.0108,
+   "nen_truoc_sau_db": [
+    -37.3,
+    -37.7
+   ],
+   "giua_cau": true,
+   "cau": "By 2024, a UN estimate put Colombia's cocaine production at around 3 ,000 tons a year."
+  },
+  {
+   "t": 1192.0,
+   "do_doi": 0.006,
+   "nen_truoc_sau_db": [
+    -38.5,
+    -40.5
+   ],
+   "giua_cau": true,
+   "cau": "And yet, when Pablo was buried, around 25 ,000 people came to his funeral."
+  },
+  {
+   "t": 1219.0,
+   "do_doi": 0.0142,
+   "nen_truoc_sau_db": [
+    -36.2,
+    -20.8
+   ],
+   "giua_cau": false,
+   "cau": "Your choice."
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "ma": "GSkySDNmjV8",
+ "ten": "Palantir",
+ "dai_s": 918.1,
+ "tron": {
+  "I": -18.5,
+  "LRA": 3.5,
+  "dinh": 0.0
+ },
+ "lang": {
+  "-50": {
+   "so": 0,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": []
+  },
+  "-40": {
+   "so": 1,
+   "giua_bai": 1,
+   "giua_moi_phut": 0.07,
+   "ds": [
+    {
+     "t0": 355.97,
+     "dai": 0.56,
+     "pct": 38.8,
+     "chu_truoc": "hands. Now back to the video.",
+     "het_cau_truoc": true,
+     "chu_sau": "promise had become a product. And",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2215,
+  "chu_moi_phut_ca_bai": 146.4,
+  "so_cau": 284,
+  "chu_moi_cau_tv": 7.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.44,
+   0.6,
+   0.79
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 4.64,
+  "pct_thoi_gian_co_loi": 77.7,
+  "chu_dau_s": 0.0,
+  "cau_dau": "Born from the ashes of 9 -11 and funded by the CIA, one company built an AI to see everything and everyone.",
+  "sau_chu_cuoi_s": 10.6
+ },
+ "moc_M_tv": -19.8,
+ "ket_M_tv": -27.1,
+ "than_M_tv": -19.4
+}

@@ -1,0 +1,534 @@
+{
+ "_ghi": "tờ cảnh của ví dụ đầy đủ (đoạn 60 giây Blockbuster, đã qua: giám khảo 8/10) — mọi công cụ trong may/cong-cu đọc tệp này",
+ "ma_video": {
+  "1GowFT": "1GowFTjbUnk",
+  "AKrjI9": "AKrjI9m6fpk",
+  "eS1zZK": "eS1zZKHFzwE",
+  "PJ4QiF": "PJ4QiFvgr6E",
+  "tsZIyy": "tsZIyy18qIo",
+  "H5GYXh": "H5GYXhpE5yI",
+  "rkJ9v-": "rkJ9v-GJzLw",
+  "npoPed": "npoPedEq3hs",
+  "GSkySD": "GSkySDNmjV8",
+  "adpt6K": "adpt6KW4Jb4",
+  "sMH8Wc": "sMH8WchxQR8",
+  "LuEcoq": "LuEcoqizj0o"
+ },
+ "canh": [
+  {
+   "ma": "S01",
+   "t0": 0,
+   "t1": 1.55,
+   "mau": [
+    [
+     "tsZIyy",
+     24.0
+    ],
+    [
+     "eS1zZK",
+     25.0
+    ]
+   ],
+   "so": [
+    "eS1zZK",
+    38.5
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S02",
+   "t0": 1.55,
+   "t1": 5.25,
+   "mau": [
+    [
+     "1GowFT",
+     53.5
+    ],
+    [
+     "AKrjI9",
+     54.5
+    ]
+   ],
+   "so": [
+    "AKrjI9",
+    54.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S03",
+   "t0": 5.25,
+   "t1": 8.85,
+   "mau": [
+    [
+     "1GowFT",
+     502.0
+    ],
+    [
+     "1GowFT",
+     234.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    502.0
+   ],
+   "the_den": false,
+   "ev": {
+    "dat": 6.4
+   }
+  },
+  {
+   "ma": "S04",
+   "t0": 8.85,
+   "t1": 12.6,
+   "mau": [
+    [
+     "AKrjI9",
+     46.0
+    ],
+    [
+     "AKrjI9",
+     34.5
+    ]
+   ],
+   "so": [
+    "AKrjI9",
+    46.5
+   ],
+   "the_den": false,
+   "ev": {
+    "dap": 10.9
+   }
+  },
+  {
+   "ma": "S05",
+   "t0": 12.6,
+   "t1": 15.15,
+   "mau": [
+    [
+     "eS1zZK",
+     22.5
+    ],
+    [
+     "tsZIyy",
+     21.0
+    ]
+   ],
+   "so": null,
+   "the_den": true
+  },
+  {
+   "ma": "S06",
+   "t0": 15.15,
+   "t1": 17.7,
+   "mau": [
+    [
+     "PJ4QiF",
+     1.0
+    ],
+    [
+     "1GowFT",
+     202.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    108.5
+   ],
+   "the_den": false,
+   "ev": {
+    "hien": 15.9
+   }
+  },
+  {
+   "ma": "S07",
+   "t0": 17.7,
+   "t1": 20.0,
+   "mau": [
+    [
+     "1GowFT",
+     24.5
+    ],
+    [
+     "1GowFT",
+     25.5
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    24.5
+   ],
+   "the_den": false,
+   "ev": {
+    "roi": 18.6
+   }
+  },
+  {
+   "ma": "S08",
+   "t0": 20.0,
+   "t1": 23.7,
+   "mau": [
+    [
+     "AKrjI9",
+     202.0
+    ],
+    [
+     "eS1zZK",
+     28.5
+    ]
+   ],
+   "so": [
+    "AKrjI9",
+    202.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S09",
+   "t0": 23.7,
+   "t1": 26.1,
+   "mau": [
+    [
+     "AKrjI9",
+     6.5
+    ],
+    [
+     "H5GYXh",
+     860.5
+    ]
+   ],
+   "so": [
+    "AKrjI9",
+    6.5
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S10",
+   "t0": 26.1,
+   "t1": 28.1,
+   "mau": [
+    [
+     "tsZIyy",
+     21.0
+    ],
+    [
+     "1GowFT",
+     28.0
+    ]
+   ],
+   "so": null,
+   "the_den": true,
+   "chuong": true
+  },
+  {
+   "ma": "S11",
+   "t0": 28.1,
+   "t1": 30.8,
+   "mau": [
+    [
+     "PJ4QiF",
+     10.5
+    ],
+    [
+     "PJ4QiF",
+     46.5
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    207.5
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S12",
+   "t0": 30.8,
+   "t1": 34.6,
+   "mau": [
+    [
+     "1GowFT",
+     170.0
+    ],
+    [
+     "1GowFT",
+     336.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    170.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S13",
+   "t0": 34.6,
+   "t1": 37.8,
+   "mau": [
+    [
+     "AKrjI9",
+     202.0
+    ],
+    [
+     "H5GYXh",
+     9.5
+    ]
+   ],
+   "so": [
+    "AKrjI9",
+    46.5
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S14",
+   "t0": 37.8,
+   "t1": 42.3,
+   "mau": [
+    [
+     "AKrjI9",
+     32.5
+    ],
+    [
+     "1GowFT",
+     272.0
+    ]
+   ],
+   "so": [
+    "AKrjI9",
+    54.0
+   ],
+   "the_den": false,
+   "ev": {
+    "hien": 39.2
+   }
+  },
+  {
+   "ma": "S15",
+   "t0": 42.3,
+   "t1": 46.9,
+   "mau": [
+    [
+     "1GowFT",
+     202.0
+    ],
+    [
+     "1GowFT",
+     181.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    202.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S16",
+   "t0": 46.9,
+   "t1": 49.35,
+   "mau": [
+    [
+     "PJ4QiF",
+     351.5
+    ],
+    [
+     "GSkySD",
+     515.5
+    ]
+   ],
+   "so": [
+    "PJ4QiF",
+    351.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S17",
+   "t0": 49.35,
+   "t1": 52.65,
+   "mau": [
+    [
+     "H5GYXh",
+     1047.0
+    ],
+    [
+     "LuEcoq",
+     173.5
+    ]
+   ],
+   "so": [
+    "PJ4QiF",
+    374.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S18",
+   "t0": 52.65,
+   "t1": 55.95,
+   "mau": [
+    [
+     "tsZIyy",
+     23.0
+    ],
+    [
+     "tsZIyy",
+     25.5
+    ]
+   ],
+   "so": [
+    "tsZIyy",
+    24.5
+   ],
+   "the_den": false,
+   "ev": {
+    "tat": 54.1
+   }
+  },
+  {
+   "ma": "S19",
+   "t0": 55.95,
+   "t1": 59.95,
+   "mau": [
+    [
+     "1GowFT",
+     603.5
+    ],
+    [
+     "H5GYXh",
+     18.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    603.5
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S20",
+   "t0": 59.95,
+   "t1": 63.8,
+   "mau": [
+    [
+     "AKrjI9",
+     202.0
+    ],
+    [
+     "eS1zZK",
+     39.5
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    227.0
+   ],
+   "the_den": false
+  },
+  {
+   "ma": "S21",
+   "t0": 63.8,
+   "t1": 65.73,
+   "mau": [
+    [
+     "1GowFT",
+     553.0
+    ],
+    [
+     "1GowFT",
+     14.0
+    ]
+   ],
+   "so": [
+    "1GowFT",
+    553.0
+   ],
+   "the_den": false
+  }
+ ],
+ "noi": {
+  "01": [
+   "founder",
+   "Buy our little company. Fifty million dollars.",
+   5.6,
+   8.58
+  ],
+  "16": [
+   "gates",
+   "Success is a lousy teacher.",
+   57.8,
+   59.74
+  ],
+  "17": [
+   "gates",
+   "It seduces smart people into thinking they can't lose.",
+   60.24,
+   63.48
+  ]
+ },
+ "dat_canh": [
+  [
+   "qua vai đầu 3/4 sau (S03)",
+   [
+    "1GowFT",
+    203.5
+   ],
+   38.6,
+   6.4,
+   "mạnh"
+  ],
+  [
+   "sau bàn chéo + người tiền cảnh bị cắt (S04)",
+   [
+    "AKrjI9",
+    46.5
+   ],
+   31.2,
+   10.6,
+   "mạnh"
+  ],
+  [
+   "đi bộ cắt ngang gối (S02)",
+   [
+    "AKrjI9",
+    54.0
+   ],
+   48.5,
+   4.0,
+   "mạnh"
+  ],
+  [
+   "cận 2 người cảnh ngày — màu da, trắng (S06)",
+   [
+    "1GowFT",
+    108.5
+   ],
+   40.5,
+   17.2,
+   "mạnh"
+  ],
+  [
+   "đám đông trong cửa hàng (S12)",
+   [
+    "AKrjI9",
+    41.0
+   ],
+   6.2,
+   34.4,
+   "yếu"
+  ],
+  [
+   "sân khấu + khán giả tiền cảnh (S19, vừa vá)",
+   [
+    "1GowFT",
+    603.5
+   ],
+   6.2,
+   58.6,
+   "vừa"
+  ]
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "ma": "AKrjI9m6fpk",
+ "ten": "Epstein",
+ "dai_s": 752.3,
+ "tron": {
+  "I": -18.1,
+  "LRA": 4.0,
+  "dinh": 0.1
+ },
+ "lang": {
+  "-50": {
+   "so": 0,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": []
+  },
+  "-40": {
+   "so": 2,
+   "giua_bai": 0,
+   "giua_moi_phut": 0.0,
+   "ds": [
+    {
+     "t0": 741.36,
+     "dai": 0.94,
+     "pct": 98.5,
+     "chu_truoc": "treated as though they were good.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 751.44,
+     "dai": 0.64,
+     "pct": 99.9,
+     "chu_truoc": "treated as though they were good.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 1911,
+  "chu_moi_phut_ca_bai": 155.4,
+  "so_cau": 216,
+  "chu_moi_cau_tv": 7.0,
+  "khe_giua_cau_s": [
+   0.32,
+   0.44,
+   0.64,
+   0.88
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.02,
+  "pct_thoi_gian_co_loi": 79.2,
+  "chu_dau_s": 0.0,
+  "cau_dau": "August 10, 2019.",
+  "sau_chu_cuoi_s": 14.6
+ },
+ "moc_M_tv": -18.7,
+ "ket_M_tv": -32.8,
+ "than_M_tv": -18.6
+}

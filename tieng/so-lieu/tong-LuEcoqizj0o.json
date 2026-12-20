@@ -1,0 +1,110 @@
+{
+ "ma": "LuEcoqizj0o",
+ "ten": "Depression",
+ "dai_s": 988.8,
+ "tron": {
+  "I": -17.8,
+  "LRA": 4.1,
+  "dinh": -0.1
+ },
+ "lang": {
+  "-50": {
+   "so": 1,
+   "giua_bai": 1,
+   "giua_moi_phut": 0.06,
+   "ds": [
+    {
+     "t0": 76.27,
+     "dai": 0.51,
+     "pct": 7.7,
+     "chu_truoc": "industry gets pulled into the slipstream.",
+     "het_cau_truoc": true,
+     "chu_sau": "American economy isn't just growing, it's",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    }
+   ]
+  },
+  "-40": {
+   "so": 5,
+   "giua_bai": 2,
+   "giua_moi_phut": 0.12,
+   "ds": [
+    {
+     "t0": 76.09,
+     "dai": 0.71,
+     "pct": 7.7,
+     "chu_truoc": "industry gets pulled into the slipstream.",
+     "het_cau_truoc": true,
+     "chu_sau": "American economy isn't just growing, it's",
+     "sau_co_so": false,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 501.31,
+     "dai": 0.82,
+     "pct": 50.7,
+     "chu_truoc": "had nothing left to breathe in.",
+     "het_cau_truoc": true,
+     "chu_sau": "Unemployment soared to 25%. One in",
+     "sau_co_so": true,
+     "sau_chu_cuoi": false,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 968.33,
+     "dai": 0.67,
+     "pct": 97.9,
+     "chu_truoc": "the whole world would feel it.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 977.96,
+     "dai": 0.74,
+     "pct": 98.9,
+     "chu_truoc": "the whole world would feel it.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    },
+    {
+     "t0": 987.85,
+     "dai": 0.64,
+     "pct": 99.9,
+     "chu_truoc": "the whole world would feel it.",
+     "het_cau_truoc": true,
+     "sau_chu_cuoi": true,
+     "truoc_chu_dau": false
+    }
+   ]
+  }
+ },
+ "giong": {
+  "so_chu": 2434,
+  "chu_moi_phut_ca_bai": 150.9,
+  "so_cau": 353,
+  "chu_moi_cau_tv": 5.0,
+  "khe_giua_cau_s": [
+   0.3,
+   0.42,
+   0.58,
+   0.82
+  ],
+  "khe_giua_chu_trong_cau_s": [
+   0.0,
+   0.0
+  ],
+  "khe_cau_ge_0.6s_moi_phut": 5.04,
+  "pct_thoi_gian_co_loi": 75.8,
+  "chu_dau_s": 0.0,
+  "cau_dau": "It's the Great Depression.",
+  "sau_chu_cuoi_s": 21.1
+ },
+ "moc_M_tv": -18.8,
+ "ket_M_tv": -32.5,
+ "than_M_tv": -18.5
+}
