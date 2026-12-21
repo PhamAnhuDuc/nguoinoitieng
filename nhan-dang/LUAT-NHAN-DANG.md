@@ -42,12 +42,86 @@
 
 Gộp lại bằng `ND(...)`, gán vào `after` của vai. Thứ tự trong `ND` là thứ tự vẽ đè.
 
-## Bốn cái bẫy đã gặp (đọc trước khi dựng)
+## BƯỚC 0 — Tra ảnh tư liệu TRƯỚC khi viết vai (bắt buộc)
+
+**Không viết một dòng vai nào trước khi đã nhìn ảnh người thật.** Đoán từ trí nhớ là vẽ sai:
+đã vấp đủ cả ba kiểu — bỏ sót đặc điểm lớn nhất (Lutnick có **râu quai nón bạc đầy** mà bản đầu
+không có râu), thêm thứ không có (Himes và Letitia James bị cho **đeo kính**, đời thật không đeo),
+và sai kiểu tóc (Stefanik, Kress, James đều để **tóc dài xoã**, bản đầu vẽ tóc ngắn / đuôi ngựa).
+
+**Claude đọc được chữ trên mạng nhưng KHÔNG xem được ảnh trong kết quả tìm kiếm.** Phải tải ảnh
+về đĩa rồi mở bằng công cụ đọc tệp thì mới nhìn được. Công cụ làm sẵn việc đó:
+
+```bash
+python -I nhan-dang/tim_anh.py _lam/<tên> "Tên Một" "Tên Hai" ...
+python -I nhan-dang/tim_anh.py _lam/<tên> --tu-loi      # tự nhặt tên trong loi.md
+```
+
+Ra `<dự án>/anh-tu-lieu/TO-ANH.jpg` (tờ ghép, **mở ra nhìn**) + `NGUON.md` (ai lấy ở đâu,
+ai không có). Chỉ lấy ảnh Wikipedia / Wikimedia Commons.
+
+**Công cụ có thể trả NHẦM NGƯỜI.** Trang "Kimberly Powell" trả về ảnh Jensen Huang đang điều trần.
+Nên **luôn mở tờ ảnh ra soi**, thấy sai thì xoá tệp đó và coi như không có ảnh.
+
+**Không tìm được ảnh thì KHÔNG đoán mặt** (luật N6). Để tạo hình trung tính, ghi thẳng trong mã
+`// GHI CHÚ NGUỒN (N6): không có ảnh tham chiếu đã kiểm chứng — không phải chân dung`,
+và **nói thật với chủ kênh** là người nào chỉ là tạo hình phân biệt.
+
+### Nhìn ảnh thì ghi ra 5 ô này, rồi mới dịch sang hàm vẽ
+
+| Ô | Hỏi gì | Dịch sang |
+|---|---|---|
+| Tóc | dài hay ngắn? xoã, buộc hay vuốt ngược? hói tới đâu? màu gì? | `hairStyle: 'long' / 'short' / 'bu'` hoặc `tocVuotNguoc` / `tocBuXu` (+ `duoiNgua` nếu buộc) |
+| Mặt | râu? kính (kiểu gì)? nếp nhăn, túi mắt, hàm | `rauQuaiNon` `rauCam` `kinhDay(...)` `nhanTran` `tuiMat` `hamVuong` |
+| Đồ | vest màu gì, cà vạt màu gì, có áo khoác riêng không | `cloth` `tie` `shirt` `aoKhoacDa` `coLo` `theDeoCo` |
+| Da | sáng, rám hay sẫm | `skinC: SKIN.peach / tan / brown` |
+| Dáng | gầy hay đậm người | `hamVuong({ do })`, `camChe` |
+
+### Không có ảnh thì vẽ ĐƠN GIẢN và DỄ NHÌN — đừng đắp nét già
+
+Nét già (`nhanTran`, `ranhMuiMa`, `chanChim`, `tuiMat`, `hamVuong`) chỉ dùng khi **ảnh thật có**.
+Không có ảnh mà vẫn đắp vào thì vừa **bịa mặt người thật**, vừa làm nhân vật xấu đi không vì lý do gì
+— chủ kênh sẽ trả lại. Người không có ảnh thì chỉ cần **3 dấu rẻ tiền mà rõ**:
+
+1. **kiểu tóc + màu tóc** (dùng `hairStyle` của bộ máy cho chắc: `'long'`, `'short'`, `'bu'`)
+2. **màu áo** khác hẳn các vai còn lại
+3. **một món đồ**: `theDeoCo` (thẻ đeo cổ), `coLo` (cổ lọ), `kinhDay`, `aoKhoacDa`
+
+Mặt để trơn. Người xem nhận ra nhân vật bằng **tóc + màu áo**, không bằng nếp nhăn.
+
+> Bài Nvidia 2026: Alice Huang, Kimberly Powell, Wally Liaw đều không có ảnh tự do. Bản đầu đắp
+> `chanChim` + `ranhMuiMa` + `tuiMat` + `hamVuong` → ba người trông già và nặng nề, chủ kênh bắt vẽ lại.
+> Bản sau chỉ giữ tóc dài + màu áo + thẻ đeo cổ, nhìn sạch hẳn.
+
+### Vai phải khớp KỊCH BẢN, không chỉ khớp ảnh
+
+Một người có thể mặc khác nhau ở các đoạn khác nhau của bài. Lời đọc nói gì thì vẽ nấy:
+làm **thêm một biến thể vai**, giữ nguyên mặt – tóc – kính, chỉ đổi quần áo.
+
+> Ví dụ bài Nvidia 2026: `JENSEN` mặc áo khoác da (dấu nhận ra của ông), nhưng lời đọc nói
+> *"phải mặc vest nghiêm chỉnh bước vào phiên điều trần"* — nên có thêm `JENSEN_VEST`
+> (vest xanh than, cà vạt xanh) dùng riêng cho 4 cảnh điều trần, đúng như ảnh phiên Thượng viện.
+
+Cách soát: với mỗi người, liệt kê các cảnh họ xuất hiện, đọc câu lời đọc đi kèm, hỏi
+"câu này có tả họ đang ở đâu, mặc gì, làm gì không?" — có thì vai phải theo.
+
+## Bảy cái bẫy đã gặp (đọc trước khi dựng)
 
 1. **Quay lưng (`back: true`) không dùng nét tóc tự vẽ** — bộ gốc có hình tóc sau đầu riêng và **bỏ qua `hairStyle: 'none'`**, lấy màu ở `ch.hair` (mặc định đen `#2f302f`). Vai nào có tóc tự vẽ thì **bắt buộc** đặt thêm `hair` + `hairHi` đúng màu, nếu không quay lưng sẽ thành tóc đen. `ND` tự tắt mọi nét mặt khi `back: true`.
 2. **Ngồi gục (`dang: 'ngoiGuc'`) đổi khung toạ độ** — `ND` tự tắt các nét vẽ trên thân (`aoKhoacDa`, `coLo`, `theDeoCo`); nét mặt và tóc vẫn chạy. Cảnh ngồi thì nhân vật mất dấu áo, nên đừng đặt cảnh nhận diện đầu tiên ở tư thế ngồi.
 3. **Kính của bộ và kính của lớp này chồng nhau** — dùng `kinhDay` thì phải `glasses: false`. Đổi lại, cảnh quay lưng sẽ mất mép kính ở rìa mặt; cần thì truyền `glasses: true` riêng cho đúng cảnh đó.
 4. **Nét mặt đè lên tóc của bộ** — `nhanTran` vẽ sau khi đầu đã xong, nên nếu vai dùng `hairStyle: 'short'` (mái phủ thấp) thì nếp nhăn sẽ nằm trên tóc. Dùng `nhanTran` với tóc tự vẽ, `'bald'`, hoặc hạ `y0`.
+
+5. **`duoiNgua` CHỈ là cái đuôi, không có khối tóc trên đầu** — gọi một mình thì nhân vật thành **trọc đầu đeo đuôi sam**. Luôn ghép một khối tóc nền trước nó: `ND(tocBuXu({ mau }), duoiNgua({ mau }), ...)`, cùng màu. (Gặp ở Alice Huang và Stefanik, bài Nvidia 2026.)
+6. **Tóc sát màu da thì biến mất** — tóc vàng tro `#b9a989` trên da `SKIN.peach` cho ra một cái đầu trọc, hai mép răng cưa của `tocBuXu` trông như hai cái tai. Tóc sáng phải **đậm hơn da ít nhất 3–4 bậc** (`#8a7446` trở xuống trên da peach). Cùng lý do: `tocVuotNguoc` với `hoi` ≥ 0,6 đọc ra là hói hẳn, không phải "trán cao" — muốn thấy vành tóc thì để `hoi` ≤ 0,5.
+7. **`tocBuXu` nuốt mặt trên nền da sẫm** — khối tóc của nó phủ xuống tận gò má; với `SKIN.brown` thì tóc đen + da sẫm dính thành một mảng tối, mất sạch nét mặt, và trông như biếm hoạ. Với da sẫm hãy dùng `hairStyle` có sẵn của bộ (`'short'`, `'long'`, `'bu'`) và để `after` lo phần nét mặt; kính thì chọn `kinhDay('khongVien')` cho khỏi che mắt. (Gặp ở Letitia James, bài Nvidia 2026.)
+
+**Cách bắt ba bẫy này:** dựng thử **một khung cho mỗi người có tên** rồi mở ảnh ra nhìn, trước khi dựng cả bài.
+```bash
+# lấy khung giữa của cảnh đầu tiên mỗi vai, ghép thành một tờ để soi một lượt
+HTML=index.html node ../../../may/render.js preview <danh sách khung> ../xem
+python -I may/cong-cu/luoi.py _lam/<tên>/xem
+```
 
 ## Chân tay dày (`chan-tay.js`) — thay tay que 1 nét của bộ
 
@@ -91,9 +165,15 @@ tay trên 73 khung, `soat_tay.js` kết luận ĐẠT.
 - [ ] Mỗi người thật có tên đều có khối riêng trong `vai-that.js`, có chú thích nguồn + 3 dấu
 - [ ] Soi khung cận: nét mặt có đúng tuổi nhân vật ở thời điểm truyện không
 - [ ] Soi khung quay lưng: tóc đúng màu (bẫy 1)
+- [ ] **Đã chạy `tim_anh.py` và MỞ `TO-ANH.jpg` ra nhìn trước khi viết vai** (bước 0)
+- [ ] Người không có ảnh tư liệu: mã có ghi chú N6, và đã nói thật với chủ kênh
+- [ ] Người không có ảnh: **mặt để trơn**, không đắp nếp nhăn / túi mắt / hàm bạnh
+- [ ] Vai khớp lời đọc, không chỉ khớp ảnh (cảnh điều trần thì mặc vest…)
+- [ ] **Dựng thử 1 khung cho MỖI người có tên, mở ảnh ra nhìn** — tóc có hiện không, mặt có đọc được không (bẫy 5, 6, 7)
+- [ ] Người thật có tên không được vẽ bằng người que chung + nhãn tên: nhãn tên phải trỏ vào một nhân vật CÓ nét riêng
 - [ ] Không có nét nào bóp méo để chế giễu (N4)
 - [ ] Nhãn tên vẫn có ở lần xuất hiện đầu (N5)
 - [ ] Hai người khác nhau trong cùng video không đội cùng một bộ nét
 - [ ] Dùng tay dày: mọi nhân vật gọi qua `NGUOI(...)`, và `soat_tay.js` báo số "lượt vẽ tay" > 0
 
-Last updated: 2026-12-20 — lớp nhận dạng v1.1: thêm chân tay dày (`chan-tay.js`, `NGUOI()`), dựng và soi trên 6 khung thử (`_lam/thu-nhan-vat/`) · v1.0: nét mặt + tóc + đồ (`net-mat.js`, `vai-that.js`)
+Last updated: 2026-12-21 — lớp nhận dạng v1.4: thêm luật "không có ảnh thì vẽ đơn giản, mặt để trơn, không đắp nét già" · v1.3: thêm BƯỚC 0 tra ảnh tư liệu bắt buộc + công cụ `tim_anh.py` + bảng 5 ô đọc ảnh + luật vai phải khớp kịch bản (biến thể trang phục) · v1.2: thêm bẫy 5, 6, 7 (duôi ngựa thiếu khối tóc · tóc sát màu da · tocBuXu nuốt mặt da sẫm) + bước dựng thử một khung mỗi người, rút từ bài Nvidia 2026 · v1.1: thêm chân tay dày (`chan-tay.js`, `NGUOI()`), dựng và soi trên 6 khung thử (`_lam/thu-nhan-vat/`) · v1.0: nét mặt + tóc + đồ (`net-mat.js`, `vai-that.js`)
