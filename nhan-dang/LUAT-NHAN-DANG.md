@@ -65,8 +65,8 @@ bộ, rồi gắn nét chân tay vào đầu chuỗi `after`. **Mọi tham số 
 
 | Thêm vào mỗi tay | Nghĩa |
 |---|---|
-| `ban: 'buong'` (mặc định) · `'nam'` · `'xoe'` · `'chi'` · `false` | kiểu bàn tay. `point: true` của bộ tự thành `'chi'` |
-| `banCo: 1.2` | phóng to bàn tay riêng tay đó |
+| `ban: 'buong'` (mặc định) · `'nam'` · `'xoe'` · `'chi'` · `'like'` · `'hi'` · `false` | kiểu bàn tay (6 dáng sắc nét, tự lật chiều ngón cái đúng giải phẫu). `point: true` của bộ tự thành `'chi'` |
+| `banCo: 1.2` · `lat: 1 \| -1` · `holdTruoc: true` | phóng to bàn tay · ghi đè chiều ngón cái · vẽ vật cầm trước bàn tay (mặc định `'nam'` vẽ bàn tay nắm đè lên cán vật) |
 
 | Thêm vào nhân vật / vai | Nghĩa |
 |---|---|
@@ -94,6 +94,7 @@ tay trên 73 khung, `soat_tay.js` kết luận ĐẠT.
 - [ ] Không có nét nào bóp méo để chế giễu (N4)
 - [ ] Nhãn tên vẫn có ở lần xuất hiện đầu (N5)
 - [ ] Hai người khác nhau trong cùng video không đội cùng một bộ nét
-- [ ] Dùng tay dày: mọi nhân vật gọi qua `NGUOI(...)`, và `soat_tay.js` báo số "lượt vẽ tay" > 0
+- [ ] Dùng tay dày: mọi nhân vật gọi qua `NGUOI(...)`, `soat_tay.js` báo số "lượt vẽ tay" > 0, và độ cong `b` đúng chiều tự nhiên (buông trái `b > 0`, buông phải `b < 0`)
+- [ ] Nếu video dùng dàn nhân vật thương hiệu kênh (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`): nạp `nhan-dang/vai-mat-dien.js` và giữ nguyên tạo hình đã chốt trong `nhan-dang/BO-NHAN-VAT-KENH.md`
 
-Last updated: 2026-12-20 — lớp nhận dạng v1.1: thêm chân tay dày (`chan-tay.js`, `NGUOI()`), dựng và soi trên 6 khung thử (`_lam/thu-nhan-vat/`) · v1.0: nét mặt + tóc + đồ (`net-mat.js`, `vai-that.js`)
+Last updated: 2026-12-22 — lớp nhận dạng v1.2: chốt bộ 5 nhân vật thương hiệu kênh (`vai-mat-dien.js`, `BO-NHAN-VAT-KENH.md`), thêm kiểu tóc Việt hiện đại (`tocUndercut`, `tocKhaBanh`, `tocTreTrau`, `tocSidePart`, `tocNuHienDai`), bảng da `DA_VIET`, sửa độ cong tay tự nhiên `TAY_TU_NHIEN` và bàn tay 6 dáng sắc nét không vón đen trong `chan-tay.js` · v1.1: thêm chân tay dày (`chan-tay.js`, `NGUOI()`) · v1.0: nét mặt + tóc + đồ (`net-mat.js`, `vai-that.js`)
