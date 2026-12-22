@@ -100,7 +100,7 @@ def k_voi_nuoc_kho(d, s):
     y = tc.nen(d)
     van = tc.chuan(tc.thung(640, 0.07, s), 0.5)
     rit = tc.bp(tc.on(max(0.2, d - 0.15), s + 1), 900, 4200)
-    mod = 0.55 + 0.45 * np.sin(2 * np.pi * 14 * tc.t_(len(rit) / SR))
+    mod = 0.55 + 0.45 * np.sin(2 * np.pi * 14 * (np.arange(len(rit)) / SR))
     tc.dat(y, van, 0.02); tc.dat(y, rit * mod * tc.env(len(rit), 0.04, len(rit) / SR * 0.55) * 0.7, 0.12)
     return y
 

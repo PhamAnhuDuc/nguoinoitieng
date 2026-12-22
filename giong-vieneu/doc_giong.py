@@ -173,9 +173,63 @@ DON_GIONG = "--don-giong" in a
 SR = 48000 if MO == "v3turbo" else 24000
 CHON = [int(x) for x in re.split(r"[,\s]+", opt("--cau", "").strip()) if x != ""] if opt("--cau") else None
 
-L = hop.doc_loi(DA)
-if not L:
-    sys.exit("loi.md chưa có câu nào")
+def doc_loi_sach(du_an):
+    """Đọc <du-an>/loi.md có lọc sạch comment HTML <!-- ... -->, dòng tiêu đề chương,
+    và thẻ nhịp/cảm xúc ([0.5], [shh], [thở dài]) để VieNeu-TTS không đọc thành tiếng."""
+    p = os.path.join(du_an, "loi.md")
+    if not os.path.isfile(p):
+        sys.exit(f"Chưa có {p} (lời của video)")
+    raw_all = open(p, encoding="utf-8-sig").read()
+    # Nếu dòng đầu tiên là tiêu đề trần nằm ngay trước khối <!-- CHỈ DẪN SẢN XUẤT --> thì bỏ qua khi đọc giọng
+    if re.match(r"^\s*[^\[\n#>]+\n+\s*<!--", raw_all):
+        raw_all = re.sub(r"^\s*[^\[\n#>]+\n+", "", raw_all, count=1)
+    # Bỏ toàn bộ comment HTML nhiều dòng và một dòng <!-- ... -->
+    raw_all = re.sub(r"<!--[\s\S]*?-->", "", raw_all)
+
+    L, the = [], ""
+    re_chuong = re.compile(r"^(ĐÊM\s+ĐẦU\s+TIÊN|NGÀY\s+\d+|CHƯƠNG\s+\d+|PHẦN\s+\d+|HỒI\s+KẾT)\b", re.I)
+    for raw in raw_all.splitlines():
+        s = raw.strip()
+        if not s or s.startswith(">") or (s.startswith("#") and not s.startswith("##")):
+            continue
+        if s.startswith("##"):
+            the = s.lstrip("#").strip()
+            continue
+        # Dòng tiêu đề phân đoạn (VD: NGÀY 1 – QUY TẮC..., ĐÊM ĐẦU TIÊN — ..., HỒI KẾT MỞ — ...)
+        if re_chuong.match(s) and ("—" in s or "–" in s or s.isupper()):
+            the = s
+            continue
+        loai, ai = "ke", "người kể"
+        m = re.match(r"^\[(thoại|thoai)\s*:\s*([^\]]+)\]\s*(.+)$", s, re.I)
+        if m:
+            ai_raw = m.group(2).strip()
+            s = m.group(3).strip()
+            if ai_raw.lower() in ("ke", "kể", "nguoi_ke", "người kể"):
+                loai, ai = "ke", "ke"
+            else:
+                loai, ai = "thoại", ai_raw
+        m = re.match(r"^\[(thẻ|the)\]\s*(.+)$", s, re.I)
+        if m:
+            loai, s = "thẻ", m.group(2).strip()
+        # Lấy thời gian nghỉ (nếu có thẻ số như [0.5], [0.8]) rồi bỏ mọi thẻ cảm xúc [shh], [thở dài], [0.5]
+        nghi = 0.0
+        for num in re.findall(r"\[(\d+(?:\.\d+)?)\]", s):
+            nghi = max(nghi, float(num))
+        s = re.sub(r"\[[^\]]+\]", "", s)
+        s = re.sub(r"\s{2,}", " ", s).strip()
+        if not s:
+            continue
+        d = {"i": len(L), "loai": loai, "vai": ai, "nhan_vat": ai, "text": s, "nghi": nghi}
+        if the:
+            d["the"] = the
+            the = ""
+        L.append(d)
+    if not L:
+        sys.exit("loi.md chưa có câu nào")
+    return L
+
+
+L = doc_loi_sach(DA)
 
 # Gán giọng cho từng câu
 ke_hoach = []
@@ -279,6 +333,11 @@ with open(ds, "w", encoding="utf-8") as f:
             words_out.append({"chu": tok, "bat_dau": round(cur, 2), "ket_thuc": round(cur + wd, 2), "i_dong": d["i"]})
             cur += wd
         t += dai
+        if d.get("nghi", 0) > 0:
+            nghi_wav = os.path.join(KH, f"_g{d['i']:03d}.wav")
+            hop.ff("-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(d["nghi"]), nghi_wav)
+            f.write(f"file '{nghi_wav.replace(os.sep, '/')}'\n")
+            t += d["nghi"]
 
 voice = os.path.join(AU, "voice.wav")
 hop.ff("-f", "concat", "-safe", "0", "-i", ds,
@@ -289,8 +348,9 @@ json.dump(lines_out, open(os.path.join(AU, "lines-timed.json"), "w", encoding="u
 json.dump(words_out, open(os.path.join(AU, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
 
 for d in L:
-    w = os.path.join(KH, f"_n{d['i']:03d}.wav")
-    if os.path.exists(w): os.remove(w)
+    for pre in ("_n", "_g"):
+        w = os.path.join(KH, f"{pre}{d['i']:03d}.wav")
+        if os.path.exists(w): os.remove(w)
 for p in (lang_khe, lang_doan, ds):
     if os.path.exists(p): os.remove(p)
 

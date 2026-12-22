@@ -486,6 +486,12 @@ const MINH = {
   quan: '#363b42', giay: '#e6e4de',                     // quần tây xám đậm · sneaker trắng kem hiện đại
   chiDay: CHI_GON,
   hair: '#242322', hairHi: '#3d3b39',                   // Bẫy 1: tóc đen khi quay lưng
+  matToc: ND(
+    mdTocUndercut({ mau: '#242322', fade: '#8c837c' }),
+    tuiMat({ dam: 1.0 }),
+    kinhDay('vuong', { rong: 0.39, cao: 0.25, bo: 6, dam: 2.9, mau: '#262422' })
+  ),
+  macDinhPhim: { do: 'jacket', mauAo: '#c4b8a6', mauTrong: '#f5f4f0', mauQuan: '#363b42', mauGiay: '#e6e4de', tuiCheo: true },
   after: ND(
     mdTocUndercut({ mau: '#242322', fade: '#8c837c' }),
     tuiMat({ dam: 1.0 }),
@@ -511,6 +517,12 @@ const LAN = {
   quan: '#364d59', giay: '#e6e3db',                     // quần tây xanh than · sneaker trắng kem gọn gàng
   chiDay: CHI_GON,
   hair: '#2b2421', hairHi: '#423934',                   // Bẫy 1: tóc nâu đen khi quay lưng
+  matToc: ND(
+    tocNuHienDai({ mau: '#2b2421', day: '#5a949e' }),
+    chanChim(1),
+    tuiMat({ dam: 0.9 })
+  ),
+  macDinhPhim: { do: 'blouse', mauAo: '#efede7', mauTrong: '#5a949e', mauQuan: '#364d59', mauGiay: '#e6e3db' },
   after: ND(
     tocNuHienDai({ mau: '#2b2421', day: '#5a949e' }),
     chanChim(1),
@@ -535,6 +547,14 @@ const ONG_HAI = {
   bo: '#dce7f0',                                        // cổ tay sơ mi sáng gọn
   chiDay: CHI_GON,
   hair: '#a6a29a', hairHi: '#bfbbb3',                   // Bẫy 1: tóc bạc khi quay lưng
+  matToc: ND(
+    tocVuotNguoc({ mau: '#a6a29a', hoi: 0.46, phong: 0.94 }),
+    nhanTran(3, { y0: -0.35, buoc: 0.11, w: 0.27 }),
+    chanChim(2),
+    ranhMuiMa({ dam: 1.9 }),
+    kinhDay('tron', { rong: 0.36, cao: 0.26, mau: '#3a322a', dam: 3.0 })
+  ),
+  macDinhPhim: { do: 'soMi', mauAo: '#9fc0d9', mauQuan: '#4b463f', mauGiay: '#2a241f' },
   after: ND(
     tocVuotNguoc({ mau: '#a6a29a', hoi: 0.46, phong: 0.94 }),
     nhanTran(3, { y0: -0.35, buoc: 0.11, w: 0.27 }),    // Bẫy 4: trán cao thoáng, không đè tóc
@@ -560,6 +580,11 @@ const LINH = {
   quan: '#2b2e34', giay: '#ebeae4',                     // quần jogger đen than · sneaker trắng hiện đại
   chiDay: CHI_GON,
   hair: '#1f2023', hairHi: '#383a40',                   // Bẫy 1: tóc đen khi quay lưng
+  matToc: ND(
+    mayRam({ dam: 3.8, mau: '#1f2023' }),
+    tocKhaBanh({ mau: '#1f2023', fade: '#918a82' })
+  ),
+  macDinhPhim: { do: 'hoodie', mauAo: '#3c6e57', mauQuan: '#2b2e34', mauGiay: '#ebeae4' },
   after: ND(
     aoKhoacTheThao({ mau: '#3c6e57', soc: '#eff2ef' }),
     mayRam({ dam: 3.8, mau: '#1f2023' }),
@@ -581,6 +606,15 @@ const HUNG = {
   quan: '#524b42', giay: '#2e2620',                     // quần kaki nâu sáng · giày lười nâu sẫm (tách bậc rõ)
   chiDay: CHI_GON,
   hair: '#242322', hairHi: '#3b3a38',                   // Bẫy 1: tóc đen khi quay lưng
+  matToc: ND(
+    mdTocSidePart({ mau: '#242322' }),
+    mayRam({ dam: 4.8, mau: '#242322' }),
+    chanChim(1),
+    ranhMuiMa({ dam: 1.7 }),
+    hamVuong({ do: 0.85 }),
+    rauCam({ mau: '#2c2927' })
+  ),
+  macDinhPhim: { do: 'polo', mauAo: '#2a3752', mauQuan: '#524b42', mauGiay: '#2e2620' },
   after: ND(
     mdTocSidePart({ mau: '#242322' }),
     mayRam({ dam: 4.8, mau: '#242322' }),

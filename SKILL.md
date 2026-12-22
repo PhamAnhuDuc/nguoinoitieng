@@ -1,9 +1,9 @@
 ---
 name: rx-style-que-chuyen-tien
-description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 34 tiếng động SFX sinh bằng Python (`nang-cap/sfx_nang_cao.py`), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH đã chốt đồng nhất cả TẠO HÌNH lẫn GIỌNG ĐỌC (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG` trong `nhan-dang/vai-mat-dien.js` và `giong-vieneu/doc_giong.py`), bộ tóc hiện đại VN (`toc-vn.js`), tay chân dày 2 đốt khớp khuỷu–gối + bàn tay sắc nét 6 dáng (`chan-tay.js` v2.2), KHÔNG dùng thẻ đen chuyển cảnh (`nang-cap/chuyen-canh.js`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
+description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, hành động, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 34 tiếng động SFX sinh bằng Python (`nang-cap/sfx_nang_cao.py`), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH đồng nhất cả TẠO HÌNH (`matToc` tách trang phục theo tập) lẫn GIỌNG ĐỌC (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`), CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN (`nhan-dang/phim-que.js` v2.3: dáng cao thanh mảnh, chân dài, góc 3/4, 11 tư thế toàn thân gồm nằm sàn, ngồi co gối ôm đầu, quỳ gối, tấn MMA, zombie, 7 bộ đồ theo tập), chế độ thuyết trình (`chan-tay.js` v2.2), bộ tóc hiện đại VN (`toc-vn.js`), và KHÔNG dùng thẻ đen chuyển cảnh (`nang-cap/chuyen-canh.js`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
 ---
 
-# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v2.1)
+# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v2.3)
 
 Bộ tự chứa. **Gốc kho = thư mục gốc dự án chứa `vo/`, `may/`, `nhan-dang/`, `nang-cap/`, `giong-vieneu/`, `_lam/`** (cùng nơi đặt `SKILL.md` gốc và `CLAUDE.md`; liên kết `.agents/skills/rx-style-que-chuyen-tien/SKILL.md` trỏ về đó).
 Mọi đường dẫn trong bộ tính từ gốc kho; mọi lệnh chạy từ gốc kho (trừ khi tờ hướng dẫn nói khác).
@@ -89,6 +89,7 @@ Nạp đủ tệp lớp nhận dạng & hiệu ứng ngay sau `vo/kieu.js` trong
 <script src="../../../nhan-dang/chan-tay.js"></script>
 <script src="../../../nhan-dang/toc-vn.js"></script>
 <script src="../../../nhan-dang/vai-mat-dien.js"></script>
+<script src="../../../nhan-dang/phim-que.js"></script>
 <script src="../../../nang-cap/chuyen-canh.js"></script>
 <!-- chỉ nạp thêm vai-that.js khi video có nhân vật người thật trong sổ đó -->
 <!-- <script src="../../../nhan-dang/vai-that.js"></script> -->
@@ -108,7 +109,32 @@ Nạp đủ tệp lớp nhận dạng & hiệu ứng ngay sau `vo/kieu.js` trong
 - Riêng dáng ngồi gục (`dang: 'ngoiGuc'`): gọi `P(VAI, { ..., dang: 'ngoiGuc', guc: 0 })`.
 
 ```js
+// 1) Chế độ THUYẾT TRÌNH / TÀI CHÍNH (giữ nguyên v2.2):
 drawChar(NGUOI(MINH, { x: 460, y: 690, s: 0.90, t, facing: 1, look: 0.45, tuThe: 'noiChuyen', mouth: lip('001', 'line') }));
+```
+
+### D. Chế độ PHIM HÀNH ĐỘNG & SINH TỒN (`nhan-dang/phim-que.js` v2.3 — KHUYÊN DÙNG cho truyện kể / sinh tồn)
+Khi làm phim truyện kể, sinh tồn, hành động (kiểu *30 Ngày Zombie*, *Lạc Rừng*, *Thành phố mất điện*), **ƯU TIÊN dùng `drawChar(PHIM(vai, o))`** thay cho `NGUOI(...)`:
+- **Tỷ lệ dáng phim cao thanh mảnh:** đầu gọn (`r=92`), thân áo thẳng hẹp (bỏ thân bầu quả trứng), chân dài tự nhiên (`238 đv`), vai & hông liền mạch không lộ vệt đen cắt ngang, góc nhìn nghiêng 3/4 có mũ hoodie sau gáy và giày rõ hướng bước.
+- **Tỷ lệ cảnh toàn điện ảnh (`wide shot`):** đặt nhân vật ở cỡ **`s: 0.44–0.56`** (chiếm 30–42% chiều cao khung) để mở rộng không gian sân trường, cầu thang dài, đàn zombie, rừng sâu — hạn chế nhồi bảng chữ kiểu slide thuyết trình.
+- **11 tư thế hành động toàn thân (`tuThe:`):**
+  - Cơ bản: `'dung'` · `'diBo'` · `'chay'` · `'noiChuyen'` · `'ngoi'` · `'vayTay'`
+  - Hành động & sinh tồn mới:
+    - `'namSan'` — nằm ngửa thẳng trên sàn (thêm `sup: true` để nằm úp sấp té ngã / zombie gục!)
+    - `'ngoiCoGoi'` — ngồi bệt co 2 gối sát ngực (thêm `omDau: true` để ôm đầu hoảng loạn!)
+    - `'quyGoi'` — quỳ 1 gối cúi người lục đồ / nhặt vật
+    - `'theVo'` — tấn võ MMA chân trụ rộng (`don: 'thu' | 'dam' | 'da' | 'goi'`, `gangMMA: true` đeo găng đỏ)
+    - `'zombie'` — khom lưng, đầu gục, tay vươn thẳng lết bước, mắt trắng dã
+- **Tách Khuôn mặt + Tóc + Giọng thương hiệu (`vai.matToc`) khỏi Trang phục theo tập (`do:`):**
+  - Giữ nguyên 100% mặt, tóc, kính, ria, nếp nhăn và giọng đọc VieNeu của `MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG` nhưng đổi nhanh trang phục ăn khớp bối cảnh:
+  - `do:` `'macDinh'` (đồ gốc) · `'hoodie'` (tùy chỉnh `mauAo`, vd `'#6b3fa0'`) · `'tapVo'` · `'vayNu'` (váy + giày cao gót) · `'dauBep'` (tạp dề đầu bếp) · `'sinhTon'` (quai balo trekking) · `'zombie'` (áo rách tối màu).
+- **Tương thích 100%** với `drawChar(...)`, `sayNguoi(...)`, `soat_tay.js` (K14) và `soat_mep.py` (KHÔNG sửa `vo/` hay `may/`).
+
+```js
+// 2) Chế độ PHIM HÀNH ĐỘNG / SINH TỒN (v2.3):
+drawChar(PHIM(MINH,    { x: 520, y: 580, s: 0.50, t, facing: 1, do: 'hoodie', mauAo: '#6b3fa0', tuThe: 'theVo', don: 'da', gangMMA: true }));
+drawChar(PHIM(LAN,     { x: 980, y: 580, s: 0.49, t, facing: 1, do: 'vayNu',  tuThe: 'chay', mouth: 'o', brows: 'worried' }));
+drawChar(PHIM(ONG_HAI, { x: 820, y: 580, s: 0.50, t, facing: -1, do: 'dauBep', tuThe: 'noiChuyen', mouth: 'smile' }));
 ```
 
 ---
@@ -138,7 +164,8 @@ python -I nang-cap/sfx_nang_cao.py tron _lam/<tên> --lop code --ra _lam/<tên>/
 | `nhan-dang/vai-mat-dien.js` | **v2.1 (ĐÃ CHỐT):** mã nguồn 5 nhân vật thương hiệu (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`), bảng da `DA_VIET`, `tocKhaBanh`, `tocTreTrau` & 5 đạo cụ |
 | `nhan-dang/LUAT-NHAN-DANG.md` | luật vẽ người thật + BƯỚC 0 tra ảnh (`tim_anh.py`) + 7 cái bẫy |
 | `nhan-dang/toc-vn.js` | **v2.0:** 12 kiểu tóc hiện đại VN + 6 vai mẫu phụ (`VN_NAM_TRE`, `VN_NU_TRE`, `VN_VE_CHAI`, `VN_ONG`, `VN_BA`, `VN_CONG_SO`) |
-| `nhan-dang/chan-tay.js` | **v2.2:** tay chân dày 2 đốt khớp khuỷu–gối mềm mại + 7 `tuThe` động + 6 dáng bàn tay sắc nét sạch viền đen |
+| `nhan-dang/chan-tay.js` | **v2.2:** tay chân dày 2 đốt khớp khuỷu–gối mềm mại + 7 `tuThe` động + 6 dáng bàn tay sắc nét sạch viền đen (chế độ thuyết trình) |
+| `nhan-dang/phim-que.js` | **v2.3 (MỚI):** chế độ **PHIM HÀNH ĐỘNG & SINH TỒN** (`PHIM(vai, o)`): dáng cao thanh mảnh, chân dài, góc 3/4, 11 tư thế toàn thân (`namSan`, `ngoiCoGoi`, `quyGoi`, `theVo`, `zombie`...), tách `matToc` thương hiệu khỏi 7 bộ trang phục tập |
 | `nang-cap/chuyen-canh.js` | **v2.0:** `theDiaDiem`, `chuyenCanhMo`, `chuHieuUng`, `quangSang` (thay thẻ đen) |
 | `nang-cap/sfx_nang_cao.py` | **v2.0:** 34 SFX (22 gốc + 12 mới) + trộn −18 LUFS |
 
@@ -146,7 +173,7 @@ python -I nang-cap/sfx_nang_cao.py tron _lam/<tên> --lop code --ra _lam/<tên>/
 1. Không sửa tệp trong `vo/`, `may/`, `dung/`, `tieng/`, mã vẽ `thumbnail/may/`. Mọi nâng cấp của kênh đặt ở `giong-vieneu/`, `nhan-dang/`, `nang-cap/`, `SKILL.md`; mỗi video đặt trong `_lam/<tên>/`.
 2. Bản đồ Việt Nam đủ Hoàng Sa + Trường Sa (`banDo(t, { vung: 'viet-nam' })`).
 3. Số liệu thật (với đề tài liệu/tài chính), chữ Việt đủ dấu (`KIEU.ngonNgu = 'vi'`), soát bằng `soat_chu_hinh.py` + `soat_tay.js`.
-4. **Mới (v2.1):** Không dùng `Giọng Thầy` · Không dùng màn hình đen chữ trắng chuyển cảnh · 5 nhân vật chính luôn giữ đồng nhất tạo hình (`vai-mat-dien.js`) & giọng đọc (`doc_giong.py`) · Truyền `t` qua `NGUOI()` để cử động 2 đốt mềm mại · Video luôn có phân vai giọng thật + SFX gắn hành động qua `sfx_nang_cao.py`.
+4. **Mới (v2.3):** Không dùng `Giọng Thầy` · Không dùng màn hình đen chữ trắng chuyển cảnh · 5 nhân vật chính luôn giữ đồng nhất khuôn mặt/tóc (`vai-mat-dien.js` `matToc`) & giọng đọc (`doc_giong.py`) · Dùng **`PHIM()`** (dáng cao thanh mảnh, `s: 0.44–0.56`, 11 tư thế toàn thân, đổi đồ theo bối cảnh) cho phim sinh tồn/hành động và `NGUOI()` cho thuyết trình · Video luôn có phân vai giọng thật + SFX gắn hành động qua `sfx_nang_cao.py`.
 
 ## Lớp riêng của kênh (giữ lại khi nâng cấp bộ gốc)
 
