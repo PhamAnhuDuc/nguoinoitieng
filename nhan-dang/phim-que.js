@@ -150,9 +150,9 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
         }
       });
 
-      // Lông mày
+// Lông mày (nếu không truyền brows & không phải zombie → vẽ lông mày ngang mảnh tự nhiên kiểu người Việt!)
+      const by = ey - 0.18 * r;
       if (b) {
-        const by = ey - 0.18 * r;
         xs.forEach((x, i) => {
           const inn = i === 0 ? 1 : -1;
           const bw = 0.12 * r;
@@ -160,6 +160,34 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
           else if (b === 'worried') line([[x - bw * inn, by + 0.06 * r], [x + bw * inn, by - 0.06 * r]], 3.4);
           else if (b === 'raised') shp(c => { c.moveTo(x - bw, by - 0.02 * r); c.quadraticCurveTo(x, by - 0.12 * r, x + bw, by - 0.02 * r); }, null, 3.2);
         });
+      } else if (ch.netViet !== false && eyes !== 'zombie' && !ch.boMayMacDinh) {
+        xs.forEach((x) => {
+          shp(c => {
+            c.moveTo(x - 0.11 * r, by + 0.012 * r);
+            c.quadraticCurveTo(x, by - 0.02 * r, x + 0.11 * r, by + 0.012 * r);
+          }, null, ch.mayDam ? 3.5 : 2.3, '#3c3632');
+        });
+      }
+
+      // Bộ 3 nét mặt người Việt dịu nhẹ (bọng mắt cười + nét mũi nhỏ + phớt má hồng khi cười)
+      if (ch.netViet !== false && eyes !== 'zombie') {
+        xs.forEach((x) => {
+          shp(c => {
+            c.moveTo(x - 0.08 * r, ey + 0.115 * r);
+            c.quadraticCurveTo(x, ey + 0.145 * r, x + 0.08 * r, ey + 0.11 * r);
+          }, null, 1.4, 'rgba(130,88,62,0.42)');
+        });
+        const nx = (0.04 + 0.24 * lk) * r * f;
+        shp(c => {
+          c.moveTo(nx - 0.042 * r, ey + 0.17 * r);
+          c.quadraticCurveTo(nx, ey + 0.21 * r, nx + 0.042 * r, ey + 0.17 * r);
+        }, null, 1.5, 'rgba(128,86,60,0.44)');
+        if (m === 'D' || m === 'smile') {
+          xs.forEach((x, i) => {
+            const s = i === 0 ? -1 : 1;
+            ell(x + s * 0.10 * r, ey + 0.23 * r, 0.10 * r, 0.05 * r, 'rgba(218,124,104,0.20)', 0);
+          });
+        }
       }
 
       // Miệng
@@ -208,41 +236,101 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
       });
       hamMat.call(fakeCh, 4.0);
     }
+    // Cho phép đeo thêm cặp kính tùy biến theo tập (vd: PHIM(DUC, { kinh: 'tron', do: 'gile' }))
+    if (ch.kinh && !back && typeof kinhDay === 'function') {
+      const fakeCh = Object.assign({}, ch, { headK: r / NV_R, headDy: -NV_HY, look: lk, facing: f });
+      const optK = ch.kinh === 'tron'
+        ? { rong: 0.36, cao: 0.28, dam: 3.4, mau: '#1e1c1a' }
+        : { rong: 0.39, cao: 0.25, bo: 6, dam: 3.0, mau: '#262422' };
+      ND(kinhDay(ch.kinh, optK)).call(fakeCh, 4.0);
+    }
   });
 }
 
-// Vẽ thân áo thanh mảnh, thẳng gọn (KHÔNG bầu trứng, KHÔNG cắt ngang đùi)
-function pqVeThan(ch, f, vaiY, hongY, nghieng = 0) {
+// Bảng 4 vóc dáng v2.5: thuong | coBap (tập gym chữ V) | gay (mọt sách mảnh) | dam (trung niên đầy đặn)
+const PQ_VOC_DANG = {
+  thuong: { wTop: 48, wBot: 46, vaiX: 24, hongX: 16, tay: [13.0, 11.5, 9.5],  chan: [16.5, 14.0, 11.8] },
+  coBap:  { wTop: 65, wBot: 43, vaiX: 38, hongX: 18, tay: [18.5, 15.0, 11.2], chan: [19.5, 16.0, 12.6] },
+  gay:    { wTop: 37, wBot: 35, vaiX: 19, hongX: 13, tay: [10.4,  9.2, 7.8],  chan: [13.2, 11.2,  9.6] },
+  dam:    { wTop: 54, wBot: 60, vaiX: 29, hongX: 20, tay: [15.2, 13.4, 10.8], chan: [18.0, 15.2, 12.4] },
+};
+
+// Vẽ thân áo theo 4 vóc dáng (chữ V cơ bắp · mảnh khảnh · đầy đặn · chuẩn thanh mảnh) & 10+ kiểu trang phục
+function pqVeThan(ch, f, vaiY, hongY) {
   const cfg = ch._doCfg;
+  const vd = ch._vd || PQ_VOC_DANG.thuong;
   const ao = cfg.mauAo;
   const aoT = ddSang(ao, -20);
-  const wTop = cfg.do === 'vayNu' ? 40 : 48;
-  const wBot = cfg.do === 'vayNu' ? 42 : 46;
+  const wTop = cfg.do === 'vayNu' ? Math.min(40, vd.wTop) : vd.wTop;
+  const wBot = cfg.do === 'vayNu' ? Math.min(42, vd.wBot) : vd.wBot;
   const xShift = f * 4;
+  const bung = ch.vocDang === 'dam' ? 12 : (ch.vocDang === 'coBap' ? -5 : 0);
 
-  // Khối thân áo gọn gàng bo vai mềm
+  // Khối thân theo đúng phom vóc dáng (chữ V nở vai cho coBap, bo đầy bụng cho dam, thẳng gọn cho thuong/gay)
   const thanPath = (c) => {
-    c.moveTo(-wTop + xShift, vaiY + 18);
-    c.quadraticCurveTo(-wTop + xShift, vaiY, -wTop * 0.55 + xShift, vaiY);
-    c.lineTo(wTop * 0.55 + xShift, vaiY);
-    c.quadraticCurveTo(wTop + xShift, vaiY, wTop + xShift, vaiY + 18);
-    c.lineTo(wBot + xShift * 0.5, hongY);
+    c.moveTo(-wTop + xShift, vaiY + 20);
+    c.quadraticCurveTo(-wTop + xShift, vaiY, -wTop * 0.52 + xShift, vaiY);
+    c.lineTo(wTop * 0.52 + xShift, vaiY);
+    c.quadraticCurveTo(wTop + xShift, vaiY, wTop + xShift, vaiY + 20);
+    c.quadraticCurveTo(wBot + bung + xShift * 0.5, (vaiY + hongY) * 0.55, wBot + xShift * 0.5, hongY);
     c.quadraticCurveTo(0, hongY + 10, -wBot + xShift * 0.5, hongY);
+    c.quadraticCurveTo(-wBot - bung + xShift * 0.5, (vaiY + hongY) * 0.55, -wTop + xShift, vaiY + 20);
     c.closePath();
   };
   shp(thanPath, ao, 0);
   clipped(thanPath, () => {
     // Mảng bóng cạnh sau tạo chiều sâu nghiêng 3/4
-    shp(c => c.rect(f > 0 ? -wTop - 10 : wTop * 0.32, vaiY - 6, wTop * 0.72, hongY - vaiY + 24), aoT, 0);
+    shp(c => c.rect(f > 0 ? -wTop - 14 : wTop * 0.30, vaiY - 6, wTop * 0.76, hongY - vaiY + 26), aoT, 0);
 
     if (cfg.do === 'hoodie') {
-      // Dây rút hoodie & túi bụng gọn
       const dx = f * 10;
       line([[dx - 8, vaiY + 14], [dx - 9, vaiY + 58]], 2.8, '#e8e6df');
       line([[dx + 8, vaiY + 14], [dx + 9, vaiY + 58]], 2.8, '#e8e6df');
       shp(c => rrect(c, dx - 28, hongY - 56, 56, 40, 8), ddSang(ao, -12), 2.4);
+    } else if (cfg.do === 'baLo') {
+      // ÁO BA LỖ TẬP GYM (lộ vai da rắn chắc + cổ khoét rộng + 2 nét cơ ngực tinh tế!)
+      const da = (ch.skinC || SKIN.peach)[0];
+      const dx = f * 8;
+      // Cổ khoét chữ U lộ ngực trên
+      ell(dx, vaiY + 6, 22, 26, da, 2.6);
+      // 2 mép vai khoét lộ bắp vai da
+      ell(-wTop + xShift + 4, vaiY + 28, 22, 34, da, 2.6);
+      ell(wTop + xShift - 4, vaiY + 28, 22, 34, da, 2.6);
+      // 2 nét cơ ngực vạm vỡ nhẹ
+      if (ch.vocDang === 'coBap') {
+        shp(c => { c.moveTo(dx - 34, vaiY + 68); c.quadraticCurveTo(dx - 16, vaiY + 78, dx - 2, vaiY + 66); }, null, 2.2, ddSang(ao, -34));
+        shp(c => { c.moveTo(dx + 2, vaiY + 66); c.quadraticCurveTo(dx + 18, vaiY + 78, dx + 34, vaiY + 68); }, null, 2.2, ddSang(ao, -34));
+      }
+    } else if (cfg.do === 'vest') {
+      // DOANH NHÂN: áo vest tối 2 ve cổ chữ V + sơ mi trắng + cà vạt nổi bật!
+      const dx = f * 8;
+      poly([[dx - 24, vaiY], [dx + 24, vaiY], [dx, vaiY + 96]], '#f4f3ee', 2.4);
+      // Cà vạt
+      const mauCaVat = cfg.mauCaVat || '#b8292f';
+      poly([[dx - 7, vaiY + 14], [dx + 7, vaiY + 14], [dx + 9, vaiY + 86], [dx, vaiY + 102], [dx - 9, vaiY + 86]], mauCaVat, 2.0);
+      // Ve áo vest 2 bên
+      poly([[dx - 26, vaiY], [dx - 36, vaiY + 42], [dx, vaiY + 96], [dx - 18, vaiY + 46]], ddSang(ao, -12), 2.2);
+      poly([[dx + 26, vaiY], [dx + 36, vaiY + 42], [dx, vaiY + 96], [dx + 18, vaiY + 46]], ddSang(ao, -12), 2.2);
+      // Cúc áo vest
+      ell(dx, vaiY + 122, 4, 4, '#111418', 0);
+      ell(dx, vaiY + 150, 4, 4, '#111418', 0);
+    } else if (cfg.do === 'gile') {
+      // MỌT SÁCH: sơ mi trắng cổ bẻ bên trong + áo len gile chữ V lịch sự!
+      const dx = f * 8;
+      poly([[dx - 22, vaiY], [dx + 22, vaiY], [dx, vaiY + 56]], '#f7f6f2', 2.4);
+      line([[dx - 20, vaiY + 4], [dx - 4, vaiY + 26]], 2.4, '#b8b6ae');
+      line([[dx + 20, vaiY + 4], [dx + 4, vaiY + 26]], 2.4, '#b8b6ae');
+      // Viền gile chữ V + túi ngực cài cây bút
+      line([[dx - 22, vaiY + 2], [dx, vaiY + 58], [dx + 22, vaiY + 2]], 3.2, ddSang(ao, 24));
+      shp(c => rrect(c, dx + f * 10 - 9, vaiY + 62, 18, 22, 3), ddSang(ao, -14), 1.8);
+      line([[dx + f * 10, vaiY + 62], [dx + f * 10, vaiY + 50]], 2.6, '#d9483b');
+    } else if (cfg.do === 'theThao') {
+      // TRẺ TRÂU / THỂ THAO: áo khoác sọc trắng + dây chuyền mảnh!
+      const dx = f * 8;
+      line([[dx, vaiY + 8], [dx, hongY + 4]], 3.0, '#141a18');
+      line([[-wTop + 10, vaiY + 44], [wTop - 10, vaiY + 44]], 5.5, '#eef2ef');
+      shp(c => { c.moveTo(dx - 16, vaiY + 6); c.quadraticCurveTo(dx, vaiY + 40, dx + 16, vaiY + 6); }, null, 2.6, '#e0c05a');
     } else if (cfg.do === 'jacket' || cfg.do === 'blouse') {
-      // Áo trong sáng + 2 vạt mở hiện đại
       const tr = cfg.mauTrong || '#f4f3ee';
       const dx = f * 8;
       shp(c => c.rect(dx - 16, vaiY, 32, hongY - vaiY + 12), tr, 2.4);
@@ -251,12 +339,10 @@ function pqVeThan(ch, f, vaiY, hongY, nghieng = 0) {
         shp(c => rrect(c, f * 4 - 7, (vaiY + hongY) * 0.5 - 5, 14, 10, 2), '#8d969e', 1.8);
       }
       if (cfg.do === 'blouse') {
-        // Ống nghe gọn thanh mảnh
         shp(c => { c.moveTo(dx - 14, vaiY + 8); c.quadraticCurveTo(dx - 18, vaiY + 62, dx + 2, vaiY + 68); c.quadraticCurveTo(dx + 20, vaiY + 62, dx + 16, vaiY + 8); }, null, 3.2, '#2d3b44');
         ell(dx + 2, vaiY + 72, 7, 7, '#cfd8de', 2.0);
       }
     } else if (cfg.do === 'dauBep') {
-      // Tạp dề đầu bếp trắng/kem + túi đựng muỗng dự phòng
       const dx = f * 8;
       shp(c => rrect(c, dx - 30, vaiY + 34, 60, hongY - vaiY - 22, 6), '#ebe7dc', 2.6, '#2b2a26');
       line([[dx - 22, vaiY + 36], [dx - 12, vaiY + 2]], 3.0, '#d6d1c4');
@@ -267,19 +353,17 @@ function pqVeThan(ch, f, vaiY, hongY, nghieng = 0) {
       line([[dx, vaiY + 12], [dx, hongY + 4]], 2.2, ddSang(ao, -34));
       shp(c => rrect(c, dx + f * 8 - 10, vaiY + 44, 20, 22, 3), ddSang(ao, -10), 2.0);
     } else if (cfg.do === 'sinhTon') {
-      // Quai balo trekking gọn
       line([[-24, vaiY + 4], [-28, hongY - 4]], 7.5, '#1d2226');
       line([[24, vaiY + 4], [28, hongY - 4]], 7.5, '#1d2226');
       line([[-26, vaiY + 72], [26, vaiY + 72]], 5.5, '#2b3238');
     } else if (cfg.do === 'zombie') {
-      // Vệt rách & bẩn tối trên áo xác sống
       line([[-18, vaiY + 58], [16, vaiY + 76]], 2.4, '#1b211c');
       ell(12, hongY - 46, 16, 10, '#2a3629', 0);
     }
   });
   shp(thanPath, null, 3.6);
 
-  // Váy ngắn cho trang phục vayNu (Mai Anh chạy trên bãi cỏ!)
+  // Váy ngắn cho trang phục vayNu
   if (cfg.do === 'vayNu') {
     shp(c => {
       c.moveTo(-40, hongY - 6);
@@ -291,20 +375,21 @@ function pqVeThan(ch, f, vaiY, hongY, nghieng = 0) {
   }
 }
 
-// Tính toán bộ khung xương (chân, tay, nghiêng thân, vị trí đầu) theo 11 tư thế hành động thật
+// Tính toán bộ khung xương (chân, tay, nghiêng thân, vị trí đầu) theo 11 tư thế & 4 vóc dáng
 function pqTinhKhung(tuThe, t, f, ch) {
   const tho = Math.sin(t * 2.2) * 2.6;
   const cfg = ch._doCfg;
+  const vd = ch._vd || PQ_VOC_DANG.thuong;
   const caoGot = cfg.do === 'vayNu';
   let bodyRot = 0, bodyDx = 0, bodyDy = 0;
   let headRot = ch.headRot || 0;
   let Lleg, Rleg, Larm, Rarm;
 
-  // Mặc định vai sau (góc 3/4) & vai trước
-  const vaiSau = [-f * 26, PQ_VAI_Y + 26];
-  const vaiTruoc = [f * 20, PQ_VAI_Y + 28];
-  const hongSau = [-f * 16, PQ_HONG_Y - 4];
-  const hongTruoc = [f * 16, PQ_HONG_Y - 4];
+  // Vai & hông tự giãn theo vóc dáng (coBap vai rộng chữ V, gay vai hẹp!)
+  const vaiSau = [-f * (vd.vaiX + 2), PQ_VAI_Y + 26];
+  const vaiTruoc = [f * vd.vaiX, PQ_VAI_Y + 28];
+  const hongSau = [-f * vd.hongX, PQ_HONG_Y - 4];
+  const hongTruoc = [f * vd.hongX, PQ_HONG_Y - 4];
 
   if (tuThe === 'namSan') {
     // NẰM DÀI THẲNG TRÊN SÀN (căn giữa đúng tâm ch.x! ngửa hoặc sup:true úp sấp)
@@ -462,24 +547,32 @@ function pqVeTay(arm, ch, f) {
     nvArm({ from: P0, to: P1, dai: arm.dai }, 4);
     ctx.restore();
   }
+  const vd = ch._vd || PQ_VOC_DANG.thuong;
   const d = Math.hypot(P1[0] - P0[0], P1[1] - P0[1]);
   const L1 = Math.max(60, d * 0.51), L2 = Math.max(58, d * 0.51);
   const PM = ndGiaiKhop(P0, P1, L1, L2, arm.khuyu !== undefined ? arm.khuyu : -f);
   const cEnd = [PM[0] + (P1[0] - PM[0]) * 0.90, PM[1] + (P1[1] - PM[1]) * 0.90];
-  const r = pqChi2Dot(P0, PM, cEnd, 13, 11.5, 9.5, aoMau, OL, false);
+  const r = pqChi2Dot(P0, PM, cEnd, vd.tay[0], vd.tay[1], vd.tay[2], aoMau, OL, false);
+  // Nếu tập gym (coBap + baLo): thêm băng cổ tay thể thao nổi bật
+  if (cfg.bangCoTay) {
+    const c = Math.cos(r.goc), sn = Math.sin(r.goc);
+    pqChi2Dot([cEnd[0] - c * 18, cEnd[1] - sn * 18], [cEnd[0] - c * 11, cEnd[1] - sn * 11], [cEnd[0] - c * 4, cEnd[1] - sn * 4],
+      vd.tay[2] + 1.5, vd.tay[2] + 1.5, vd.tay[2] + 1.5, cfg.bangCoTay, OL, true);
+  }
   const hx = r.cuoi[0] + Math.cos(r.goc) * 3;
   const hy = r.cuoi[1] + Math.sin(r.goc) * 3;
   if (arm.hold && !arm.holdTruoc) at(hx + Math.cos(r.goc) * 12, hy + Math.sin(r.goc) * 12, 0, 1, arm.hold);
   if (ch.gangMMA) {
     pqGangMMA(hx, hy, r.goc);
   } else {
-    ndBanTay(hx, hy, r.goc, arm.ban || 'buong', da, daT, 0.88, f);
+    ndBanTay(hx, hy, r.goc, arm.ban || 'buong', da, daT, ch.vocDang === 'coBap' ? 0.96 : 0.88, f);
   }
   if (arm.hold && arm.holdTruoc) at(hx + Math.cos(r.goc) * 12, hy + Math.sin(r.goc) * 12, 0, 1, arm.hold);
 }
 
-// Bảng giải mã trang phục phim từ tham số o.do
+// Bảng giải mã trang phục phim từ tham số o.do (bổ sung baLo, vest, gile, theThao v2.5)
 function pqGiaiTrangPhuc(vai, o) {
+  const da = (vai.skinC || SKIN.peach)[0];
   const base = vai.macDinhPhim || {
     do: 'hoodie',
     mauAo: pqMau(vai.cloth, '#5d6b78'),
@@ -488,8 +581,12 @@ function pqGiaiTrangPhuc(vai, o) {
   };
   const preset = o.do ? ({
     hoodie:  { do: 'hoodie',  mauAo: '#6b3fa0', mauQuan: '#2d323a', mauGiay: '#eae8e1' },
-    tapVo:   { do: 'tapVo',   mauAo: '#3a4654', mauQuan: '#20242a', mauGiay: '#e6e4de' },
-    vayNu:   { do: 'vayNu',   mauAo: '#f0bcc8', mauVay: '#ece8df',  mauQuan: (vai.skinC || SKIN.peach)[0], mauGiay: '#b83244' },
+    baLo:    { do: 'baLo',    mauAo: '#2a3038', mauTay: da, mauQuan: '#22262c', mauGiay: '#e6e4de', bangCoTay: '#c92a2a' },
+    vest:    { do: 'vest',    mauAo: '#222c3d', mauCaVat: '#b8292f', mauQuan: '#1c2330', mauGiay: '#241e1a' },
+    gile:    { do: 'gile',    mauAo: '#3e5e4e', mauTay: '#f7f6f2', mauQuan: '#42474f', mauGiay: '#3a342e' },
+    theThao: { do: 'theThao', mauAo: '#35634e', mauQuan: '#26292f', mauGiay: '#ebeae4' },
+    tapVo:   { do: 'tapVo',   mauAo: '#3a4654', mauTay: da, mauQuan: '#20242a', mauGiay: '#e6e4de' },
+    vayNu:   { do: 'vayNu',   mauAo: '#f0bcc8', mauVay: '#ece8df',  mauQuan: da, mauGiay: '#b83244' },
     dauBep:  { do: 'dauBep',  mauAo: '#54616b', mauQuan: '#32363b', mauGiay: '#242220' },
     sinhTon: { do: 'sinhTon', mauAo: '#d96b27', mauQuan: '#2c333b', mauGiay: '#5c4b3c' },
     zombie:  { do: 'zombie',  mauAo: '#465048', mauQuan: '#2b302c', mauGiay: '#1e211f' },
@@ -498,11 +595,15 @@ function pqGiaiTrangPhuc(vai, o) {
     soMi:    base,
     polo:    base,
   }[o.do] || base) : base;
+  const doChot = preset.do;
+  const tayMacDinh = (doChot === 'tapVo' || doChot === 'baLo') ? da : (preset.mauTay || o.mauAo || preset.mauAo);
   return {
-    do: preset.do,
+    do: doChot,
     mauAo: o.mauAo || preset.mauAo,
-    mauTay: o.mauTay || (preset.do === 'tapVo' ? (vai.skinC || SKIN.peach)[0] : (o.mauAo || preset.mauAo)),
+    mauTay: o.mauTay || tayMacDinh,
     mauTrong: o.mauTrong || preset.mauTrong || '#f4f3ee',
+    mauCaVat: o.mauCaVat || preset.mauCaVat || '#b8292f',
+    bangCoTay: o.bangCoTay !== undefined ? o.bangCoTay : (preset.bangCoTay || null),
     mauVay: o.mauVay || preset.mauVay || '#ece8df',
     mauQuan: o.mauQuan || preset.mauQuan,
     mauGiay: o.mauGiay || preset.mauGiay,
@@ -515,45 +616,92 @@ function vePhim(ch) {
   const f = ch.facing || 1;
   const t = ch.t || 0;
   const tuThe = ch.tuThe || 'dung';
+  const vd = ch._vd || PQ_VOC_DANG.thuong;
   const K = pqTinhKhung(tuThe, t, f, ch);
   const quan = ch._doCfg.mauQuan;
   const giay = ch._doCfg.mauGiay;
 
   at(ch.x, ch.y, ch.rot || 0, ch.s || 0.55, () => {
-    // Bóng đổ mềm dưới chân (chỉ vẽ khi đứng/đi/chạy/ngồi, hoặc bóng dài khi nằm)
     if (ch.shadow !== false) {
       if (tuThe === 'namSan') ell(0, 26, 210, 22, 'rgba(0,0,0,0.28)', 0);
-      else ell(0, 6, 68, 16, 'rgba(0,0,0,0.28)', 0);
+      else ell(0, 6, vd.wTop * 1.4, 16, 'rgba(0,0,0,0.28)', 0);
     }
 
     at(K.bodyDx, K.bodyDy, K.bodyRot, 1, () => {
-      // 1. Tay sau (nằm sau lưng tạo góc 3/4 có chiều sâu)
       pqVeTay(K.Larm, ch, f);
-      // 2. Chân sau (nối liền từ hông, không cắt đường đen ngang đùi)
-      pqChi2Dot(K.Lleg.P0, K.Lleg.PM, K.Lleg.P1, 16, 13.5, 11.5, ddSang(quan, -14), OL, false);
+      pqChi2Dot(K.Lleg.P0, K.Lleg.PM, K.Lleg.P1, vd.chan[0] - 0.5, vd.chan[1] - 0.5, vd.chan[2] - 0.3, ddSang(quan, -14), OL, false);
       pqGiay(K.Lleg.P1[0], K.Lleg.P1[1] + 5, f, giay, K.Lleg.gRot, K.caoGot);
-      // 3. Chân trước
-      pqChi2Dot(K.Rleg.P0, K.Rleg.PM, K.Rleg.P1, 16.5, 14, 11.8, quan, OL, false);
+      pqChi2Dot(K.Rleg.P0, K.Rleg.PM, K.Rleg.P1, vd.chan[0], vd.chan[1], vd.chan[2], quan, OL, false);
       pqGiay(K.Rleg.P1[0], K.Rleg.P1[1] + 5, f, giay, K.Rleg.gRot, K.caoGot);
-      // 4. Thân áo thanh mảnh (đè gọn lên gốc hông, không lộ khớp cắt!)
       pqVeThan(ch, f, PQ_VAI_Y + K.tho * 0.5, PQ_HONG_Y + K.tho * 0.3);
-      // 5. Đầu gọn + Tóc & Khuôn mặt thương hiệu kênh
       pqVeDau(ch, f * 4, PQ_DAU_Y + K.tho * 0.6, K.headRot, PQ_R, f);
-      // 6. Tay trước (vẽ sau cùng, vai bo tròn không cắt viền đen!)
       pqVeTay(K.Rarm, ch, f);
     });
   });
 }
 
 // ============================================================================
-// PHIM(vai, o) — Tạo cấu hình nhân vật dáng PHIM HÀNH ĐỘNG / SINH TỒN
-// Cách dùng: drawChar(PHIM(MINH, { x: 640, y: 620, s: 0.52, t, do: 'hoodie', tuThe: 'theVo', don: 'dam', gangMMA: true }))
+// TAO_VAI(kieu, o) — BỘ 6 KIỂU NHÂN VẬT NGƯỜI VIỆT DỰNG SẴN (v2.5)
+//   'gym' · 'motSach' · 'doanhNhan' · 'sinhVien' · 'treTrau' · 'buonBan'
+// Dùng nhanh: drawChar(PHIM('gym', { x: 400, y: 600, s: 0.52, t }))
+// ============================================================================
+function TAO_VAI(kieu, o = {}) {
+  const DA = typeof DA_VIET !== 'undefined' ? DA_VIET : {
+    trangSang: ['#fbeee4', '#e5cfc0'], trangNhe: ['#f7e5d6', '#dfc6b2'],
+    vangSang: ['#f1d5ae', '#d5b58a'], vangNgam: ['#e3be92', '#c49d70'],
+  };
+  const kho = {
+    gym: {
+      skinC: DA.vangNgam, vocDang: 'coBap', mayDam: true,
+      hair: '#1a1b1e', hairHi: '#34363b',
+      matToc: ND(typeof tocDauDinh === 'function' ? tocDauDinh({ mau: '#1a1b1e' }) : null),
+      macDinhPhim: { do: 'baLo', mauAo: '#2a3038', mauTay: DA.vangNgam[0], mauQuan: '#20242a', mauGiay: '#eae8e1', bangCoTay: '#c92a2a' },
+    },
+    motSach: {
+      skinC: DA.trangSang, vocDang: 'gay', kinh: 'tron',
+      hair: '#222120', hairHi: '#3b3937',
+      matToc: ND(typeof tocLayerNam === 'function' ? tocLayerNam({ mau: '#222120' }) : null),
+      macDinhPhim: { do: 'gile', mauAo: '#3e5e4e', mauTay: '#f7f6f2', mauQuan: '#42474f', mauGiay: '#3a342e' },
+    },
+    doanhNhan: {
+      skinC: DA.vangSang, vocDang: 'thuong',
+      hair: '#201f1e', hairHi: '#3d3b39',
+      matToc: ND(typeof mdTocSidePart === 'function' ? mdTocSidePart({ mau: '#201f1e' }) : null, typeof chanChim === 'function' ? chanChim(1) : null),
+      macDinhPhim: { do: 'vest', mauAo: '#222c3d', mauCaVat: '#b8292f', mauQuan: '#1c2330', mauGiay: '#241e1a' },
+    },
+    sinhVien: {
+      skinC: DA.trangNhe, vocDang: 'thuong',
+      hair: '#1f2023', hairHi: '#383a40',
+      matToc: ND(typeof tocLayerNam === 'function' ? tocLayerNam({ mau: '#1f2023' }) : null),
+      macDinhPhim: { do: 'hoodie', mauAo: '#496e8c', mauQuan: '#2c323a', mauGiay: '#eae8e1' },
+    },
+    treTrau: {
+      skinC: DA.trangNhe, vocDang: 'gay', mayDam: true,
+      hair: '#1f2023', hairHi: '#383a40',
+      matToc: ND(typeof tocKhaBanh === 'function' ? tocKhaBanh({ mau: '#1f2023', fade: '#918a82' }) : null),
+      macDinhPhim: { do: 'theThao', mauAo: '#35634e', mauQuan: '#26292f', mauGiay: '#ebeae4' },
+    },
+    buonBan: {
+      skinC: DA.vangNgam, vocDang: 'dam',
+      hair: '#2b2420', hairHi: '#453a34',
+      matToc: ND(typeof tocBuocThap === 'function' ? tocBuocThap({ mau: '#2b2420' }) : null, typeof chanChim === 'function' ? chanChim(1) : null),
+      macDinhPhim: { do: 'dauBep', mauAo: '#7c434a', mauQuan: '#353230', mauGiay: '#2a2624' },
+    },
+  };
+  return Object.assign({}, kho[kieu] || kho.sinhVien, o);
+}
+
+// ============================================================================
+// PHIM(vaiHoacKieu, o) — Tạo nhân vật dáng PHIM v2.5 (nhận vai kênh HOẶC tên kiểu 'gym'|'motSach'...)
 // ============================================================================
 function PHIM(vai, o = {}) {
-  const ch = Object.assign({}, vai, o);
+  const goc = typeof vai === 'string' ? TAO_VAI(vai) : vai;
+  const ch = Object.assign({}, goc, o);
   ch._phim = true;
-  ch._doCfg = pqGiaiTrangPhuc(vai, o);
-  ch.headK = PQ_R / NV_R; // giữ đồng bộ với diemDau() / sayNguoi()
+  ch.vocDang = ch.vocDang || 'thuong';
+  ch._vd = PQ_VOC_DANG[ch.vocDang] || PQ_VOC_DANG.thuong;
+  ch._doCfg = pqGiaiTrangPhuc(ch, o);
+  ch.headK = PQ_R / NV_R;
   if (ch.tuThe === 'zombie' && !ch.eyes) ch.eyes = 'zombie';
   return ch;
 }
