@@ -27,9 +27,9 @@ const CHI_GON = { dayTay: 24, dayCo: 16, dayDui: 25, dayCoChan: 17 };
 // A · THƯ VIỆN KIỂU TÓC NGƯỜI VIỆT HIỆN ĐẠI (tương thích ND())
 // ============================================================================
 
-// 1. Tóc Undercut (2 bên mai cạo fade gọn, phần đỉnh vuốt lệch có chỏm mái hiện đại — không tròn như mũ nồi)
+// 1. Tóc Undercut (đặt tên mdTocUndercut để KHÔNG đè tocUndercut trong nhan-dang/toc-vn.js)
 // Đặt hairStyle: 'none', hair + hairHi cùng màu tối cho góc quay lưng (Bẫy 1).
-function tocUndercut(o = {}) {
+function mdTocUndercut(o = {}) {
   const mau = o.mau || '#242322', sang = o.sang || ddSang(mau, 24);
   const fade = o.fade || '#8c847d';           // mảng cạo sát 2 bên thái dương
   return ndCo((K) => ndDau(K, (r) => {
@@ -222,8 +222,8 @@ function tocKhaBanh(o = {}) {
   }), { caSau: true });
 }
 
-// 3. Tóc Side Part 7/3 hiện đại gọn gàng (cho nam trung niên / thanh niên lịch sự)
-function tocSidePart(o = {}) {
+// 3. Tóc Side Part 7/3 hiện đại gọn gàng (đặt tên mdTocSidePart để KHÔNG đè tocSidePart trong toc-vn.js)
+function mdTocSidePart(o = {}) {
   const mau = o.mau || '#242322', sang = o.sang || ddSang(mau, 18);
   return ndCo((K) => ndDau(K, (r) => {
     const duong = (c) => {
@@ -487,7 +487,7 @@ const MINH = {
   chiDay: CHI_GON,
   hair: '#242322', hairHi: '#3d3b39',                   // Bẫy 1: tóc đen khi quay lưng
   after: ND(
-    tocUndercut({ mau: '#242322', fade: '#8c837c' }),
+    mdTocUndercut({ mau: '#242322', fade: '#8c837c' }),
     tuiMat({ dam: 1.0 }),
     kinhDay('vuong', { rong: 0.39, cao: 0.25, bo: 6, dam: 2.9, mau: '#262422' }),
     aoJacketTuiCheo({ mau: '#c4b8a6', trong: '#f5f4f0', day: '#2a2d32' })
@@ -582,7 +582,7 @@ const HUNG = {
   chiDay: CHI_GON,
   hair: '#242322', hairHi: '#3b3a38',                   // Bẫy 1: tóc đen khi quay lưng
   after: ND(
-    tocSidePart({ mau: '#242322' }),
+    mdTocSidePart({ mau: '#242322' }),
     mayRam({ dam: 4.8, mau: '#242322' }),
     chanChim(1),
     ranhMuiMa({ dam: 1.7 }),
@@ -592,17 +592,22 @@ const HUNG = {
   ),
 };
 
-// Bảng tra cứu nhanh 5 nhân vật chính ĐÃ CHỐT thương hiệu kênh
+// Bảng tra cứu nhanh 5 nhân vật chính ĐÃ CHỐT thương hiệu kênh (hình + giọng VieNeu cố định)
 const DANH_SACH_MAT_DIEN = [
   { ma: 'MINH', ten: 'Trần Minh', tuoi: 28, vaiTro: 'Nhân viên văn phòng · Người dẫn dắt', vai: MINH,
+    theThoai: 'minh', giong: 'Xuân Vĩnh',
     dau: ['Tóc Undercut fade gọn', 'Kính vuông mảnh', 'Áo jacket be + thun trắng + túi đeo chéo'] },
   { ma: 'LAN', ten: 'BS. Nguyễn Lan', tuoi: 34, vaiTro: 'Bác sĩ cấp cứu · Trụ cột y tế', vai: LAN,
+    theThoai: 'lan', giong: 'Ngọc Linh',
     dau: ['Tóc nữ mái bay buộc đuôi ngựa', 'Áo blouse gọn + áo xanh mint', 'Ống nghe mảnh + sneaker kem'] },
   { ma: 'ONG_HAI', ten: 'Ông Hai', tuoi: 62, vaiTro: 'Cựu kỹ sư điện · Bộ não kỹ thuật', vai: ONG_HAI,
+    theThoai: 'ong_hai', giong: 'Thiền Tâm Đức',
     dau: ['Tóc bạc chải gọn + 3 nếp nhăn trán', 'Kính tròn + ria mép bạc', 'Sơ mi xanh cài 2 bút kỹ thuật'] },
   { ma: 'LINH', ten: 'Phạm Linh', tuoi: 21, vaiTro: 'Shipper công nghệ · Trinh sát', vai: LINH,
+    theThoai: 'linh', giong: 'Quốc Tuấn',
     dau: ['Tóc Khá Bảnh (mullet đầu moi)', 'Áo khoác gió thể thao xanh phối trắng', 'Quần jogger đen + sneaker trắng'] },
   { ma: 'HUNG', ten: 'Đỗ Hùng', tuoi: 43, vaiTro: 'Chủ tiệm tạp hóa · Đối trọng thực dụng', vai: HUNG,
+    theThoai: 'hung', giong: 'Thiện Minh',
     dau: ['Tóc Side Part 7/3 gọn gàng', 'Râu cằm ngắn + quai hàm vuông', 'Áo polo xanh than viền cổ trắng'] },
 ];
 

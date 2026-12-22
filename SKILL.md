@@ -1,133 +1,153 @@
 ---
 name: rx-style-que-chuyen-tien
-description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN TIỀN / SINH TỒN ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + tiếng động sinh bằng Python, giọng đọc tiếng Việt bằng VieNeu-TTS chạy trên máy (giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa (thumbnail) + 3 tiêu đề. Tích hợp sẵn BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH đã chốt (MINH, LAN, ONG_HAI, LINH, HUNG trong nhan-dang/vai-mat-dien.js) có tạo hình Việt hiện đại, chân tay dày tự nhiên và bàn tay sắc nét qua lớp nhan-dang để giữ đồng nhất xuyên suốt mọi video YouTube. Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
+description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 34 tiếng động SFX sinh bằng Python (`nang-cap/sfx_nang_cao.py`), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH đã chốt đồng nhất cả TẠO HÌNH lẫn GIỌNG ĐỌC (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG` trong `nhan-dang/vai-mat-dien.js` và `giong-vieneu/doc_giong.py`), bộ tóc hiện đại VN (`toc-vn.js`), tay chân dày 2 đốt khớp khuỷu–gối + bàn tay sắc nét 6 dáng (`chan-tay.js` v2.2), KHÔNG dùng thẻ đen chuyển cảnh (`nang-cap/chuyen-canh.js`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
 ---
 
-# Style "Hoạt hình que kể chuyện tiền" (bộ RX v1.6.10)
+# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v2.1)
 
-Bộ tự chứa. **Gốc kho = thư mục gốc dự án chứa `vo/`, `may/`, `nhan-dang/`, `giong-vieneu/`, `_lam/`** (cùng nơi đặt `SKILL.md` gốc và `CLAUDE.md`; liên kết `.agents/skills/rx-style-que-chuyen-tien/SKILL.md` trỏ về đó).
+Bộ tự chứa. **Gốc kho = thư mục gốc dự án chứa `vo/`, `may/`, `nhan-dang/`, `nang-cap/`, `giong-vieneu/`, `_lam/`** (cùng nơi đặt `SKILL.md` gốc và `CLAUDE.md`; liên kết `.agents/skills/rx-style-que-chuyen-tien/SKILL.md` trỏ về đó).
 Mọi đường dẫn trong bộ tính từ gốc kho; mọi lệnh chạy từ gốc kho (trừ khi tờ hướng dẫn nói khác).
-Python luôn chạy với `python -I`.
+Python luôn chạy với `python -I` (hoặc `python3` nếu gói cài ở user-site).
 
 ## Bắt đầu
 
-Đọc `CLAUDE.md` ở gốc kho **trước tiên** rồi đi theo đúng 6 bước trong đó:
+Đọc `CLAUDE.md` ở gốc kho **trước tiên** rồi đi theo đúng 6 bước trong đó (kèm 5 ghi đè nâng cấp v2.1 bên dưới):
 
 | Bước | Ra cái gì |
 |---|---|
-| 1 · Kiểm máy | Node 20+, Python 3.10+, FFmpeg, numpy/scipy/pillow/faster-whisper, Playwright + Chromium; dựng thử 2,5 giây |
+| 1 · Kiểm máy | Node 20+, Python 3.10+, FFmpeg, numpy/scipy/pillow, Playwright + Chromium |
 | 2 · Chủ đề | 1 đề đã chốt + ngôn ngữ video |
-| 3 · Lời | `_lam/<tên>/loi.md` |
-| 4 · Giọng | `audio/voice.wav` + giờ từng chữ — **dùng VieNeu-TTS trên máy, KHÔNG dùng GenMax** (xem mục dưới) |
-| 5 · Dựng | `_lam/<tên>/out/video.mp4` |
+| 3 · Lời | `_lam/<tên>/loi.md` (có thẻ `[thoại: <vai>]` để tự chia đúng giọng nhân vật; **không dùng `[thẻ]` màn đen**) |
+| 4 · Giọng | `audio/voice.wav` + `lines-timed.json` + `words.json` — **dùng VieNeu-TTS đa giọng phân vai trên máy, BỎ `Giọng Thầy`, KHÔNG dùng GenMax** |
+| 5 · Dựng | `_lam/<tên>/out/video.mp4` (dùng đúng 5 nhân vật thương hiệu đã chốt + nhạc + 34 SFX qua `nang-cap/sfx_nang_cao.py`) |
 | 6 · Bìa + tiêu đề | 3 ảnh bìa + 3 tiêu đề trong `_lam/<tên>/bia/` |
 
 Đang làm dở → đọc `_lam/*/TIEN-DO.md` mới nhất trước, hỏi "làm tiếp nhé?", đi tiếp từ đúng chỗ đó.
-**Không đọc giọng lại** khi `audio/voice.wav` đã có (tốn credit lần nữa).
 
-## ⚠ Giọng đọc: VieNeu-TTS giọng Thầy — ghi đè bước 4 của `CLAUDE.md`
+---
 
-Kênh này **không dùng GenMax**. Bỏ qua mọi đoạn trong `CLAUDE.md` và `may/HUONG-DAN.md` nói về
-GenMax, API key, `.env`, credit và `may/cong-cu/giong.py`. Thay bằng:
+## ⚠ 1. Giọng đọc v2.1: BỎ `Giọng Thầy` · ĐA GIỌNG PHÂN VAI CỐ ĐỊNH THEO THƯƠNG HIỆU KÊNH (ghi đè bước 4)
 
-```
-python -I giong-vieneu/doc_giong.py _lam/<tên> --thu     # xem số câu + ước thời lượng (không đọc)
-python -I giong-vieneu/doc_giong.py _lam/<tên>           # đọc thật → audio/voice.wav
-python -I may/cong-cu/moc_chu.py _lam/<tên> --ngon-ngu vi   # bước sau giữ nguyên
-```
+- **BỎ HOÀN TOÀN `Giọng Thầy`.** Lệnh `doc_giong.py` tự chặn nếu truyền `Giọng Thầy`.
+- **Giọng kể chuyện mặc định:** **`Hải Đăng`** (Nam · Bắc · tự nhiên, nhịp gọn).
+- **Khóa sẵn 6 giọng cố định cho bộ thương hiệu kênh** (tự nhận diện ngay qua thẻ `[thoại: <vai>]` trong `loi.md` nhờ `PHAN_VAI_MAC_DINH` trong `giong-vieneu/doc_giong.py`):
 
-- Giọng mặc định: **`Giọng Thầy`** (preset VieNeu v3 Turbo). Đổi giọng: `--giong "Thiện Minh"`.
-  Xem danh sách: `python -I -X utf8 -c "from vieneu import Vieneu; [print(t) for t in Vieneu('v3turbo').list_preset_voices()]"`
-- **Miễn phí, chạy trên máy, không gọi mạng, không cần API key.** Không bao giờ hỏi người dùng về credit.
-- Đọc **từng câu một** rồi ghép, nên đọc lại một câu là `--cau 7` (vài giây, không đụng câu khác) —
-  thay cho `giong.py --doc-lai`. Tệp từng câu giữ ở `audio/giong-vieneu/cau-NNN.wav`; chạy lại chỉ đọc câu còn thiếu.
-- Mốc đầu/cuối chính xác của từng câu nằm ở `audio/giong-vieneu/moc-cau.json` (do máy biết chỗ ghép),
-  dùng để cắt cảnh thay vì dò `silencedetect`.
-- Thẻ chương `## Tên chương` vẫn tự chèn 1,9 s lặng trước câu mở chương, y như bộ gốc.
-- Tốc độ thật trên máy này: ~1 giây giọng mỗi ~1,5 giây chạy (CPU). Video 60 giây ≈ 1,5–2 phút đọc.
-- `giong-vieneu/model/` là thư mục model dựng bằng hardlink từ cache HuggingFace (không tốn thêm dung lượng).
-  Đừng xoá; mất thì lệnh tự dựng lại.
-
-## ⚠ Nhân vật: BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH (ĐÃ CHỐT) + chân tay dày tự nhiên
-
-Kênh này **không dùng** luật "không vẽ giống mặt" (`dung/SACH-KIEU.md` 5.8.1) và **ưu tiên dùng cố định bộ 5 nhân vật thương hiệu đã chốt** để giữ đồng nhất hình ảnh xuyên suốt các video YouTube của kênh.
-
-Đọc **`nhan-dang/BO-NHAN-VAT-KENH.md`** và **`nhan-dang/LUAT-NHAN-DANG.md`** trước khi dựng cảnh.
-
-### 🔒 Bộ 5 nhân vật chính mặc định của kênh (`nhan-dang/vai-mat-dien.js`)
-
-Khi người dùng gọi `/rx-style-que-chuyen-tien` để làm video YouTube cho kênh (đặc biệt series *"Thành phố mất điện 1 tháng"* hoặc các câu chuyện dùng dàn nhân vật chính), **BẮT BUỘC nạp và dùng đúng 5 vai đã chốt sau — KHÔNG tự vẽ lại hay đổi tóc/da/quần áo cố định của họ**:
-
-| Mã vai | Nhân vật | Vai trò | Nhận diện cố định |
+| Vai trong `[thoại: ...]` | Nhân vật thương hiệu | Giọng VieNeu v3turbo cố định | Ghi chú |
 |---|---|---|---|
-| `MINH` | **Trần Minh (28t)** | Nhân vật chính / Người dẫn dắt | Da trắng sáng · Tóc **Undercut** · Kính vuông · Jacket be + thun trắng + túi đeo chéo đen + sneaker trắng |
-| `LAN` | **BS. Nguyễn Lan (34t)** | Bác sĩ cấp cứu / Y tế | Da trắng sáng · Tóc nữ **mái bay buộc đuôi ngựa** · Blouse trắng gọn + áo xanh mint + ống nghe mảnh |
-| `ONG_HAI` | **Ông Hai (62t)** | Cựu kỹ sư điện / Kỹ thuật | Da vàng ngăm · Tóc bạc chải gọn + 3 nếp nhăn trán + kính tròn + ria bạc · Sơ mi xanh cài 2 bút + thắt lưng da |
-| `LINH` | **Phạm Linh (21t)** | Shipper công nghệ / Trinh sát | Da trắng nhẹ · Tóc **Khá Bảnh** (mullet đầu moi, đuôi rủ sau lưng) · Khoác gió xanh phối trắng + jogger đen + sneaker trắng |
-| `HUNG` | **Đỗ Hùng (43t)** | Chủ tiệm tạp hóa / Đối trọng | Da vàng sáng · Tóc **Side Part 7/3** · Râu cằm + hàm vuông + mày rậm · Áo polo xanh than viền cổ trắng + kaki nâu |
+| Người kể (`ke`, không gắn thẻ) | Người dẫn chuyện | **`Hải Đăng`** | Nam · Bắc · tự nhiên |
+| `[thoại: minh]` / `tran_minh` | **Trần Minh (28t)** | **`Xuân Vĩnh`** | Nam trẻ tự nhiên |
+| `[thoại: lan]` / `bs_lan` | **BS. Nguyễn Lan (34t)** | **`Ngọc Linh`** | Nữ Bắc điềm đạm |
+| `[thoại: ong_hai]` / `hai` | **Ông Hai (62t)** | **`Thiền Tâm Đức`** | Nam lớn tuổi trầm ấm |
+| `[thoại: linh]` / `pham_linh` | **Phạm Linh (21t)** | **`Quốc Tuấn`** | Nam trẻ năng động (không nhầm sang giọng nữ) |
+| `[thoại: hung]` / `do_hung` | **Đỗ Hùng (43t)** | **`Thiện Minh`** | Nam trung niên trầm, rắn rỏi |
+| Vai phụ khác (`nam`, `nu`, `me`, `ba`, `loa`, `thong_bao`…) | Vai phụ / Loa phát thanh | Tự phân giọng tương ứng (`Minh Đức` + lọc band-pass cho `loa`/`thong_bao`) | Xem đủ 40+ vai trong `giong-vieneu/doc_giong.py` |
 
-- Chỉ tạo vai mới cho **nhân vật phụ** hoặc **người thật có tên riêng** ngoài dàn 5 nhân vật chính (tái sử dụng bảng da `DA_VIET`, kiểu tóc Việt `tocUndercut`, `tocKhaBanh`, `tocTreTrau`, `tocSidePart`, `tocNuHienDai` và `chiDay: CHI_GON`).
-- Ảnh mẫu chuẩn đối chiếu: `_lam/nhan-vat-mat-dien/out/xem/` (`f0030.png`, `f0090.png`, `f0150.png`, `f0210.png`, `f0275.png`, `f0335.png`).
+Tuỳ biến riêng từng dự án (nếu cần thêm vai phụ mới): tạo `_lam/<tên>/audio/phan-vai.json`.
+
+```bash
+python -I giong-vieneu/doc_giong.py _lam/<tên> --thu     # xem phân vai từng câu + ước thời lượng
+python -I giong-vieneu/doc_giong.py _lam/<tên>           # đọc đa giọng → voice.wav + tự sinh lines-timed.json + words.json
+```
+- **Miễn phí, chạy trên máy, không cần API key.** Đọc lại 1 câu: `--cau 7`.
+- **Tự sinh luôn `lines-timed.json` và `words.json`** từ năng lượng wav từng câu + `moc-cau.json`, không bắt buộc chạy `moc_chu.py` (Whisper) nếu chạy offline.
+
+---
+
+## ⚠ 2. CẤM TUYỆT ĐỐI thẻ đen chuyển cảnh (`blackCard` / `theChuong` màn hình đen)
+
+- **KHÔNG BAO GIỜ** cắt ra màn hình đen chữ trắng để chuyển chương, báo mốc ngày hay nhấn ý (bỏ hoàn toàn `blackCard` và `theChuong` kiểu màn đen của bộ cũ).
+- **Lồng ghép trực tiếp vào bối cảnh mới** bằng bộ hàm trong **`nang-cap/chuyen-canh.js`**:
+  - `theDiaDiem(t, 'NGÀY 4 · KHU CHUNG CƯ TẦNG 12', 'Hành lang tối om')` — dải thẻ trượt êm ở góc trên/dưới trái ngay trên cảnh thật.
+  - `chuyenCanhMo(t, 0.16)` — chuyển cảnh mờ nhẹ 0,16 s đầu cảnh mới (không ngắt đen).
+  - `chuHieuUng('BỐP!', x, y, t, t0)` — chữ hiệu ứng truyện tranh bật nảy ngay tại vị trí hành động.
+  - `quangSang(x, y, r, '240,210,130', 0.28)` — quầng sáng mềm cho đèn pin, đèn đường, đèn bàn.
+- Trong `doc_giong.py`, dòng `## ` trong `loi.md` chỉ chèn khe chuyển đoạn tự nhiên `0,55 s` (không chèn 1,9 s trống cho thẻ đen).
+
+---
+
+## ⚠ 3. Nhân vật v2.1: 🔒 BỘ 5 NHÂN VẬT THƯƠNG HIỆU ĐÃ CHỐT + Tóc VN + Tay chân 2 đốt mềm mại
+
+### A. Bộ 5 nhân vật chính mặc định của kênh (`nhan-dang/vai-mat-dien.js` — ĐÃ CHỐT)
+
+Khi làm video YouTube cho kênh, **BẮT BUỘC dùng đúng 5 vai đã chốt sau — KHÔNG tự vẽ lại hay đổi tóc/da/quần áo cố định của họ** (xem hồ sơ chi tiết + 6 ảnh đối chiếu chuẩn tại **`nhan-dang/BO-NHAN-VAT-KENH.md`** và `_lam/nhan-vat-mat-dien/out/xem/`):
+
+| Mã vai | Nhân vật | Vai trò | Tạo hình cố định | Thẻ giọng `[thoại: ...]` |
+|---|---|---|---|---|
+| `MINH` | **Trần Minh (28t)** | Nhân vật chính / Người dẫn dắt | Da trắng sáng · Tóc **Undercut** · Kính vuông · Jacket be + thun trắng + túi đeo chéo đen + sneaker trắng | `minh` (`Xuân Vĩnh`) |
+| `LAN` | **BS. Nguyễn Lan (34t)** | Bác sĩ cấp cứu / Y tế | Da trắng sáng · Tóc nữ **mái bay buộc đuôi ngựa** · Blouse trắng gọn + áo xanh mint + ống nghe mảnh | `lan` (`Ngọc Linh`) |
+| `ONG_HAI` | **Ông Hai (62t)** | Cựu kỹ sư điện / Kỹ thuật | Da vàng ngăm · Tóc bạc chải gọn + 3 nếp nhăn trán + kính tròn + ria bạc · Sơ mi xanh cài 2 bút + thắt lưng da | `ong_hai` (`Thiền Tâm Đức`) |
+| `LINH` | **Phạm Linh (21t)** | Shipper công nghệ / Trinh sát | Da trắng nhẹ · Tóc **Khá Bảnh** (mullet đầu moi, đuôi rủ cả sau lưng) · Khoác gió xanh phối trắng + jogger đen + sneaker trắng | `linh` (`Quốc Tuấn`) |
+| `HUNG` | **Đỗ Hùng (43t)** | Chủ tiệm tạp hóa / Đối trọng | Da vàng sáng · Tóc **Side Part 7/3** · Râu cằm + hàm vuông + mày rậm · Áo polo xanh than viền cổ trắng + kaki nâu | `hung` (`Thiện Minh`) |
+
+Kèm sẵn 5 đạo cụ cầm tay trong `vai-mat-dien.js`: `doDenPin(bat)`, `doHopYTe()`, `doCoLe()`, `doBinhNuoc()`, `doSoTay()`, bảng da `DA_VIET` và độ dày gọn `CHI_GON`.
+
+Nạp đủ tệp lớp nhận dạng & hiệu ứng ngay sau `vo/kieu.js` trong `_lam/<tên>/dung/index.html`:
 
 ```html
-<!-- thêm vào _lam/<tên>/dung/index.html, NGAY SAU dòng nạp vo/kieu.js -->
 <script>KIEU.ngonNgu = 'vi';</script>
 <script src="../../../nhan-dang/net-mat.js"></script>
 <script src="../../../nhan-dang/chan-tay.js"></script>
+<script src="../../../nhan-dang/toc-vn.js"></script>
 <script src="../../../nhan-dang/vai-mat-dien.js"></script>
+<script src="../../../nang-cap/chuyen-canh.js"></script>
 <!-- chỉ nạp thêm vai-that.js khi video có nhân vật người thật trong sổ đó -->
 <!-- <script src="../../../nhan-dang/vai-that.js"></script> -->
 ```
 
+### B. Bộ kiểu tóc hiện đại & đời thường người Việt cho vai phụ mới (`nhan-dang/toc-vn.js` + `vai-mat-dien.js`)
+- **Nam hiện đại (`toc-vn.js`):** `tocUndercut` · `tocSidePart` · `tocLayerNam` · `tocDauDinh` · **thêm trong `vai-mat-dien.js`:** `tocKhaBanh` (mullet đầu moi) · `tocTreTrau` (Mohican dựng gai)
+- **Nữ hiện đại (`toc-vn.js`):** `tocBobNu` · `tocMaiBayDai` · `tocBuiCao` · `tocBuocThap`
+- **Đời thường / Ông / Bà (`toc-vn.js`):** `tocKhanQuang` · `tocNonLaHienDai` · `tocOngGia` · `tocBaGiaBui`
+- **6 khuôn vai phụ dựng sẵn:** `VN_NAM_TRE` · `VN_NU_TRE` · `VN_CONG_SO` · `VN_VE_CHAI` · `VN_ONG` · `VN_BA`.
+
+### C. Tay chân dày 2 đốt khớp khuỷu–gối + Bàn tay sắc nét 6 dáng (`nhan-dang/chan-tay.js` v2.2)
+- Mọi nhân vật gọi qua **`NGUOI(vai, { x, y, s, t, tuThe, ... })`** (giải IK 2 đốt khớp khuỷu–gối, nhịp thở, nhún thân khi đi/chạy, xoay mũi giày theo pha bước và độ trễ cổ tay *follow-through*).
+- **Luôn truyền `t`** để nhân vật cử động mềm mại thay vì đứng đơ.
+- **7 tư thế diễn xuất mềm dựng sẵn qua `tuThe`:** `'noiChuyen'` · `'diBo'` · `'chay'` · `'dam'` (tại `tDam`) · `'cuiNhat'` / `'dayXe'` · `'ngoi'` · `'vayTay'`.
+- **6 dáng bàn tay sắc nét (`ban:`):** `'buong'` · `'xoe'` (5 ngón rõ) · `'nam'` (ôm đè trước cán đạo cụ; thêm `holdTruoc: true` nếu muốn vật nằm trước như sổ tay) · `'chi'` · `'like'` 👍 · `'hi'` ✌️ · `false`. Tự lật chiều ngón cái `lat` đúng giải phẫu, ẩn nét que đen (`globalAlpha = 0`) mà vẫn đi qua `nvArm()` cho `soat_tay.js` (K14).
+- Riêng dáng ngồi gục (`dang: 'ngoiGuc'`): gọi `P(VAI, { ..., dang: 'ngoiGuc', guc: 0 })`.
+
 ```js
-// NGUOI(...) thay cho P(...) — chân tay dày gọn, bàn tay sắc nét, mặc định TAY_TU_NHIEN
-drawChar(NGUOI(MINH, { x: 400, y: 650, s: 0.85, facing: 1, look: 0.35, mouth: 'line',
-  arms: [
-    { from: SH_L, a: 98, L: 174, b: 0.09, ban: 'buong' },
-    { from: SH_R, a: 16, L: 164, b: 0.24, ban: 'nam', hold: () => doDenPin(true) },
-  ] }));
+drawChar(NGUOI(MINH, { x: 460, y: 690, s: 0.90, t, facing: 1, look: 0.45, tuThe: 'noiChuyen', mouth: lip('001', 'line') }));
 ```
 
-- `nhan-dang/net-mat.js` — thư viện nét cơ bản: tóc (`tocVuotNguoc`, `tocBuXu`, `duoiNgua`), nét mặt (`nhanTran`, `ranhMuiMa`, `chanChim`, `tuiMat`, `mayRam`, `hamVuong`, `camChe`), râu (`rauQuaiNon`, `rauCam`), kính (`kinhDay`), đồ (`aoKhoacDa`, `coLo`, `theDeoCo`). Gộp bằng `ND(...)`.
-- `nhan-dang/chan-tay.js` — **chân tay dày tự nhiên**: ống áo thon đồng bộ nét viền + bàn tay sắc nét 6 dáng (`'buong'`, `'xoe'`, `'nam'`, `'chi'`, `'like'`, `'hi'`), tự lật chiều ngón cái đúng giải phẫu, ẩn nét que đen (`globalAlpha = 0`) mà vẫn giữ `soat_tay.js` đo đủ (luật K14). Khi cầm đồ (`ban: 'nam'`), bàn tay nắm đè trước cán đồ (dùng `holdTruoc: true` nếu muốn vật nằm trước lòng bàn tay như sổ tay).
-- `nhan-dang/vai-mat-dien.js` — **sổ 5 nhân vật thương hiệu đã chốt** (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`), bảng da `DA_VIET`, kiểu tóc Việt hiện đại, trang phục hiện đại và 5 đạo cụ (`doDenPin`, `doHopYTe`, `doCoLe`, `doBinhNuoc`, `doSoTay`).
-- `nhan-dang/vai-that.js` — sổ vai người thật khác dùng lại khi làm đề người thật.
-- **Không sửa `vo/`** — mọi nét gắn qua hook `after` có sẵn của `drawChar`.
-- **Ba bẫy hay dính:**
-  1. Vai có tóc tự vẽ phải đặt thêm `hair` + `hairHi` đúng màu, nếu không cảnh quay lưng ra tóc đen (`nv2` bỏ qua `hairStyle: 'none'` khi `back: true`).
-  2. Dùng tay dày thì **phải đi qua `NGUOI()`**, đừng tự đặt `arms: []` (`soat_tay.js` phải báo "lượt vẽ tay" > 0). Riêng `dang: 'ngoiGuc'` dùng `P(VAI, { ..., dang: 'ngoiGuc', guc: 0 })`.
-  3. Độ cong cánh tay `b` để **không bị cong ngược**: tay buông trái (`SH_L`) dùng `b` dương (`+0.08..+0.12`), tay buông phải (`SH_R`) dùng `b` âm (`-0.08..-0.12`); tay phải vươn sang phải dùng `b` dương (`+0.18..+0.26`), tay trái vươn sang trái dùng `b` âm (`-0.18..-0.26`).
+---
 
-## Bản đồ tài liệu
+## ⚠ 4. Kho 34 Sound Effects mở rộng & Trộn chuẩn −18 LUFS (`nang-cap/sfx_nang_cao.py`)
+
+Dùng `nang-cap/sfx_nang_cao.py` thay cho gọi trực tiếp `tieng/may/tieng_code.py` (tương thích 100% với **22 công thức gốc** + vá sẵn lỗi thiếu trường `ta` + thêm **12 công thức SFX đời thường / sinh tồn / hành động**):
+
+`coi_bao_dong` · `loa_thong_bao` · `dam_manh` · `cao_cua` · `tim_dap` · `chuong_dien_thoai` · `tut_mat_song` · `khoa_cua` · `voi_nuoc_kho` · `xe_ve_chai` · `cho_bep` · `buoc_chay`
+
+```bash
+python -I nang-cap/sfx_nang_cao.py kieu
+python -I nang-cap/sfx_nang_cao.py tao  _lam/<tên>
+python -I nang-cap/sfx_nang_cao.py tron _lam/<tên> --lop code --ra _lam/<tên>/audio/tron.wav --nhac _lam/<tên>/out/nhac-nen.wav
+```
+
+---
+
+## Bản đồ tài liệu & Luật cứng
 
 | Tờ | Nội dung |
 |---|---|
-| `CLAUDE.md` | 6 bước, cách nói chuyện, 7 luật cứng — đọc đầu tiên |
-| `README.md` | tổng quan kho, phiên bản, phần dành cho người làm bộ |
-| `dung/SACH-KIEU.md` | sách kiểu: 15 luật kiểm, nhịp, máy quay, nhân vật, nền, màu, chữ, kịch bản, tiếng, thumbnail |
-| `dung/CHI-MUC-KHUNG.md` | loại cảnh → khung tham chiếu (dùng khi không có tư liệu kênh mẫu) |
-| `dung/NANG-SAU.md`, `dung/X-VI-Y.md` | ghi chú nâng cao, vì sao chọn X thay Y |
-| `may/HUONG-DAN.md` | dựng 1 video từ thư mục trống, kèm lệnh từng bước |
-| `vo/HAM.md` | mọi hàm vẽ sẵn (nhân vật, nền, đồ vật, chữ, máy quay, bản đồ) |
-| `vo/nhan-vat/HUONG-DAN.md` | con rối người que chi tiết |
-| `tieng/CONG-THUC-TIENG.md` | công thức nhạc + tiếng động, bảng mức trộn, cách đo |
-| `thumbnail/LUAT-THUMB.md` | 12 luật bìa + 3 bìa mẫu |
-| `nhan-dang/BO-NHAN-VAT-KENH.md` | **lớp riêng (ĐÃ CHỐT):** hồ sơ 5 nhân vật thương hiệu kênh (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`) + quy ước giữ đồng nhất |
-| `nhan-dang/LUAT-NHAN-DANG.md` | **lớp riêng:** luật vẽ người thật có nét giống (ghi đè 5.8.1) + bảng nét + chân tay dày |
-| `_lam/nhan-vat-mat-dien/` | **lớp riêng:** bộ 6 khung ảnh đối chiếu chuẩn của 5 nhân vật thương hiệu kênh |
-| `vo/vi-du-day-du/` | ví dụ đầy đủ 21 cảnh (đoạn 60 giây) chạy được trên bộ này |
+| `CLAUDE.md` | 6 bước, cách nói chuyện, 7 luật cứng |
+| `dung/SACH-KIEU.md` | sách kiểu 15 luật kiểm (ghi đè: không dùng thẻ đen, dùng tay chân 2 đốt mềm & đa giọng) |
+| `vo/HAM.md` | mọi hàm vẽ nền, đồ vật, chữ, máy quay, bản đồ |
+| `nhan-dang/BO-NHAN-VAT-KENH.md` | **v2.1 (ĐÃ CHỐT):** hồ sơ 5 nhân vật thương hiệu kênh (hình + giọng cố định) & quy tắc giữ đồng nhất |
+| `nhan-dang/vai-mat-dien.js` | **v2.1 (ĐÃ CHỐT):** mã nguồn 5 nhân vật thương hiệu (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`), bảng da `DA_VIET`, `tocKhaBanh`, `tocTreTrau` & 5 đạo cụ |
+| `nhan-dang/LUAT-NHAN-DANG.md` | luật vẽ người thật + BƯỚC 0 tra ảnh (`tim_anh.py`) + 7 cái bẫy |
+| `nhan-dang/toc-vn.js` | **v2.0:** 12 kiểu tóc hiện đại VN + 6 vai mẫu phụ (`VN_NAM_TRE`, `VN_NU_TRE`, `VN_VE_CHAI`, `VN_ONG`, `VN_BA`, `VN_CONG_SO`) |
+| `nhan-dang/chan-tay.js` | **v2.2:** tay chân dày 2 đốt khớp khuỷu–gối mềm mại + 7 `tuThe` động + 6 dáng bàn tay sắc nét sạch viền đen |
+| `nang-cap/chuyen-canh.js` | **v2.0:** `theDiaDiem`, `chuyenCanhMo`, `chuHieuUng`, `quangSang` (thay thẻ đen) |
+| `nang-cap/sfx_nang_cao.py` | **v2.0:** 34 SFX (22 gốc + 12 mới) + trộn −18 LUFS |
 
-## Luật cứng (đọc bản đầy đủ trong `CLAUDE.md`, mục "Luật cứng")
+**Luật cứng giữ nguyên:**
+1. Không sửa tệp trong `vo/`, `may/`, `dung/`, `tieng/`, mã vẽ `thumbnail/may/`. Mọi nâng cấp của kênh đặt ở `giong-vieneu/`, `nhan-dang/`, `nang-cap/`, `SKILL.md`; mỗi video đặt trong `_lam/<tên>/`.
+2. Bản đồ Việt Nam đủ Hoàng Sa + Trường Sa (`banDo(t, { vung: 'viet-nam' })`).
+3. Số liệu thật (với đề tài liệu/tài chính), chữ Việt đủ dấu (`KIEU.ngonNgu = 'vi'`), soát bằng `soat_chu_hinh.py` + `soat_tay.js`.
+4. **Mới (v2.1):** Không dùng `Giọng Thầy` · Không dùng màn hình đen chữ trắng chuyển cảnh · 5 nhân vật chính luôn giữ đồng nhất tạo hình (`vai-mat-dien.js`) & giọng đọc (`doc_giong.py`) · Truyền `t` qua `NGUOI()` để cử động 2 đốt mềm mại · Video luôn có phân vai giọng thật + SFX gắn hành động qua `sfx_nang_cao.py`.
 
-1. Không sửa tệp trong `vo/`, `may/`, `dung/`, `tieng/`, mã vẽ của `thumbnail/may/`. Mọi thứ của video nằm trong `_lam/<tên>/` (chép khung từ `may/mau-du-an/`). Nét riêng của kênh để ở `nhan-dang/`, gắn qua hook `after`.
-2. Video tiếng Việt dùng **giọng Việt** — ở kênh này là VieNeu `Giọng Thầy`; chữ trên màn dùng phông đủ dấu, soát bằng `soat_chu_hinh.py`.
-3. Bản đồ Việt Nam phải đủ Hoàng Sa + Trường Sa — chỉ dùng `banDo(t, { vung: 'viet-nam' })`.
-4. Số liệu thật, có nguồn, không bịa.
-5. Không chép kênh mẫu (đề, câu, tiêu đề, bìa, linh vật, logo).
-6. Không cần API key (giọng chạy trên máy). Nếu tờ nào trong bộ đòi key GenMax thì tờ đó đã lỗi thời — xem mục giọng ở trên.
-7. Chỉ làm trong thư mục style, không dò thư mục khác trên máy.
+## Lớp riêng của kênh (giữ lại khi nâng cấp bộ gốc)
 
-## Lớp riêng của kênh (giữ lại khi nâng cấp bộ)
-
-`SKILL.md`, `giong-vieneu/`, `nhan-dang/` và `_lam/` là lớp riêng, **không thuộc bộ gốc**. Khi tải bản
-style mới về thư mục mới, chép bốn thứ này sang, đừng chép đè ngược lại.
+`SKILL.md`, `.agents/skills/rx-style-que-chuyen-tien/`, `giong-vieneu/`, `nhan-dang/`, `nang-cap/` và `_lam/` là lớp riêng, **không thuộc bộ gốc**. Khi tải bản style mới, chép các thư mục/tệp này sang.
