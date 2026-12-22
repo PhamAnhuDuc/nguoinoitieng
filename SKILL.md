@@ -1,9 +1,9 @@
 ---
 name: rx-style-que-chuyen-tien
-description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, hành động, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 34 tiếng động SFX sinh bằng Python (`nang-cap/sfx_nang_cao.py`), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 6 NHÂN VẬT THƯƠNG HIỆU KÊNH đồng nhất cả TẠO HÌNH (`matToc` tách trang phục theo tập) lẫn GIỌNG ĐỌC (`DUC` / `CHU_KENH` mặc hoodie dựng theo ảnh chủ kênh, `MINH`, `LAN`, `ONG_HAI`, `CUONG`, `HUNG`), CHẾ ĐỘ PHIM NGƯỜI VIỆT v2.5 (`nhan-dang/phim-que.js`: mặt người Việt tự nhiên `netViet`, 4 vóc dáng `thuong`/`coBap`/`gay`/`dam`, 6 kiểu dựng sẵn `gym`/`motSach`/`doanhNhan`/`sinhVien`/`treTrau`/`buonBan`, 11 tư thế toàn thân, 11 bộ đồ theo tập, kính `tron`/`vuong`), THƯ VIỆN ĐIỆN ẢNH PHỔ QUÁT (`nang-cap/dien-anh.js` v2.4: tường gạch/gỗ, sàn gradient, nón sáng, song cửa POV tiền cảnh, chữ `chuPhim` không đóng hộp, biển kiến trúc + 5 luật dựng bối cảnh riêng cho mọi chủ đề), chế độ thuyết trình (`chan-tay.js` v2.2), bộ tóc hiện đại VN (`toc-vn.js`), và KHÔNG dùng thẻ đen chuyển cảnh (`nang-cap/chuyen-canh.js`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
+description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, hành động, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 44 tiếng động SFX thực tế sinh bằng Python (`nang-cap/sfx_nang_cao.py`, −18 LUFS), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 6 NHÂN VẬT THƯƠNG HIỆU KÊNH đồng nhất cả TẠO HÌNH (`matToc`) lẫn GIỌNG ĐỌC (`DUC`/`CHU_KENH`, `MINH`, `LAN`, `ONG_HAI`, `CUONG`, `HUNG`), CHẾ ĐỘ PHIM NGƯỜI VIỆT v2.8 (`nhan-dang/phim-que.js`: mặt người Việt `netViet`, đủ 2 tay 3/4, gối gập `-f`, chớp mắt tự động, khóa bước `quangDuong`, chuyển tư thế mềm `tuTheTruoc`/`tChuyen`, đòn đánh 4 pha thực tế `theVo`, hook `afterDau` gắn mũ/phụ kiện đầu, 4 vóc dáng, 6 kiểu dựng sẵn, 13 tư thế, 12 bộ đồ), THƯ VIỆN ĐIỆN ẢNH v2.8 (`nang-cap/dien-anh.js`: 3 lớp chiều sâu, ánh sáng `nonSang`, nhãn tên trên đầu `nhanTenDau`, sóng va chạm `songVaCham`, tả cảnh & cận vật ≥25–35%), bỏ phụ đề thoại chữ trắng (`nang-cap/bo-phu-de.js`), chuyển cảnh thông minh KHÔNG thẻ đen (`nang-cap/chuyen-canh.js`), và nhịp cắt chuẩn 3,5–4s/shot (hành động/hoảng loạn 1,8–2,8s, nói/kể 3,5–5s, >4s bắt buộc zoom/pan nhẹ). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
 ---
 
-# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v2.5)
+# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v2.8)
 
 Bộ tự chứa. **Gốc kho = thư mục gốc dự án chứa `vo/`, `may/`, `nhan-dang/`, `nang-cap/`, `giong-vieneu/`, `_lam/`** (cùng nơi đặt `SKILL.md` gốc và `CLAUDE.md`; liên kết `.agents/skills/rx-style-que-chuyen-tien/SKILL.md` trỏ về đó).
 Mọi đường dẫn trong bộ tính từ gốc kho; mọi lệnh chạy từ gốc kho (trừ khi tờ hướng dẫn nói khác).
@@ -19,7 +19,7 @@ Python luôn chạy với `python -I` (hoặc `python3` nếu gói cài ở user
 | 2 · Chủ đề | 1 đề đã chốt + ngôn ngữ video |
 | 3 · Lời | `_lam/<tên>/loi.md` (có thẻ `[thoại: <vai>]` để tự chia đúng giọng nhân vật; **không dùng `[thẻ]` màn đen**) |
 | 4 · Giọng | `audio/voice.wav` + `lines-timed.json` + `words.json` — **dùng VieNeu-TTS đa giọng phân vai trên máy, BỎ `Giọng Thầy`, KHÔNG dùng GenMax** |
-| 5 · Dựng | `_lam/<tên>/out/video.mp4` (dùng đúng 6 nhân vật thương hiệu đã chốt + 6 kiểu vai VN v2.5 + nhạc + 34 SFX qua `nang-cap/sfx_nang_cao.py`) |
+| 5 · Dựng | `_lam/<tên>/out/video.mp4` (đúng 6 vai thương hiệu + `phim-que.js` v2.8 + nhịp cắt 3,5–4 s/shot + nhạc + 44 SFX qua `nang-cap/sfx_nang_cao.py` −18 LUFS) |
 | 6 · Bìa + tiêu đề | 3 ảnh bìa + 3 tiêu đề trong `_lam/<tên>/bia/` |
 
 Đang làm dở → đọc `_lam/*/TIEN-DO.md` mới nhất trước, hỏi "làm tiếp nhé?", đi tiếp từ đúng chỗ đó.
@@ -94,6 +94,7 @@ Nạp đủ tệp lớp nhận dạng & hiệu ứng ngay sau `vo/kieu.js` trong
 <script src="../../../nhan-dang/phim-que.js"></script>
 <script src="../../../nang-cap/chuyen-canh.js"></script>
 <script src="../../../nang-cap/dien-anh.js"></script>
+<script src="../../../nang-cap/bo-phu-de.js"></script>
 <!-- chỉ nạp thêm vai-that.js khi video có nhân vật người thật trong sổ đó -->
 <!-- <script src="../../../nhan-dang/vai-that.js"></script> -->
 ```
@@ -145,10 +146,18 @@ Khi làm phim truyện kể, sinh tồn, hành động hay chuyện đời thư�
     - `'namSan'` — nằm ngửa thẳng trên sàn (thêm `sup: true` để nằm úp sấp té ngã / zombie gục!)
     - `'ngoiCoGoi'` — ngồi bệt co 2 gối sát ngực (thêm `omDau: true` để ôm đầu hoảng loạn!)
     - `'quyGoi'` — quỳ 1 gối cúi người lục đồ / nhặt vật
-    - `'theVo'` — tấn võ MMA chân trụ rộng (`don: 'thu' | 'dam' | 'da' | 'goi'`, `gangMMA: true` đeo găng đỏ)
-    - `'zombie'` — khom lưng, đầu gục, tay vươn thẳng lết bước, mắt trắng dã
-- **11 bộ trang phục theo tập (`do:`):**
-  - `'macDinh'` (đồ gốc của vai; riêng `DUC` giữ hoodie xanh `#2378c8`) · `'hoodie'` (tùy chỉnh `mauAo`, vd `'#6b3fa0'`) · `'tapVo'` · `'vayNu'` · `'dauBep'` · `'sinhTon'` · `'zombie'` · **mới v2.5:** `'baLo'` (gym + băng cổ tay) · `'vest'` (vest + cà vạt) · `'gile'` (sơ mi + gile len + bút) · `'theThao'` (tracksuit sọc + dây chuyền).
+    - `'theVo'` — tấn võ & đòn đánh **4 pha thực tế v2.8** (`don: 'thu' | 'dam' | 'vung' | 'da' | 'goi'`, truyền `tDon` mốc tung đòn: rút vai lấy đà → bùng đòn xoay hông đổ toàn thân → giữ lực va chạm + `songVaCham` + `vetVung` + `camRung` → hồi về thủ; `gangMMA: true` đeo găng đỏ)
+    - `'zombie'` · `'zombieChay'` (chạy nước rút gầm gừ `mouth: 'gao'`) · `'zombieGiat'` (đứng im lìm giật đầu theo chu kỳ)
+- **12 bộ trang phục theo tập (`do:`):**
+  - `'macDinh'` (đồ gốc của vai; riêng `DUC` giữ hoodie xanh `#2378c8`) · `'hoodie'` (tùy chỉnh `mauAo`, vd `'#6b3fa0'`) · `'tapVo'` · `'vayNu'` · `'dauBep'` · `'sinhTon'` · `'zombie'` · `'doNgu'` (pyjama kẻ sọc KTX nhàu nhĩ) · `'baLo'` (gym + băng cổ tay) · `'vest'` (vest + cà vạt) · `'gile'` (sơ mi + gile len + bút) · `'theThao'` (tracksuit sọc + dây chuyền).
+- **Chuyển động mượt v2.6 (tích hợp sẵn trong `phim-que.js` v2.6 + `dien-anh.js` v2.6):**
+  - **Đủ 2 tay 3/4 + gối gập đúng hướng tiến (`-f`)**: hai vai gắn sát 2 mép thân (`vaiXa` đổ bóng nhẹ tách lớp chiều sâu + `vaiGan`), đầu gối luôn gập về phía trước — triệt tiêu hoàn toàn lỗi 1 tay hoặc chạy như đi lùi.
+  - **Khóa chân chạm đất (`quangDuong`):** truyền `quangDuong: Math.abs(x - x0)` khi dùng `chay` / `diBo` / `zombieChay` để pha bước khớp 100% quãng đường dịch chuyển (không trượt chân), kèm 4 pha bước có trọng lực & độ trễ đầu/tay (*follow-through*).
+  - **Chớp mắt tự nhiên tự động (`tuChop !== false`)** lệch pha giữa các nhân vật.
+  - **Chuyển tư thế mềm không nhảy khung:** truyền `{ tuTheTruoc: 'dung', tChuyen: 1.2, durChuyen: 0.24 }` ngay trong `PHIM(...)` để nội suy mượt (có overshoot 3,5 %) giữa 2 tư thế.
+  - **Motion Blur có sẵn của `may.js`:** bật `blur(t) { return (t > tDon && t < tDon + 0.2) ? 3 : 1; }` ở tích tắc đòn đánh nhanh kết hợp `vetVung(...)` + `camRung(...)`.
+- **Gắn mũ/phụ kiện đầu luôn khớp 100% (`afterDau(r, f)`):** truyền callback `afterDau` vào `PHIM(...)` để vẽ mũ bảo hiểm, nón, tai nghe ngay trong hệ tọa độ đầu (không bao giờ lệch khi xoay thân, lao đánh `theVo` hay chuyển tư thế).
+- **Tắt phụ đề thoại chữ trắng (`nang-cap/bo-phu-de.js`):** nạp sau `dien-anh.js` trong `index.html` để vô hiệu hóa `sayNguoi` / `sayText` (vẫn giữ `lip()` khớp miệng 30 fps bình thường).
 - **Tương thích 100%** với `drawChar(...)`, `sayNguoi(...)`, `soat_tay.js` (K14) và `soat_mep.py` (KHÔNG sửa `vo/` hay `may/`).
 
 ```js
@@ -162,11 +171,11 @@ drawChar(PHIM('doanhNhan',{ x: 1280, y: 580, s: 0.50, t, facing: -1, tuThe: 'noi
 
 ---
 
-## ⚠ 4. Kho 34 Sound Effects mở rộng & Trộn chuẩn −18 LUFS (`nang-cap/sfx_nang_cao.py`)
+## ⚠ 4. Kho 44 Sound Effects thực tế & Trộn chuẩn −18 LUFS (`nang-cap/sfx_nang_cao.py` v2.8)
 
-Dùng `nang-cap/sfx_nang_cao.py` thay cho gọi trực tiếp `tieng/may/tieng_code.py` (tương thích 100% với **22 công thức gốc** + vá sẵn lỗi thiếu trường `ta` + thêm **12 công thức SFX đời thường / sinh tồn / hành động**):
+Dùng `nang-cap/sfx_nang_cao.py` thay cho gọi trực tiếp `tieng/may/tieng_code.py` (tương thích 100% với **22 công thức gốc** + **22 công thức đời thường / sinh tồn / hành động thực tế** — mật độ khuyến nghị **6–12 SFX / phút**, tối đa 15):
 
-`coi_bao_dong` · `loa_thong_bao` · `dam_manh` · `cao_cua` · `tim_dap` · `chuong_dien_thoai` · `tut_mat_song` · `khoa_cua` · `voi_nuoc_kho` · `xe_ve_chai` · `cho_bep` · `buoc_chay`
+`coi_bao_dong` · `loa_thong_bao` · `dam_manh` · `cao_cua` · `tim_dap` · `chuong_dien_thoai` · `tut_mat_song` · `khoa_cua` · `voi_nuoc_kho` · `xe_ve_chai` · `cho_bep` · `buoc_chay` · **mới v2.8:** `quat_tran` · `kinh_vo` · `xit_co2` · `zombie_gam` · `kim_loai_va` · `mua_mai_ton` · `cat_xich` · `phanh_xe` · `dap_cua_go` · `den_cup`
 
 ```bash
 python -I nang-cap/sfx_nang_cao.py kieu
@@ -180,18 +189,22 @@ python -I nang-cap/sfx_nang_cao.py tron _lam/<tên> --lop code --ra _lam/<tên>/
 
 Để áp dụng linh hoạt cho **mọi loại content tương lai** (sinh tồn, kinh dị, đời thường, lịch sử, khoa học…) mà khung hình vẫn sâu 3 lớp như phim hoạt hình thật, skill tách thành **2 tầng**:
 
-### Tầng 1 · Thư viện kỹ thuật điện ảnh phổ quát (`nang-cap/dien-anh.js`)
+### Tầng 1 · Thư viện kỹ thuật điện ảnh & chuyển động mượt (`nang-cap/dien-anh.js` v2.6)
 - **Chất liệu bề mặt:** `tuongGach(x, y, w, h, mau)` · `tuongVanGo(x, y, w, h, mau)` · `sanGradient(y, tren, duoi)` · `cuaKinhPhanQuang(x, y, w, h)`
-- **Ánh sáng định hướng & chiều sâu:** `nonSang(x, y, rongTren, rongDuoi, cao, rgb, alpha)` (nón sáng tam giác cho đèn đường, đèn trần, đèn pin, ánh trăng) · `denBanCucBo(x, y, bat)` · `lopToiVien(doDam)`
-- **Tiền cảnh 3 lớp (POV):** `khungCuaSoPOV()` (song cửa kính nhìn xuyên ra ngoài) · `tienCanhMo(fn, alpha)`
-- **Chữ & UI gọn KHÔNG đóng hộp:** `chuPhim(txt, x, y, { size, mau, rot })` · `bienKienTruc(txt, x, y, { nen, mau })` · `iconGachCheo(veIconFn, x, y, txt)` · `timDapIcon(x, y, t)` · `loaPhatThanh(x, y, t, tieuDe, dongChu)` · `dienThoaiToiGian(x, y, gio, ten, trangThai)`
+- **Ánh sáng định hướng & chiều sâu:** `nonSang(x, y, rongTren, rongDuoi, cao, rgb, alpha)` (nón sáng tam giác cho đèn đường, đèn trần, đèn pin, ánh trăng) · `denBanCucBo(x, y, bat)` · `lopToiVien(doDam)` · `buiAnhSang(t, x, y, w, h)` (hạt bụi lơ lửng trong nón sáng)
+- **Tiền cảnh 3 lớp (POV & Parallax):** `khungCuaSoPOV()` (song cửa kính nhìn xuyên ra ngoài) · `tienCanhMo(fn, alpha)` · `parallaxLop(heSo, camDx, fn)`
+- **Máy quay & đòn đánh mượt (v2.8):** `camRung(t, t0, cuong, dur)` (rung tắt dần khi va chạm) · `camBam(t, xMucTieu, o)` (máy quay bám chủ thể) · `vetVung(x, y, r, goc0, goc1, t, t0, o)` (vệt cung mờ vũ khí/cú đấm) · **`songVaCham(x, y, t, t0, o)`** (sóng xung kích & tia lực bung ngay điểm trúng đòn)
+- **Chữ, UI gọn & Sơ đồ giải thích KHÔNG đóng hộp:** `chuPhim(txt, x, y, { size, mau, rot })` · `bienKienTruc(txt, x, y, { nen, mau })` · **`nhanTenDau(ten, x, y, t, t0, { phu, mau })`** (**BẮT BUỘC gắn trên đầu mỗi nhân vật khi giới thiệu lần đầu**) · **`soDoMuiTen(t, cacBuoc, { tieuDe, t0, tre })`** (**BẮT BUỘC chèn lớp icon nối mũi tên trên nền mờ ở các đoạn giải thích quy luật / cơ chế / kế hoạch hành động!**) · `iconGachCheo(veIconFn, x, y, txt)` · `timDapIcon(x, y, t)` · `loaPhatThanh(x, y, t, tieuDe, dongChu)` · `dienThoaiToiGian(x, y, gio, ten, trangThai)`
 
-### Tầng 2 · 5 Luật bắt buộc khi tự vẽ bối cảnh & phụ kiện riêng từng tập (`_lam/<tên>/dung/boi-canh.js`)
+### Tầng 2 · 6 Luật bắt buộc khi tự vẽ bối cảnh, tả cảnh & chuyển cảnh (`_lam/<tên>/dung/boi-canh.js`)
 1. **1 địa điểm truyện = 1 bối cảnh riêng:** Kịch bản nhắc tới địa điểm nào (quầy chợ, cầu thang zic-zac, hang đá, boong tàu, phòng cấp cứu…) thì **vẽ thật địa điểm đó** trong tệp bối cảnh riêng của tập — **CẤM** thay bằng hộp chữ thuyết minh hay lặp 1 phòng cho quá 3 cảnh khác địa điểm.
-2. **Đủ 3 lớp chiều sâu + nhân vật cỡ `s: 0.44–0.56`:** Hậu cảnh có chất liệu (`tuongGach`/`tuongVanGo`/`sanGradient`) + biển tên → Trung cảnh nhân vật & đồ vật tương tác → Tiền cảnh (`khungCuaSoPOV`/`tienCanhMo`) hoặc ánh sáng định hướng (`nonSang`).
-3. **Kể bằng đồ vật trực quan, hạn chế hộp chữ slide:** Nhắc số lượng/vật phẩm (chai chia vạch, chia khẩu phần, bản đồ, hết nước/mất điện…) thì vẽ trực quan vật thể thật kèm `chuPhim()` 2–4 từ không đóng hộp; chỉ dùng bảng khung khi thật sự cần so sánh nhiều dòng số liệu.
-4. **Có dấu vết môi trường:** Mỗi bối cảnh thêm ít nhất 2–3 chi tiết phụ đúng hoàn cảnh (đèn bàn, công tắc, ba lô đặt sàn, ghế, rác/vết cào/vệt nước/đồ đạc) để cảnh sống động, không trống trơn.
-5. **Gắn biển kiến trúc đời thật:** Cửa phòng, quầy hàng, tòa nhà, cột mốc đều dùng `bienKienTruc(...)` giúp người xem liếc 0,5 giây là biết ngay đang ở đâu.
+2. **Đủ 3 lớp chiều sâu + nhân vật cỡ `s: 0.44–0.56`:** Hậu cảnh có chất liệu (`tuongGach`/`tuongVanGo`/`sanGradient`) + biển tên → Trung cảnh nhân vật & đồ vật tương tác → Tiền cảnh (`khungCuaSoPOV`/`khungOKinhCua`/`tienCanhMo`) hoặc ánh sáng định hướng (`nonSang` + `buiAnhSang`).
+3. **BẮT BUỘC có cảnh TẢ CẢNH & CẬN VẬT kể chuyện (≥ 25–35% thời lượng) + Sơ đồ icon nối mũi tên ở đoạn giải thích (v2.8):** Bất cứ khi nào lời kể miêu tả bầu không khí (nóng oi bức + `songNhiet`, mưa xối xả `muaNhieuLop`, cúp điện), liệt kê vật phẩm / đồ tự chế (`canhCanVat`), tin nhắn điện thoại, rơi đèn pin, cắt xích sắt (`tiaLua`), hay góc nhìn xuyên ô kính (`khungOKinhCua`) → **phải cắt sang cảnh tả cảnh / cận vật riêng**; khi nhân vật/người kể **giải thích quy luật, kế hoạch hay chuỗi nhân-quả** → **chèn thêm lớp `soDoMuiTen(t, cacBuoc, ...)` (icon nối mũi tên trên nền mờ bán trong suốt)** để người xem nắm ý ngay trong 1 giây!
+4. **Chuyển cảnh thông minh, nhịp cắt 3,5–4 s & chuyển động sống động (v2.8):**
+   - **Nhịp cắt cảnh chuẩn (BẮT BUỘC):** Giữ trung bình **3,5 – 4,0 s/shot** cho toàn video: pha **đánh nhau / hoảng loạn / rượt đuổi** cắt nhanh **1,8 – 2,8 s** (đổi góc toàn → cận đòn → phản ứng/va chạm); pha **nói / kể thường** giữ **3,5 – 5,0 s**; **mọi shot giữ trên 4 s bắt buộc phải có zoom hoặc pan nhẹ** (`CAM.zoom`, `CAM.ease`, `camBam`) để khung hình không bao giờ đứng im.
+   - Dùng `chuyenCanhThongMinh(t, dur, kieu)` (`'quet-phai'` / `'quet-trai'` khi đổi địa điểm, `'mo-mat'` khi sang ngày mới/tỉnh dậy, `'chop'` khi kính vỡ/đèn pha/cúp điện, `'keo-trai'`/`'keo-phai'` khi đổi góc nhanh + `chuyenCanhKeoMay`) thay vì chỉ cắt cứng; kết hợp `CAM.ease` / `camBam` / `camRung` / `vetVung` / `songVaCham` / `tuTheTruoc`+`tChuyen` / `quangDuong` / `shot.blur` để mọi cảnh đều có nhịp chuyển động mượt mà.
+5. **Có dấu vết môi trường:** Mỗi bối cảnh thêm ít nhất 2–3 chi tiết phụ đúng hoàn cảnh (đèn bàn, công tắc, ba lô đặt sàn, ghế, rác/vết cào/vệt nước/đồ đạc) để cảnh sống động, không trống trơn.
+6. **Gắn biển kiến trúc đời thật:** Cửa phòng, quầy hàng, tòa nhà, cột mốc đều dùng `bienKienTruc(...)` giúp người xem liếc 0,5 giây là biết ngay đang ở đâu.
 
 ---
 
@@ -207,16 +220,17 @@ python -I nang-cap/sfx_nang_cao.py tron _lam/<tên> --lop code --ra _lam/<tên>/
 | `nhan-dang/LUAT-NHAN-DANG.md` | luật vẽ người thật + BƯỚC 0 tra ảnh (`tim_anh.py`) + 7 cái bẫy |
 | `nhan-dang/toc-vn.js` | **v2.0:** 12 kiểu tóc hiện đại VN + 6 vai mẫu phụ (`VN_NAM_TRE`, `VN_NU_TRE`, `VN_VE_CHAI`, `VN_ONG`, `VN_BA`, `VN_CONG_SO`) |
 | `nhan-dang/chan-tay.js` | **v2.2:** tay chân dày 2 đốt khớp khuỷu–gối mềm mại + 7 `tuThe` động + 6 dáng bàn tay sắc nét sạch viền đen (chế độ thuyết trình) |
-| `nhan-dang/phim-que.js` | **v2.5 (MỚI):** chế độ **PHIM NGƯỜI VIỆT** (`PHIM(vaiHoacKieu, o)` / `TAO_VAI(kieu, o)`): mặt người Việt tự nhiên (`netViet`), 4 vóc dáng (`thuong`/`coBap`/`gay`/`dam`), 6 kiểu dựng sẵn (`gym`/`motSach`/`doanhNhan`/`sinhVien`/`treTrau`/`buonBan`), 11 tư thế toàn thân, 11 bộ đồ theo tập, kính `tron`/`vuong` |
-| `nang-cap/chuyen-canh.js` | **v2.0:** `theDiaDiem`, `chuyenCanhMo`, `chuHieuUng`, `quangSang` (thay thẻ đen) |
-| `nang-cap/dien-anh.js` | **v2.4 (MỚI):** thư viện điện ảnh phổ quát cho mọi chủ đề (`tuongGach`, `tuongVanGo`, `sanGradient`, `cuaKinhPhanQuang`, `nonSang`, `denBanCucBo`, `lopToiVien`, `khungCuaSoPOV`, `chuPhim` không hộp, `bienKienTruc`, `iconGachCheo`, `timDapIcon`, `loaPhatThanh`, `dienThoaiToiGian`) |
-| `nang-cap/sfx_nang_cao.py` | **v2.0:** 34 SFX (22 gốc + 12 mới) + trộn −18 LUFS |
+| `nhan-dang/phim-que.js` | **v2.8:** chế độ **PHIM NGƯỜI VIỆT mượt mà** (`PHIM` / `TAO_VAI`): **đòn đánh 4 pha thực tế** (`dam`/`vung`/`da`/`goi` + `tDon`), đủ 2 tay 3/4, gối gập đúng hướng `-f`, chớp mắt tự động, khóa bước `quangDuong`, chuyển tư thế mềm `tuTheTruoc`/`tChuyen`, 4 vóc dáng, 6 kiểu dựng sẵn, 13 tư thế (`zombieChay`, `zombieGiat`), 12 bộ đồ (`doNgu`), miệng `gao` |
+| `nang-cap/chuyen-canh.js` | **v2.7:** bộ chuyển cảnh thông minh không thẻ đen (`chuyenCanhThongMinh`, `chuyenCanhQuet`, `chuyenCanhMoMat`, `chuyenCanhChop`, `chuyenCanhKeoMay`, `chuyenCanhMo`, `theDiaDiem`, `chuHieuUng`, `quangSang`) |
+| `nang-cap/dien-anh.js` | **v2.8:** thư viện điện ảnh, tả cảnh, nhãn tên, va chạm & sơ đồ giải thích (`tuongGach`, `tuongVanGo`, `sanGradient`, `cuaKinhPhanQuang`, `nonSang`, `denBanCucBo`, `lopToiVien`, `khungCuaSoPOV`, `khungOKinhCua`, `chuPhim`, `bienKienTruc`, **`nhanTenDau`**, **`soDoMuiTen`**, `iconGachCheo`, `timDapIcon`, `loaPhatThanh`, `dienThoaiToiGian`, `camRung`, `camBam`, `vetVung`, **`songVaCham`**, `buiAnhSang`, `parallaxLop`, `canhCanVat`, `songNhiet`, `tiaLua`, `muaNhieuLop`) |
+| `nang-cap/bo-phu-de.js` | **v2.4:** tắt hẳn phụ đề thoại chữ trắng (`sayNguoi`/`sayText`), giữ nguyên `lip()` khớp miệng |
+| `nang-cap/sfx_nang_cao.py` | **v2.8:** **44 SFX thực tế** (22 gốc + 22 mở rộng: thêm `quat_tran`, `kinh_vo`, `xit_co2`, `zombie_gam`, `kim_loai_va`, `mua_mai_ton`, `cat_xich`, `phanh_xe`, `dap_cua_go`, `den_cup`) + trộn −18 LUFS |
 
 **Luật cứng giữ nguyên:**
 1. Không sửa tệp trong `vo/`, `may/`, `dung/`, `tieng/`, mã vẽ `thumbnail/may/`. Mọi nâng cấp của kênh đặt ở `giong-vieneu/`, `nhan-dang/`, `nang-cap/`, `SKILL.md`; mỗi video đặt trong `_lam/<tên>/`.
 2. Bản đồ Việt Nam đủ Hoàng Sa + Trường Sa (`banDo(t, { vung: 'viet-nam' })`).
 3. Số liệu thật (với đề tài liệu/tài chính), chữ Việt đủ dấu (`KIEU.ngonNgu = 'vi'`), soát bằng `soat_chu_hinh.py` + `soat_tay.js`.
-4. **Mới (v2.5):** Không dùng `Giọng Thầy` · Không dùng màn hình đen chữ trắng chuyển cảnh · 6 nhân vật thương hiệu (`DUC`, `MINH`, `LAN`, `ONG_HAI`, `CUONG`, `HUNG`) luôn giữ đồng nhất khuôn mặt/tóc (`vai-mat-dien.js` `matToc`) & giọng đọc (`doc_giong.py`) · Dùng **`PHIM()`** v2.5 (mặt người Việt `netViet`, 4 vóc dáng `thuong`/`coBap`/`gay`/`dam`, 6 kiểu dựng sẵn `gym`/`motSach`/`doanhNhan`/`sinhVien`/`treTrau`/`buonBan`, `s: 0.44–0.56`, 11 tư thế, 11 bộ đồ, Rule 3 Dấu đồng nhất) + **`dien-anh.js`** (3 lớp chiều sâu, ánh sáng `nonSang`, `chuPhim` không hộp, tự vẽ bối cảnh riêng cho từng địa điểm truyện) cho phim kể chuyện/sinh tồn/đời thường và `NGUOI()` cho thuyết trình · Video luôn có phân vai giọng thật + SFX gắn hành động qua `sfx_nang_cao.py`.
+4. **Mới (v2.8):** Không dùng `Giọng Thầy` · Không dùng thẻ đen chuyển cảnh · Tắt phụ đề thoại chữ trắng qua `nang-cap/bo-phu-de.js` · 6 nhân vật thương hiệu (`DUC`, `MINH`, `LAN`, `ONG_HAI`, `CUONG`, `HUNG`) luôn giữ đồng nhất khuôn mặt/tóc & giọng đọc · Dùng **`PHIM()` v2.8** (mặt Việt `netViet`, đủ 2 tay 3/4, gối `-f`, đòn đánh 4 pha `theVo`, khóa bước `quangDuong`, `afterDau`, `s: 0.44–0.56`) + **`dien-anh.js` v2.8** (3 lớp chiều sâu, `nhanTenDau` khi giới thiệu nhân vật lần đầu, `songVaCham` + `vetVung` + `camRung`, ≥ 25–35% cảnh tả cảnh & cận vật) · **Nhịp cắt chuẩn 3,5–4 s/shot** (đánh nhau/hoảng loạn 1,8–2,8 s; nói/kể 3,5–5 s; mọi shot > 4 s bắt buộc có zoom/pan nhẹ) · Video luôn có phân vai giọng thật + SFX thực tế gắn hành động qua `sfx_nang_cao.py` (−18 LUFS).
 
 ## Lớp riêng của kênh (giữ lại khi nâng cấp bộ gốc)
 

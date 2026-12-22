@@ -1,19 +1,13 @@
 // ============================================================================
-// PHIM-QUE.JS v2.3 — CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN (LỚP RIÊNG CỦA KÊNH)
+// PHIM-QUE.JS v2.8 — CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN MƯỢT MÀ (LỚP RIÊNG CỦA KÊNH)
 // KHÔNG sửa vo/ hay may/. Nạp SAU net-mat.js, chan-tay.js, toc-vn.js, vai-mat-dien.js.
 //
-// Khắc phục triệt để 6 điểm yếu khi chuyển từ video thuyết trình sang phim kể chuyện:
-//   1. Tỷ lệ dáng cao thanh mảnh chuẩn hoạt hình: đầu gọn (r=92), thân hẹp thẳng (không
-//      phình bầu quả trứng), chân dài tự nhiên (245 đv) → tỷ lệ đầu:thân:chân ≈ 1:1.05:1.33.
-//   2. 11 tư thế toàn thân linh hoạt: dung, diBo, chay, noiChuyen, ngoi, vayTay,
-//      namSan (ngửa hoặc sup:true nằm sấp), ngoiCoGoi (ôm gối / omDau:true ôm đầu),
-//      quyGoi (quỳ 1 gối lục đồ), theVo (tấn MMA: don='thu'|'dam'|'da'|'goi', gangMMA),
-//      zombie (khom lưng gục đầu tay vươn thẳng).
-//   3. Góc nhìn nghiêng 3/4 tự nhiên: vai trước/sau phân lớp rõ, mũ hoodie sau gáy,
-//      ống quần độ rộng thật, giày có hướng bước, KHÔNG có viền đen cắt ngang vai/hông.
-//   4. Tách Khuôn mặt + Tóc + Giọng thương hiệu kênh (vai.matToc) khỏi Trang phục theo tập
-//      (do: 'macDinh'|'hoodie'|'tapVo'|'vayNu'|'dauBep'|'sinhTon'|'zombie'|'jacket'|'soMi'|'polo').
-//   5. Tương thích 100% với drawChar(...), sayNguoi(...) và máy soát soat_tay.js (K14).
+// Nâng cấp v2.8 (đòn đánh võ thuật 4 pha thực tế + v2.6 chuyển động mượt):
+//   · Đòn đánh `theVo` (`don: 'dam' | 'vung' | 'da' | 'goi'`, tùy chọn `tDon` mốc ra đòn):
+//     4 pha chuẩn hoạt hình hành động (Rút vai lấy đà → Bùng đòn đổ toàn thân xoay hông
+//     → Phản lực overshoot → Thu về thế thủ) — không còn vung tay cứng đơ theo sóng sin!
+//   · Đủ 2 tay rõ phối cảnh 3/4, đầu gối gập ĐÚNG hướng tiến (-f), chớp mắt tự động `tuChop`,
+//     khóa bước `quangDuong`, chuyển tư thế mượt `tuTheTruoc`/`tChuyen`, zombie `zombieChay`/`zombieGiat`.
 // ============================================================================
 
 const PQ_R = 92;                 // bán kính đầu gọn cân đối (so với 128 của chế độ thuyết trình)
@@ -136,15 +130,24 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
       const xs = [ex - sp, ex + sp];
       const b = ch.brows || null;
       const m = ch.mouth || 'line';
-      const eyes = ch.eyes || 'dot';
+      let eyes = ch.eyes || 'dot';
+      // v2.6: Chớp mắt tự nhiên tự động (lệch pha theo vị trí nhân vật để không chớp đồng loạt)
+      if (eyes === 'dot' && ch.tuChop !== false && ch.t != null) {
+        const seed = Math.abs(Math.round((ch.x || 0) * 13 + (ch.pha || 0) * 97)) % 17;
+        const chuKy = 3.2 + (seed % 5) * 0.35;
+        const pha = (ch.t + seed * 0.41) % chuKy;
+        if (pha > chuKy - 0.13) eyes = 'closed';
+      }
 
       // Mắt
       xs.forEach((x) => {
         if (eyes === 'closed' || eyes === 'happy') {
           shp(c => { c.moveTo(x - 0.10 * r, ey); c.quadraticCurveTo(x, ey + (eyes === 'happy' ? -0.10 : 0.08) * r, x + 0.10 * r, ey); }, null, 3.4);
         } else if (eyes === 'zombie') {
-          ell(x, ey, 0.105 * r, 0.125 * r, '#eef3ec', 2.6);
-          ell(x + f * 0.02 * r, ey, 0.028 * r, 0.032 * r, '#18201a', 0);
+          // Quầng mắt thâm sâu + tròng trắng dã + đồng tử nhỏ đờ đẫn
+          ell(x, ey + 0.02 * r, 0.145 * r, 0.145 * r, 'rgba(38,44,36,0.46)', 0);
+          ell(x, ey, 0.105 * r, 0.120 * r, '#eef3ec', 2.4);
+          ell(x + f * 0.02 * r, ey, 0.026 * r, 0.028 * r, '#18201a', 0);
         } else {
           ell(x, ey, 0.050 * r, 0.086 * r, OL, 0);
         }
@@ -190,10 +193,24 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
         }
       }
 
-      // Miệng
+      // Miệng (thêm miệng 'gao' gầm gừ nhe răng cho zombie)
       const mx = (0.04 + 0.24 * lk) * r * f;
       const my = 0.52 * r;
-      if (m === 'o') ell(mx, my, 0.10 * r, 0.13 * r, '#4a1d1b', 3.0);
+      if (m === 'gao') {
+        // Vết gân sẫm trên má + hàm há rộng gầm gừ nhe răng
+        line([[mx - f * 0.42 * r, my - 0.24 * r], [mx - f * 0.30 * r, my - 0.12 * r], [mx - f * 0.36 * r, my + 0.02 * r]], 1.6, 'rgba(48,62,48,0.65)');
+        shp(c => {
+          c.moveTo(mx - 0.22 * r, my - 0.08 * r);
+          c.quadraticCurveTo(mx, my - 0.16 * r, mx + 0.22 * r, my - 0.08 * r);
+          c.quadraticCurveTo(mx + 0.24 * r, my + 0.22 * r, mx, my + 0.26 * r);
+          c.quadraticCurveTo(mx - 0.24 * r, my + 0.22 * r, mx - 0.22 * r, my - 0.08 * r);
+          c.closePath();
+        }, '#3b1518', 2.8);
+        // Răng lởm chởm trên/dưới
+        poly([[mx - 0.15 * r, my - 0.08 * r], [mx - 0.08 * r, my + 0.03 * r], [mx - 0.01 * r, my - 0.08 * r]], '#e6e4d8', 1.2);
+        poly([[mx + 0.02 * r, my - 0.08 * r], [mx + 0.10 * r, my + 0.04 * r], [mx + 0.16 * r, my - 0.08 * r]], '#e6e4d8', 1.2);
+        poly([[mx - 0.10 * r, my + 0.20 * r], [mx - 0.03 * r, my + 0.10 * r], [mx + 0.05 * r, my + 0.20 * r]], '#dcdac8', 1.2);
+      } else if (m === 'o') ell(mx, my, 0.10 * r, 0.13 * r, '#4a1d1b', 3.0);
       else if (m === 'D') shp(c => { c.moveTo(mx - 0.18 * r, my - 0.04 * r); c.lineTo(mx + 0.18 * r, my - 0.04 * r); c.quadraticCurveTo(mx, my + 0.24 * r, mx - 0.18 * r, my - 0.04 * r); c.closePath(); }, '#fff', 3.0);
       else if (m === 'smile') shp(c => { c.moveTo(mx - 0.16 * r, my - 0.02 * r); c.quadraticCurveTo(mx, my + 0.13 * r, mx + 0.16 * r, my - 0.02 * r); }, null, 3.4);
       else if (m === 'frown') shp(c => { c.moveTo(mx - 0.15 * r, my + 0.06 * r); c.quadraticCurveTo(mx, my - 0.07 * r, mx + 0.15 * r, my + 0.06 * r); }, null, 3.4);
@@ -244,6 +261,8 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
         : { rong: 0.39, cao: 0.25, bo: 6, dam: 3.0, mau: '#262422' };
       ND(kinhDay(ch.kinh, optK)).call(fakeCh, 4.0);
     }
+    // Hook vẽ phụ kiện gắn chết vào tâm đầu (mũ bảo hiểm, nón, tai nghe...) — luôn khớp 100% mọi tư thế!
+    if (typeof ch.afterDau === 'function') ch.afterDau(r, f);
   });
 }
 
@@ -356,6 +375,20 @@ function pqVeThan(ch, f, vaiY, hongY) {
       line([[-24, vaiY + 4], [-28, hongY - 4]], 7.5, '#1d2226');
       line([[24, vaiY + 4], [28, hongY - 4]], 7.5, '#1d2226');
       line([[-26, vaiY + 72], [26, vaiY + 72]], 5.5, '#2b3238');
+    } else if (cfg.do === 'doNgu') {
+      // ĐỒ NGỦ KÝ TÚC XÁ (pyjama kẻ sọc nhàu nhĩ + cổ bẻ lệch + vết bẩn sinh tồn)
+      const dx = f * 8;
+      const soc = cfg.mauSoc || 'rgba(255,255,255,0.28)';
+      for (let sx = -wTop + 8; sx <= wTop - 8; sx += 16) {
+        line([[sx, vaiY], [sx, hongY + 8]], 3.0, soc);
+      }
+      // Cổ áo pyjama mở chữ V lệch + hàng cúc bung
+      poly([[dx - 18, vaiY], [dx + 18, vaiY], [dx + 4, vaiY + 42]], (ch.skinC || ['#b2bca8'])[0], 2.0);
+      line([[dx + 4, vaiY + 42], [dx + 2, hongY + 6]], 2.2, 'rgba(20,24,20,0.45)');
+      [vaiY + 62, vaiY + 98, vaiY + 136].forEach(cy => ell(dx + 8, cy, 3.2, 3.2, '#e6e2d5', 1.2));
+      // Vết nhàu / vết bẩn tối trên áo ngủ
+      ell(-f * 14, hongY - 54, 18, 12, 'rgba(42,32,28,0.36)', 0);
+      line([[10, vaiY + 74], [32, vaiY + 88]], 2.2, '#1d221c');
     } else if (cfg.do === 'zombie') {
       line([[-18, vaiY + 58], [16, vaiY + 76]], 2.4, '#1b211c');
       ell(12, hongY - 46, 16, 10, '#2a3629', 0);
@@ -385,9 +418,12 @@ function pqTinhKhung(tuThe, t, f, ch) {
   let headRot = ch.headRot || 0;
   let Lleg, Rleg, Larm, Rarm;
 
-  // Vai & hông tự giãn theo vóc dáng (coBap vai rộng chữ V, gay vai hẹp!)
-  const vaiSau = [-f * (vd.vaiX + 2), PQ_VAI_Y + 26];
-  const vaiTruoc = [f * vd.vaiX, PQ_VAI_Y + 28];
+  // Vai & hông tự giãn theo vóc dáng — chuẩn phối cảnh 3/4 luôn thấy RÕ 2 TAY hai bên thân:
+  //   vaiXa  (Larm, vẽ sau thân): mép vai phía trước/xa máy (+f), vươn thoáng ra trước thân
+  //   vaiGan (Rarm, vẽ trước thân): mép vai phía gần máy (-f), hiện rõ toàn bộ cánh tay bên gần
+  const wOut = Math.max(vd.wTop, vd.wBot) + (ch.vocDang === 'dam' ? 12 : 0);
+  const vaiXa = [f * (vd.wTop - 6), PQ_VAI_Y + 26];
+  const vaiGan = [-f * (vd.wTop - 12), PQ_VAI_Y + 28];
   const hongSau = [-f * vd.hongX, PQ_HONG_Y - 4];
   const hongTruoc = [f * vd.hongX, PQ_HONG_Y - 4];
 
@@ -400,126 +436,233 @@ function pqTinhKhung(tuThe, t, f, ch) {
     headRot = sup ? f * 0.12 : -f * 0.08;
     Lleg = { P0: hongSau, PM: [hongSau[0] + f * 6, -120], P1: [hongSau[0] - f * 4, -12], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 12, -118], P1: [hongTruoc[0] + f * 8, -10], gRot: 0.12 * f };
-    Larm = { P0: vaiSau, to: [vaiSau[0] + f * (sup ? 58 : -16), vaiSau[1] + 132], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * (sup ? 72 : 22), vaiTruoc[1] + 125], ban: sup ? 'xoe' : 'buong', khuyu: -f };
+    Larm = { P0: vaiXa, to: [vaiXa[0] + f * (sup ? 48 : 34), vaiXa[1] + 138], ban: 'buong', khuyu: -f };
+    Rarm = { P0: vaiGan, to: [vaiGan[0] - f * (sup ? 26 : 30), vaiGan[1] + 132], ban: sup ? 'xoe' : 'buong', khuyu: f };
   } else if (tuThe === 'ngoiCoGoi') {
-    // NGỒI BỆT CO 2 GỐI SÁT NGỰC (tuyệt vọng / nấp góc tường / omDau:true ôm đầu!)
+    // NGỒI BỆT CO 2 GỐI SÁT NGỰC (tuyệt vọng / nấp góc tường / omDau:true ôm đầu 2 bên!)
     bodyDy = 178;
     bodyRot = -f * 0.08;
     Lleg = { P0: hongSau, PM: [hongSau[0] + f * 96, PQ_HONG_Y - 42], P1: [hongSau[0] + f * 68, -184], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 108, PQ_HONG_Y - 34], P1: [hongTruoc[0] + f * 84, -184], gRot: 0 };
     if (ch.omDau) {
-      Larm = { P0: vaiSau, to: [-f * 44, PQ_DAU_Y - 26], ban: 'xoe', khuyu: -f };
-      Rarm = { P0: vaiTruoc, to: [f * 36, PQ_DAU_Y - 30], ban: 'xoe', khuyu: f };
+      Larm = { P0: vaiXa, to: [f * 62, PQ_DAU_Y - 24], ban: 'xoe', khuyu: -f };
+      Rarm = { P0: vaiGan, to: [-f * 52, PQ_DAU_Y - 26], ban: 'xoe', khuyu: f };
     } else {
-      // Hai tay ôm gọn lấy đầu gối
-      Larm = { P0: vaiSau, to: [hongSau[0] + f * 94, PQ_HONG_Y - 38], ban: 'nam', khuyu: -f };
-      Rarm = { P0: vaiTruoc, to: [hongTruoc[0] + f * 104, PQ_HONG_Y - 30], ban: 'nam', khuyu: -f };
+      // Hai tay tách lớp rõ ôm gọn 2 bên đầu gối
+      Larm = { P0: vaiXa, to: [f * (wOut + 64), PQ_HONG_Y - 40], ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: [f * (wOut + 26), PQ_HONG_Y - 14], ban: 'nam', khuyu: f };
     }
   } else if (tuThe === 'quyGoi') {
-    // QUỲ 1 GỐI CÚI NGƯỜI LỤC BA LÔ / NHẶT ĐỒ
+    // QUỲ 1 GỐI CÚI NGƯỜI LỤC BA LÔ / NHẶT ĐỒ (2 tay tách lớp rõ)
     bodyDy = 96;
     bodyRot = f * 0.22;
     Lleg = { P0: hongSau, PM: [hongSau[0] - f * 26, -106], P1: [hongSau[0] - f * 110, -104], gRot: f * 1.1 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 96, -210], P1: [hongTruoc[0] + f * 94, -104], gRot: 0 };
     const nhip = Math.sin(t * 4.5) * 14;
-    Larm = { P0: vaiSau, to: [vaiSau[0] + f * 96, PQ_HONG_Y + 34 + nhip], ban: 'nam', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 108, PQ_HONG_Y + 42 - nhip], ban: 'xoe', khuyu: -f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 72), PQ_HONG_Y + 26 + nhip], ban: 'nam', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (wOut + 8), PQ_HONG_Y + 46 - nhip], ban: 'xoe', khuyu: f };
   } else if (tuThe === 'theVo') {
-    // TẤN VÕ MMA NGHIÊNG NGƯỜI CHÂN TRỤ RỘNG (don: 'thu' | 'dam' | 'da' | 'goi')
+    // TẤN VÕ & ĐÒN ĐÁNH 4 PHA THỰC TẾ v2.8 (Rút vai lấy đà → Bùng đòn xoay hông → Phản lực → Thu thủ!)
+    // Truyền `tDon` = giây tung đòn trong cảnh (nếu bỏ trống thì tự đánh nhịp chu kỳ 1,15 s có điểm dừng thực tế)
     const don = ch.don || 'thu';
-    const xung = Math.sin(t * 9.0) * 0.5 + 0.5;
-    bodyRot = f * (don === 'da' ? -0.18 : 0.14);
-    bodyDy = 18;
+    const dtDon = ch.tDon != null ? (t - ch.tDon) : (((t + (ch.pha || 0)) % 1.15) - 0.38);
+    // Tính đường cong lực 4 pha p ∈ [-1..+1]: âm = rút vai lấy đà, +1 = bùng đòn cực đại, 0 = thế thủ
+    const tinhPha = () => {
+      if (dtDon < -0.26) return 0;                                                          // đứng thủ chờ
+      if (dtDon < 0) return -E.inOut((dtDon + 0.26) / 0.26);                                // Pha 1: rút vai lấy đà (-1)
+      if (dtDon < 0.11) return lerp(-1, 1.08, E.outExpo(dtDon / 0.11));                     // Pha 2: bùng đòn cực nhanh (+1.08 overshoot!)
+      if (dtDon < 0.26) return lerp(1.08, 0.94, (dtDon - 0.11) / 0.15);                     // Pha 3: giữ lực va chạm (hit-hold)
+      if (dtDon < 0.56) return lerp(0.94, 0, E.inOut((dtDon - 0.26) / 0.30));               // Pha 4: hồi về thế thủ mượt
+      return 0;
+    };
+    const p = tinhPha();
+    const dangBung = p > 0;
+    const wBack = Math.max(0, -p), wHit = Math.max(0, p);
+
     if (don === 'da') {
-      // Đá thấp / đá ngang cực mạnh!
-      Lleg = { P0: hongSau, PM: [hongSau[0] - f * 30, -124], P1: [hongSau[0] - f * 52, -16], gRot: 0 };
-      Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 88, -198], P1: [hongTruoc[0] + f * 176, -148], gRot: -f * 0.45 };
-      Larm = { P0: vaiSau, to: [vaiSau[0] + f * 58, PQ_VAI_Y + 58], ban: 'nam', khuyu: -f };
-      Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] - f * 38, PQ_VAI_Y + 95], ban: 'nam', khuyu: f };
+      // ĐÁ NGANG / ĐÁ TỐNG CÓ CO GỐI LẤY ĐÀ (chamber → snap → thu chân!)
+      bodyRot = f * (0.08 * wBack - 0.24 * wHit);
+      bodyDx = f * (-12 * wBack + 18 * wHit);
+      bodyDy = 16 + 10 * wBack - 8 * wHit;
+      headRot = -bodyRot * 0.45;
+      Lleg = { P0: hongSau, PM: [hongSau[0] - f * (18 + 16 * wHit), -122], P1: [hongSau[0] - f * (46 + 14 * wHit), -14], gRot: 0 };
+      // Chân phải: co gối lên cao khi lấy đà → duỗi thẳng tống mạnh ra trước khi bùng đòn!
+      const kP1 = dangBung
+        ? [hongTruoc[0] + f * lerp(68, 192, wHit), lerp(-180, -218, wHit)]
+        : [hongTruoc[0] + f * lerp(72, 46, wBack), lerp(-18, -148, wBack)];
+      const kPM = ndGiaiKhop(hongTruoc, kP1, 126, 124, -f);
+      Rleg = { P0: hongTruoc, PM: kPM, P1: kP1, gRot: f * (-0.42 * wHit + 0.35 * wBack) };
+      Larm = { P0: vaiXa, to: [f * (wOut + 58 - 28 * wHit), PQ_VAI_Y + 34 + 26 * wHit], ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: [-f * (wOut * 0.25 + 48 * wHit), PQ_VAI_Y + 84 + 22 * wHit], ban: 'nam', khuyu: f };
     } else if (don === 'goi') {
-      // Bật thúc đầu gối thẳng lên!
-      bodyDy = -18;
-      Lleg = { P0: hongSau, PM: [hongSau[0] - f * 18, -118], P1: [hongSau[0] - f * 34, -12], gRot: 0 };
-      Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 124, -290], P1: [hongTruoc[0] + f * 48, -195], gRot: f * 0.35 };
-      Larm = { P0: vaiSau, to: [vaiSau[0] + f * 92, PQ_VAI_Y + 26], ban: 'nam', khuyu: -f };
-      Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 102, PQ_VAI_Y + 32], ban: 'nam', khuyu: -f };
+      // BẬT THÚC ĐẦU GỐI LÊN CAO CÓ ĐÀ
+      bodyRot = f * (0.12 * wBack - 0.14 * wHit);
+      bodyDy = 16 + 14 * wBack - 36 * wHit;
+      Lleg = { P0: hongSau, PM: [hongSau[0] - f * 16, -118], P1: [hongSau[0] - f * 34, -12], gRot: 0 };
+      const kP1 = [hongTruoc[0] + f * lerp(64, 52, wHit), lerp(-18, -196, wHit)];
+      const kPM = [hongTruoc[0] + f * lerp(52, 134, wHit), lerp(-124, -296, wHit)];
+      Rleg = { P0: hongTruoc, PM: kPM, P1: kP1, gRot: f * 0.36 * wHit };
+      Larm = { P0: vaiXa, to: [f * (wOut + 64), PQ_VAI_Y + 24 + 22 * wHit], ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: [f * (22 - 14 * wHit), PQ_VAI_Y + 56 + 18 * wHit], ban: 'nam', khuyu: f };
+    } else if (don === 'vung') {
+      // QUẬT / VUNG VŨ KHÍ (thanh inox, đáy bình CO₂): giơ vồng qua đầu lấy đà → bổ/quật mạnh đổ toàn thân!
+      bodyRot = f * (-0.16 * wBack + 0.28 * wHit + 0.08 * (1 - wBack - wHit));
+      bodyDx = f * (-22 * wBack + 44 * wHit);
+      bodyDy = 16 + 10 * wBack + 12 * wHit;
+      headRot = f * (0.08 * wBack - 0.08 * wHit);
+      const lp1 = [hongSau[0] - f * (56 + 34 * wHit), -14];
+      const rp1 = [hongTruoc[0] + f * (68 + 38 * wHit), -14];
+      Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 124, 124, -f), P1: lp1, gRot: -0.18 * wHit * f };
+      Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 124, 124, -f), P1: rp1, gRot: 0 };
+      // Tay gần (tay cầm thanh inox): vồng cao qua vai khi lấy đà → vung chém mạnh ra trước-xuống!
+      const rTo = dangBung
+        ? [f * lerp(wOut + 10, wOut + 108, wHit), lerp(PQ_DAU_Y - 52, PQ_VAI_Y + 62, wHit)]
+        : [f * lerp(-wOut * 0.15, -wOut - 22, wBack), lerp(PQ_VAI_Y + 84, PQ_DAU_Y - 68, wBack)];
+      const lTo = dangBung
+        ? [f * lerp(wOut + 72, -wOut * 0.25, wHit), lerp(PQ_VAI_Y + 28, PQ_VAI_Y + 96, wHit)]
+        : [f * (wOut + 76 + 18 * wBack), PQ_VAI_Y + 26 - 24 * wBack];
+      Larm = { P0: vaiXa, to: lTo, ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: rTo, ban: 'nam', khuyu: dangBung ? f : -f, dai: true };
     } else if (don === 'dam') {
-      // Tung cú đấm thẳng MMA nhịp nhanh!
-      const thoc = 50 + xung * 96;
-      Lleg = { P0: hongSau, PM: [hongSau[0] - f * 32, -124], P1: [hongSau[0] - f * 64, -18], gRot: 0 };
-      Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 56, -126], P1: [hongTruoc[0] + f * 78, -18], gRot: 0 };
-      Larm = { P0: vaiSau, to: [vaiSau[0] + f * 68, PQ_VAI_Y + 34], ban: 'nam', khuyu: -f };
-      Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * thoc, PQ_VAI_Y + 22], ban: 'nam', khuyu: -f };
+      // CÚ ĐẤM THẲNG / ĐẤM CHÉO CÓ XOAY VAI, ĐỔ THÂN & CHÙN CHÂN TẤN THỰC TẾ!
+      bodyRot = f * (-0.14 * wBack + 0.26 * wHit + 0.10 * (1 - wBack - wHit));
+      bodyDx = f * (-18 * wBack + 42 * wHit);
+      bodyDy = 18 + 10 * wBack + 12 * wHit;
+      headRot = f * (0.06 * wBack - 0.08 * wHit);
+      const lp1 = [hongSau[0] - f * (58 + 34 * wHit), -14];
+      const rp1 = [hongTruoc[0] + f * (68 + 36 * wHit), -14];
+      Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 124, 124, -f), P1: lp1, gRot: -0.22 * wHit * f };
+      Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 124, 124, -f), P1: rp1, gRot: 0 };
+      // Tay đánh (vaiGan hoặc vaiXa) rút sâu về sau vai khi lấy đà → phóng thẳng căng ra trước cực mạnh, tay kia kéo giật về hông tạo lực xoắn!
+      const rTo = dangBung
+        ? [f * lerp(wOut + 12, wOut + 114, wHit), lerp(PQ_VAI_Y + 42, PQ_VAI_Y + 14, wHit)]
+        : [f * lerp(-wOut * 0.15, -wOut - 34, wBack), lerp(PQ_VAI_Y + 78, PQ_VAI_Y + 32, wBack)];
+      const lTo = dangBung
+        ? [f * lerp(wOut + 76, -wOut * 0.25, wHit), lerp(PQ_VAI_Y + 26, PQ_VAI_Y + 82, wHit)]
+        : [f * (wOut + 76 + 16 * wBack), PQ_VAI_Y + 26 - 10 * wBack];
+      Larm = { P0: vaiXa, to: lTo, ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: rTo, ban: 'nam', khuyu: f, dai: true };
     } else {
-      // Thế thủ MMA sẵn sàng
-      Lleg = { P0: hongSau, PM: [hongSau[0] - f * 30, -124], P1: [hongSau[0] - f * 60, -18], gRot: 0 };
-      Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 52, -126], P1: [hongTruoc[0] + f * 72, -18], gRot: 0 };
-      Larm = { P0: vaiSau, to: [vaiSau[0] + f * 84, PQ_VAI_Y + 18 + tho], ban: 'nam', khuyu: -f };
-      Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 66, PQ_VAI_Y + 38 - tho], ban: 'nam', khuyu: -f };
+      // Thế thủ MMA sẵn sàng (có nhịp nhún tấn nhẹ sống động)
+      const nhun = Math.sin(t * 5.2) * 4;
+      bodyRot = f * 0.13;
+      bodyDy = 18 + nhun;
+      const lp1 = [hongSau[0] - f * 60, -16];
+      const rp1 = [hongTruoc[0] + f * 72, -16];
+      Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 124, 124, -f), P1: lp1, gRot: 0 };
+      Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 124, 124, -f), P1: rp1, gRot: 0 };
+      Larm = { P0: vaiXa, to: [f * (wOut + 76), PQ_VAI_Y + 28 + tho], ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: [-f * (wOut * 0.15), PQ_VAI_Y + 86 - tho], ban: 'nam', khuyu: f };
     }
-  } else if (tuThe === 'zombie') {
-    // ZOMBIE KHOM LƯNG, ĐẦU GỤC NHẸ, TAY VƯƠN THẲNG LẾT BƯỚC
+  } else if (tuThe === 'zombieChay') {
+    // ZOMBIE CHẠY NƯỚC RÚT (không đi chậm như phim — người đổ gập về trước, gối gập ĐÚNG hướng -f, khóa bước nếu có quangDuong!)
     const pha = ch.pha || 0;
-    const ph = t * Math.PI * 2 * 1.1 + pha;
-    const sv = Math.sin(ph);
-    bodyRot = f * (0.16 + Math.sin(t * 2.5 + pha) * 0.04);
-    headRot = f * 0.14;
-    const L1 = 122, L2 = 122;
-    const lp1 = [hongSau[0] + sv * 42 * f, -12 - Math.max(0, Math.cos(ph)) * 12];
-    const rp1 = [hongTruoc[0] - sv * 42 * f, -12 - Math.max(0, -Math.cos(ph)) * 12];
-    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, f), P1: lp1, gRot: 0 };
-    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, f), P1: rp1, gRot: 0 };
-    Larm = { P0: vaiSau, to: [vaiSau[0] + f * 142, PQ_VAI_Y + 24 + Math.sin(t * 4 + pha) * 12], ban: 'xoe', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 148, PQ_VAI_Y + 46 - Math.sin(t * 4 + pha) * 10], ban: 'xoe', khuyu: -f };
-  } else if (tuThe === 'chay') {
-    // CHẠY NƯỚC RÚT NGHIÊNG THÂN MẠNH MẼ (chân dài sải rộng!)
-    const ph = t * Math.PI * 2 * 2.5;
-    const sv = Math.sin(ph), liftL = Math.max(0, Math.cos(ph)), liftR = Math.max(0, -Math.cos(ph));
-    bodyRot = f * 0.18;
-    bodyDy = -Math.abs(sv) * 12;
+    const sc = ch.s || 0.50;
+    const ph = ch.quangDuong != null
+      ? (ch.quangDuong / Math.max(20, 190 * sc)) * Math.PI * 2 + pha
+      : t * Math.PI * 2 * 3.1 + pha;
+    const sv = Math.sin(ph), liftL = Math.pow(Math.max(0, Math.cos(ph)), 0.78), liftR = Math.pow(Math.max(0, -Math.cos(ph)), 0.78);
+    const phTre = ph - 0.55; // v2.6 follow-through cho đầu
+    bodyRot = f * (0.28 + Math.sin(ph * 1.4) * 0.04);
+    bodyDy = -Math.abs(sv) * 15 + 14;
+    headRot = f * (-0.12 + Math.sin(phTre * 1.6) * 0.08);
     const L1 = 126, L2 = 126;
-    const lp1 = [hongSau[0] + sv * 92 * f, -14 - liftL * 54];
-    const rp1 = [hongTruoc[0] - sv * 92 * f, -14 - liftR * 54];
-    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, f), P1: lp1, gRot: (liftL * 0.35) * f };
-    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, f), P1: rp1, gRot: (liftR * 0.35) * f };
-    Larm = { P0: vaiSau, to: [vaiSau[0] - sv * 88 * f, PQ_VAI_Y + 115 - Math.max(0, -sv) * 42], ban: 'nam', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + sv * 88 * f, PQ_VAI_Y + 115 - Math.max(0, sv) * 42], ban: 'nam', khuyu: -f };
-  } else if (tuThe === 'diBo') {
-    const ph = t * Math.PI * 2 * 1.45;
-    const sv = Math.sin(ph), liftL = Math.max(0, Math.cos(ph)), liftR = Math.max(0, -Math.cos(ph));
-    bodyRot = f * 0.04;
+    const lp1 = [hongSau[0] + sv * 98 * f, -12 - liftL * 56];
+    const rp1 = [hongTruoc[0] - sv * 98 * f, -12 - liftR * 56];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, -f), P1: lp1, gRot: (liftL * 0.30 - Math.max(0, -sv) * 0.14) * f };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, -f), P1: rp1, gRot: (liftR * 0.30 - Math.max(0, sv) * 0.14) * f };
+    const vo = Math.sin(ph - 0.35) * 28;
+    Larm = { P0: vaiXa, to: [f * (wOut + 108) + vo * f, PQ_VAI_Y + 14 - Math.abs(vo) * 0.4], ban: 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (wOut + 76) - vo * f, PQ_VAI_Y + 52 + Math.abs(vo) * 0.3], ban: 'xoe', khuyu: f };
+  } else if (tuThe === 'zombieGiat') {
+    // ZOMBIE ĐỨNG IM LÌM, THI THOẢNG GIẬT MẠNH CÁI ĐẦU (đầu cầu thang / mái hiên tối)
+    const pha = ch.pha || 0;
+    const cyc = (t * 0.85 + pha) % 1;
+    const giat = (cyc > 0.72 && cyc < 0.86) ? Math.sin((cyc - 0.72) / 0.14 * Math.PI * 3) * 0.32 : 0;
+    bodyRot = f * (0.14 + giat * 0.15);
+    headRot = f * (0.22 + giat);
+    Lleg = { P0: hongSau, PM: [hongSau[0] + f * 10, -122], P1: [hongSau[0] - f * 10, -12], gRot: 0 };
+    Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 18, -122], P1: [hongTruoc[0] + f * 14, -12], gRot: 0 };
+    Larm = { P0: vaiXa, to: [f * (wOut + 34), PQ_VAI_Y + 158 + giat * 18], ban: 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut + 10), PQ_VAI_Y + 168 - giat * 14], ban: 'xoe', khuyu: f };
+  } else if (tuThe === 'zombie') {
+    // ZOMBIE LAO VỀ TRƯỚC (gối gập ĐÚNG hướng -f, 2 tay vươn so le rõ ràng)
+    const pha = ch.pha || 0;
+    const sc = ch.s || 0.50;
+    const ph = ch.quangDuong != null
+      ? (ch.quangDuong / Math.max(20, 125 * sc)) * Math.PI * 2 + pha
+      : t * Math.PI * 2 * 1.6 + pha;
+    const sv = Math.sin(ph), liftL = Math.pow(Math.max(0, Math.cos(ph)), 0.8), liftR = Math.pow(Math.max(0, -Math.cos(ph)), 0.8);
+    bodyRot = f * (0.20 + Math.sin(ph) * 0.04);
+    headRot = f * (0.12 + Math.sin(ph - 0.45) * 0.05);
     const L1 = 124, L2 = 124;
-    const lp1 = [hongSau[0] + sv * 58 * f, -12 - liftL * 22];
-    const rp1 = [hongTruoc[0] - sv * 58 * f, -12 - liftR * 22];
-    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, f), P1: lp1, gRot: liftL * 0.18 * f };
-    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, f), P1: rp1, gRot: liftR * 0.18 * f };
-    Larm = { P0: vaiSau, to: [vaiSau[0] - sv * 48 * f, PQ_VAI_Y + 148], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + sv * 48 * f, PQ_VAI_Y + 148], ban: 'buong', khuyu: -f };
+    const lp1 = [hongSau[0] + sv * 56 * f, -12 - liftL * 22];
+    const rp1 = [hongTruoc[0] - sv * 56 * f, -12 - liftR * 22];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, -f), P1: lp1, gRot: liftL * 0.18 * f };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, -f), P1: rp1, gRot: liftR * 0.18 * f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 104), PQ_VAI_Y + 18 + Math.sin(ph - 0.3) * 14], ban: 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (wOut + 64), PQ_VAI_Y + 56 - Math.sin(ph - 0.3) * 12], ban: 'xoe', khuyu: f };
+  } else if (tuThe === 'chay') {
+    // CHẠY NƯỚC RÚT NGHIÊNG THÂN MẠNH MẼ (khóa bước theo `quangDuong` nếu có + nhún trọng lực + đầu trễ pha!)
+    const sc = ch.s || 0.50;
+    const ph = ch.quangDuong != null
+      ? (ch.quangDuong / Math.max(20, 176 * sc)) * Math.PI * 2 + (ch.pha || 0)
+      : t * Math.PI * 2 * 2.5 + (ch.pha || 0);
+    const sv = Math.sin(ph), liftL = Math.pow(Math.max(0, Math.cos(ph)), 0.78), liftR = Math.pow(Math.max(0, -Math.cos(ph)), 0.78);
+    const svTre = Math.sin(ph - 0.32); // v2.6 follow-through cho tay & đầu
+    bodyRot = f * (0.18 + Math.sin(ph * 2) * 0.02);
+    bodyDy = -Math.abs(sv) * 14 + 4;
+    headRot = f * (-0.04 + Math.sin(ph * 2 - 0.5) * 0.035);
+    const L1 = 126, L2 = 126;
+    const lp1 = [hongSau[0] + sv * 88 * f, -12 - liftL * 50];
+    const rp1 = [hongTruoc[0] - sv * 88 * f, -12 - liftR * 50];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, -f), P1: lp1, gRot: (liftL * 0.28 - Math.max(0, -sv) * 0.12) * f };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, -f), P1: rp1, gRot: (liftR * 0.28 - Math.max(0, sv) * 0.12) * f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 46) - svTre * 34 * f, PQ_VAI_Y + 108 - Math.max(0, -svTre) * 30], ban: 'nam', khuyu: f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut * 0.55) + svTre * 54 * f, PQ_VAI_Y + 114 - Math.max(0, svTre) * 30], ban: 'nam', khuyu: f };
+  } else if (tuThe === 'diBo') {
+    // ĐI BỘ TỰ NHIÊN (khóa bước theo `quangDuong` nếu có + nhún hông 2 nhịp + đầu/tay follow-through!)
+    const sc = ch.s || 0.50;
+    const ph = ch.quangDuong != null
+      ? (ch.quangDuong / Math.max(20, 112 * sc)) * Math.PI * 2 + (ch.pha || 0)
+      : t * Math.PI * 2 * 1.45 + (ch.pha || 0);
+    const sv = Math.sin(ph), liftL = Math.pow(Math.max(0, Math.cos(ph)), 0.80), liftR = Math.pow(Math.max(0, -Math.cos(ph)), 0.80);
+    const svTre = Math.sin(ph - 0.28);
+    bodyRot = f * 0.04;
+    bodyDy = -Math.abs(sv) * 6;
+    headRot = f * Math.sin(ph * 2 - 0.45) * 0.025;
+    const L1 = 124, L2 = 124;
+    const lp1 = [hongSau[0] + sv * 56 * f, -12 - liftL * 20];
+    const rp1 = [hongTruoc[0] - sv * 56 * f, -12 - liftR * 20];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, L1, L2, -f), P1: lp1, gRot: liftL * 0.16 * f };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, L1, L2, -f), P1: rp1, gRot: liftR * 0.16 * f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 36) - svTre * 26 * f, PQ_VAI_Y + 150], ban: 'buong', khuyu: -f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut * 0.65) + svTre * 38 * f, PQ_VAI_Y + 154], ban: 'buong', khuyu: f };
   } else if (tuThe === 'ngoi') {
     bodyDy = 92;
     Lleg = { P0: hongSau, PM: [hongSau[0] + f * 86, PQ_HONG_Y + 6], P1: [hongSau[0] + f * 88, -104], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 94, PQ_HONG_Y + 12], P1: [hongTruoc[0] + f * 96, -104], gRot: 0 };
-    Larm = { P0: vaiSau, to: [vaiSau[0] + f * 48, PQ_HONG_Y - 12], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 62, PQ_HONG_Y - 4], ban: 'buong', khuyu: -f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 46), PQ_HONG_Y - 10], ban: 'buong', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * 12, PQ_HONG_Y + 4], ban: 'buong', khuyu: f };
   } else if (tuThe === 'vayTay') {
     const vay = Math.sin(t * 9.5) * 32;
     Lleg = { P0: hongSau, PM: [hongSau[0] - f * 6, -120], P1: [hongSau[0] - f * 12, -12], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 8, -120], P1: [hongTruoc[0] + f * 14, -12], gRot: 0 };
-    Larm = { P0: vaiSau, to: [vaiSau[0] - f * 18, PQ_VAI_Y + 150], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 58 + vay, PQ_DAU_Y - 62], ban: 'xoe', khuyu: -f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 46) + vay, PQ_DAU_Y - 58], ban: 'xoe', khuyu: -f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut + 18), PQ_VAI_Y + 168], ban: 'buong', khuyu: f };
   } else if (tuThe === 'noiChuyen') {
     const n1 = Math.sin(t * 4.2) * 16;
     Lleg = { P0: hongSau, PM: [hongSau[0] - f * 6, -120], P1: [hongSau[0] - f * 14, -12], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 10, -120], P1: [hongTruoc[0] + f * 18, -12], gRot: 0 };
-    Larm = { P0: vaiSau, to: [vaiSau[0] - f * 14, PQ_VAI_Y + 150], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 102, PQ_VAI_Y + 72 + n1], ban: 'xoe', khuyu: -f };
+    // Tay xa cử chỉ nói phía trước · tay gần buông tự nhiên bên mép gần
+    Larm = { P0: vaiXa, to: [f * (wOut + 74), PQ_VAI_Y + 64 + n1], ban: 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut + 18), PQ_VAI_Y + 166 - n1 * 0.3], ban: 'buong', khuyu: f };
   } else {
-    // Dáng đứng tự nhiên cao thanh mảnh (tay buông xuôi mềm mại dọc theo thân)
+    // Dáng đứng tự nhiên cao thanh mảnh: 2 tay buông rõ hai bên mép thân
     Lleg = { P0: hongSau, PM: [hongSau[0] - f * 4, -122], P1: [hongSau[0] - f * 12, -12], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 6, -122], P1: [hongTruoc[0] + f * 14, -12], gRot: 0 };
-    Larm = { P0: vaiSau, to: [vaiSau[0] - f * 6, PQ_VAI_Y + 174 + tho], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiTruoc, to: [vaiTruoc[0] + f * 6, PQ_VAI_Y + 174 - tho], ban: 'buong', khuyu: -f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 24), PQ_VAI_Y + 174 + tho], ban: 'buong', khuyu: -f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut + 18), PQ_VAI_Y + 174 - tho], ban: 'buong', khuyu: f };
   }
 
   // Cho phép tùy biến tay riêng lẻ (ch.tayPhai / ch.tayTrai hoặc hold đồ vật!)
@@ -529,10 +672,11 @@ function pqTinhKhung(tuThe, t, f, ch) {
   return { bodyRot, bodyDx, bodyDy, headRot, Lleg, Rleg, Larm, Rarm, caoGot, tho };
 }
 
-function pqVeTay(arm, ch, f) {
+function pqVeTay(arm, ch, f, laSau = false) {
   const cfg = ch._doCfg;
-  const aoMau = cfg.mauTay || cfg.mauAo;
-  const da = (ch.skinC || SKIN.peach)[0];
+  const aoGoc = cfg.mauTay || cfg.mauAo;
+  const aoMau = laSau ? ddSang(aoGoc, -14) : aoGoc;
+  const da = laSau ? ddSang((ch.skinC || SKIN.peach)[0], -12) : (ch.skinC || SKIN.peach)[0];
   const daT = (ch.skinC || SKIN.peach)[1];
   const P0 = arm.P0;
   let P1 = arm.to;
@@ -589,6 +733,7 @@ function pqGiaiTrangPhuc(vai, o) {
     vayNu:   { do: 'vayNu',   mauAo: '#f0bcc8', mauVay: '#ece8df',  mauQuan: da, mauGiay: '#b83244' },
     dauBep:  { do: 'dauBep',  mauAo: '#54616b', mauQuan: '#32363b', mauGiay: '#242220' },
     sinhTon: { do: 'sinhTon', mauAo: '#d96b27', mauQuan: '#2c333b', mauGiay: '#5c4b3c' },
+    doNgu:   { do: 'doNgu',   mauAo: '#7c94ab', mauSoc: 'rgba(232,240,248,0.34)', mauQuan: '#5f7488', mauGiay: '#b8c2b0' },
     zombie:  { do: 'zombie',  mauAo: '#465048', mauQuan: '#2b302c', mauGiay: '#1e211f' },
     jacket:  base,
     blouse:  base,
@@ -605,9 +750,35 @@ function pqGiaiTrangPhuc(vai, o) {
     mauCaVat: o.mauCaVat || preset.mauCaVat || '#b8292f',
     bangCoTay: o.bangCoTay !== undefined ? o.bangCoTay : (preset.bangCoTay || null),
     mauVay: o.mauVay || preset.mauVay || '#ece8df',
+    mauSoc: o.mauSoc || preset.mauSoc || 'rgba(255,255,255,0.28)',
     mauQuan: o.mauQuan || preset.mauQuan,
     mauGiay: o.mauGiay || preset.mauGiay,
     tuiCheo: o.tuiCheo !== undefined ? o.tuiCheo : !!preset.tuiCheo,
+  };
+}
+
+// v2.6: Nội suy mượt giữa 2 bộ khung xương (Pose Blending có overshoot nhẹ 4%)
+function _pqLerpPt(A, B, u) { return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u]; }
+function pqGhepKhung(K1, K2, rawU) {
+  const u0 = clamp(rawU, 0, 1);
+  // Ease-out có độ nảy nhẹ (overshoot ~3.5%) tạo quán tính hoạt hình tự nhiên
+  const u = u0 >= 1 ? 1 : (u0 <= 0 ? 0 : 1 - Math.pow(1 - u0, 3) + Math.sin(u0 * Math.PI) * 0.035);
+  const gLeg = (a, b) => ({ P0: _pqLerpPt(a.P0, b.P0, u), PM: _pqLerpPt(a.PM, b.PM, u), P1: _pqLerpPt(a.P1, b.P1, u), gRot: lerp(a.gRot, b.gRot, u) });
+  const gArm = (a, b) => Object.assign({}, u < 0.5 ? a : b, {
+    P0: _pqLerpPt(a.P0, b.P0, u),
+    to: (a.to && b.to) ? _pqLerpPt(a.to, b.to, u) : (b.to || a.to),
+  });
+  return {
+    bodyRot: lerp(K1.bodyRot, K2.bodyRot, u),
+    bodyDx: lerp(K1.bodyDx, K2.bodyDx, u),
+    bodyDy: lerp(K1.bodyDy, K2.bodyDy, u),
+    headRot: lerp(K1.headRot, K2.headRot, u),
+    Lleg: gLeg(K1.Lleg, K2.Lleg),
+    Rleg: gLeg(K1.Rleg, K2.Rleg),
+    Larm: gArm(K1.Larm, K2.Larm),
+    Rarm: gArm(K1.Rarm, K2.Rarm),
+    caoGot: K2.caoGot,
+    tho: lerp(K1.tho, K2.tho, u),
   };
 }
 
@@ -617,7 +788,22 @@ function vePhim(ch) {
   const t = ch.t || 0;
   const tuThe = ch.tuThe || 'dung';
   const vd = ch._vd || PQ_VOC_DANG.thuong;
-  const K = pqTinhKhung(tuThe, t, f, ch);
+  // v2.6: Hỗ trợ chuyển tư thế mượt qua { tuTheTruoc, tChuyen, durChuyen }
+  let K;
+  if (ch.tuTheTruoc && ch.tChuyen != null) {
+    const dur = ch.durChuyen || 0.22;
+    if (t <= ch.tChuyen) {
+      K = pqTinhKhung(ch.tuTheTruoc, t, f, ch);
+    } else if (t < ch.tChuyen + dur) {
+      const K1 = pqTinhKhung(ch.tuTheTruoc, t, f, ch);
+      const K2 = pqTinhKhung(tuThe, t, f, ch);
+      K = pqGhepKhung(K1, K2, (t - ch.tChuyen) / dur);
+    } else {
+      K = pqTinhKhung(tuThe, t, f, ch);
+    }
+  } else {
+    K = pqTinhKhung(tuThe, t, f, ch);
+  }
   const quan = ch._doCfg.mauQuan;
   const giay = ch._doCfg.mauGiay;
 
@@ -628,14 +814,14 @@ function vePhim(ch) {
     }
 
     at(K.bodyDx, K.bodyDy, K.bodyRot, 1, () => {
-      pqVeTay(K.Larm, ch, f);
+      pqVeTay(K.Larm, ch, f, true);
       pqChi2Dot(K.Lleg.P0, K.Lleg.PM, K.Lleg.P1, vd.chan[0] - 0.5, vd.chan[1] - 0.5, vd.chan[2] - 0.3, ddSang(quan, -14), OL, false);
       pqGiay(K.Lleg.P1[0], K.Lleg.P1[1] + 5, f, giay, K.Lleg.gRot, K.caoGot);
       pqChi2Dot(K.Rleg.P0, K.Rleg.PM, K.Rleg.P1, vd.chan[0], vd.chan[1], vd.chan[2], quan, OL, false);
       pqGiay(K.Rleg.P1[0], K.Rleg.P1[1] + 5, f, giay, K.Rleg.gRot, K.caoGot);
       pqVeThan(ch, f, PQ_VAI_Y + K.tho * 0.5, PQ_HONG_Y + K.tho * 0.3);
       pqVeDau(ch, f * 4, PQ_DAU_Y + K.tho * 0.6, K.headRot, PQ_R, f);
-      pqVeTay(K.Rarm, ch, f);
+      pqVeTay(K.Rarm, ch, f, false);
     });
   });
 }
@@ -702,7 +888,7 @@ function PHIM(vai, o = {}) {
   ch._vd = PQ_VOC_DANG[ch.vocDang] || PQ_VOC_DANG.thuong;
   ch._doCfg = pqGiaiTrangPhuc(ch, o);
   ch.headK = PQ_R / NV_R;
-  if (ch.tuThe === 'zombie' && !ch.eyes) ch.eyes = 'zombie';
+  if ((ch.tuThe === 'zombie' || ch.tuThe === 'zombieChay' || ch.tuThe === 'zombieGiat') && !ch.eyes) ch.eyes = 'zombie';
   return ch;
 }
 
