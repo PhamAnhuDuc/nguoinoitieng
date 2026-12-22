@@ -175,6 +175,6 @@ tay trên 73 khung, `soat_tay.js` kết luận ĐẠT.
 - [ ] Nhãn tên vẫn có ở lần xuất hiện đầu (N5)
 - [ ] Hai người khác nhau trong cùng video không đội cùng một bộ nét
 - [ ] Dùng tay dày: mọi nhân vật gọi qua `NGUOI(...)`, `soat_tay.js` báo số "lượt vẽ tay" > 0
-- [ ] Nếu video dùng dàn nhân vật thương hiệu kênh (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`): nạp `nhan-dang/vai-mat-dien.js` và giữ đồng nhất cả hình lẫn giọng đọc theo `nhan-dang/BO-NHAN-VAT-KENH.md`
+- [ ] Nếu video dùng dàn nhân vật thương hiệu kênh (`DUC`, `MINH`, `LAN`, `ONG_HAI`, `CUONG`, `HUNG`): nạp `nhan-dang/vai-mat-dien.js` và giữ đồng nhất cả hình lẫn giọng đọc theo `nhan-dang/BO-NHAN-VAT-KENH.md`
 
 Last updated: 2026-12-22 — lớp nhận dạng v1.5: chốt bộ 5 nhân vật thương hiệu kênh (`vai-mat-dien.js`, `BO-NHAN-VAT-KENH.md`) kèm giọng phân vai cố định trong `doc_giong.py`, gộp `chan-tay.js` v2.2 (IK 2 đốt + 7 `tuThe` + bàn tay 6 dáng sắc nét sạch viền đen) · v1.4: thêm luật "không có ảnh thì vẽ đơn giản, mặt để trơn, không đắp nét già" · v1.3: thêm BƯỚC 0 tra ảnh tư liệu bắt buộc + công cụ `tim_anh.py` + bảng 5 ô đọc ảnh + luật vai phải khớp kịch bản (biến thể trang phục) · v1.2: thêm bẫy 5, 6, 7 (duôi ngựa thiếu khối tóc · tóc sát màu da · tocBuXu nuốt mặt da sẫm) + bước dựng thử một khung mỗi người, rút từ bài Nvidia 2026 · v1.1: thêm chân tay dày (`chan-tay.js`, `NGUOI()`), dựng và soi trên 6 khung thử (`_lam/thu-nhan-vat/`) · v1.0: nét mặt + tóc + đồ (`net-mat.js`, `vai-that.js`)

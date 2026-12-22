@@ -40,8 +40,8 @@ PHAN_VAI_MAC_DINH = {
     "nguyen_lan":  "Ngọc Linh",
     "ong_hai":     "Thiền Tâm Đức",  # Ông Hai (62t · Cựu kỹ sư điện · Nam lớn tuổi trầm)
     "hai":         "Thiền Tâm Đức",
-    "linh":        "Quốc Tuấn",      # Phạm Linh (21t · Shipper tóc Khá Bảnh · Nam trẻ năng động)
-    "pham_linh":   "Quốc Tuấn",
+    "cuong":       "Quốc Tuấn",      # Phạm Cường (21t · Shipper tóc Khá Bảnh · Nam trẻ năng động)
+    "pham_cuong":  "Quốc Tuấn",
     "hung":        "Thiện Minh",     # Đỗ Hùng (43t · Chủ tiệm tạp hóa · Nam trung niên trầm)
     "do_hung":     "Thiện Minh",
     # --- CÁC VAI PHỔ THÔNG KHÁC ---

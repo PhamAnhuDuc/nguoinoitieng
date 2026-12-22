@@ -1,8 +1,8 @@
 // ============================================================================
-// 🔒 SỔ 5 NHÂN VẬT CHÍNH ĐÃ CHỐT THƯƠNG HIỆU KÊNH — BẢN CHUẨN v1.0 (22/12/2026)
+// 🔒 SỔ 6 NHÂN VẬT CHÍNH ĐÃ CHỐT THƯƠNG HIỆU KÊNH — BẢN CHUẨN v2.5 (22/12/2026)
 // Series: "Thành phố mất điện 1 tháng" & các video cùng hệ nhân vật của kênh.
-// QUY TẮC ĐỒNG NHẤT: KHÔNG tự ý đổi tông da, kiểu tóc, màu áo/quần/giày của 5 vai
-// MINH · LAN · ONG_HAI · LINH · HUNG giữa các tập. Chỉ đổi biểu cảm (eyes, mouth,
+// QUY TẮC ĐỒNG NHẤT: KHÔNG tự ý đổi tông da, kiểu tóc, nét mặt cố định của 6 vai
+// DUC · MINH · LAN · ONG_HAI · CUONG · HUNG giữa các tập. Chỉ đổi biểu cảm (eyes, mouth,
 // brows), góc nhìn (facing, look, back) và tư thế tay/chân (arms, walk, chan).
 // Lớp riêng của kênh (nhan-dang/), KHÔNG sửa vo/ hay may/.
 // Nạp SAU vo/kieu.js, nhan-dang/net-mat.js, nhan-dang/chan-tay.js:
@@ -565,13 +565,13 @@ const ONG_HAI = {
   ),
 };
 
-// --- 4. PHẠM LINH (21 tuổi · Sinh viên & Shipper công nghệ / Trinh sát nhanh nhẹn) ---
+// --- 4. PHẠM CƯỜNG (21 tuổi · Sinh viên & Shipper công nghệ / Trinh sát nhanh nhẹn) ---
 // Tông da: Trắng sáng (DA_VIET.trangNhe).
 // 3 dấu nhận ra (N1): kiểu tóc Khá Bảnh (đầu moi / mullet mái bằng + đuôi gáy dài tỉa lọn) · áo khoác gió thể thao xanh công nghệ phối viền trắng gọn · quần jogger đen + sneaker trắng.
 // Nét tuổi 21 (N2): trẻ nhất nhóm, không nếp nhăn, lông mày gọn sắc nét.
 // Nguồn (N6): Nhân vật hư cấu nguyên bản cho series "Thành phố mất điện 1 tháng" (tạo hình trung tính N4).
 const AO_SHIPPER = ['#3c6e57', '#2d5744', '#50856c'];
-const LINH = {
+const CUONG = {
   skinC: DA_VIET.trangNhe,
   cloth: AO_SHIPPER,
   outfit: 'tron',
@@ -591,6 +591,7 @@ const LINH = {
     tocKhaBanh({ mau: '#1f2023', fade: '#918a82' })
   ),
 };
+const LINH = CUONG; // alias tương thích ngược cho các dự án cũ trong _lam/
 
 // --- 5. ĐỖ HÙNG (43 tuổi · Chủ tiệm tạp hóa / Đối trọng thực dụng) ---
 // Tông da: Vàng sáng người Việt (DA_VIET.vangSang — giữ nét da vàng tự nhiên).
@@ -757,8 +758,8 @@ const DANH_SACH_MAT_DIEN = [
   { ma: 'ONG_HAI', ten: 'Ông Hai', tuoi: 62, vaiTro: 'Cựu kỹ sư điện · Bộ não kỹ thuật', vai: ONG_HAI,
     theThoai: 'ong_hai', giong: 'Thiền Tâm Đức',
     dau: ['Tóc bạc chải gọn + 3 nếp nhăn trán', 'Kính tròn + ria mép bạc', 'Sơ mi xanh cài 2 bút kỹ thuật'] },
-  { ma: 'LINH', ten: 'Phạm Linh', tuoi: 21, vaiTro: 'Shipper công nghệ · Trinh sát', vai: LINH,
-    theThoai: 'linh', giong: 'Quốc Tuấn',
+  { ma: 'CUONG', ten: 'Phạm Cường', tuoi: 21, vaiTro: 'Shipper công nghệ · Trinh sát', vai: CUONG,
+    theThoai: 'cuong', giong: 'Quốc Tuấn',
     dau: ['Tóc Khá Bảnh (mullet đầu moi)', 'Áo khoác gió thể thao xanh phối trắng', 'Quần jogger đen + sneaker trắng'] },
   { ma: 'HUNG', ten: 'Đỗ Hùng', tuoi: 43, vaiTro: 'Chủ tiệm tạp hóa · Đối trọng thực dụng', vai: HUNG,
     theThoai: 'hung', giong: 'Thiện Minh',
@@ -766,4 +767,4 @@ const DANH_SACH_MAT_DIEN = [
 ];
 
 // Alias ngắn gọn để gọi thống nhất trong mọi kịch bản video của kênh
-const BO_NHAN_VAT_KENH = { DUC, CHU_KENH, MINH, LAN, ONG_HAI, LINH, HUNG };
+const BO_NHAN_VAT_KENH = { DUC, CHU_KENH, MINH, LAN, ONG_HAI, CUONG, HUNG };
