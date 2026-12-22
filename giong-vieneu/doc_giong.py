@@ -29,8 +29,10 @@ GIONG_CAM = {"giọng thầy", "giong thay"}
 
 # Bảng phân vai mặc định (mọi giọng đều có sẵn trong VieNeu v3turbo, KHÔNG dùng Giọng Thầy)
 PHAN_VAI_MAC_DINH = {
-    # --- 5 NHÂN VẬT THƯƠNG HIỆU KÊNH ĐÃ CHỐT (vai-mat-dien.js) + NGƯỜI KỂ ---
+    # --- 6 NHÂN VẬT THƯƠNG HIỆU KÊNH ĐÃ CHỐT (vai-mat-dien.js) + NGƯỜI KỂ ---
     "ke":          "Hải Đăng",       # người kể mặc định (Nam · Bắc · tự nhiên)
+    "duc":         "Xuân Vĩnh",      # Đức (Chủ kênh · Hoodie xanh dương · Nam trẻ tự nhiên)
+    "chu_kenh":    "Xuân Vĩnh",
     "minh":        "Xuân Vĩnh",      # Trần Minh (28t · Nhân vật chính · Nam trẻ tự nhiên)
     "tran_minh":   "Xuân Vĩnh",
     "lan":         "Ngọc Linh",      # BS. Nguyễn Lan (34t · Bác sĩ · Nữ Bắc điềm đạm)

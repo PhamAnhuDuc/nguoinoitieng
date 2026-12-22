@@ -486,8 +486,7 @@ function pqGiaiTrangPhuc(vai, o) {
     mauQuan: vai.quan || '#2f353d',
     mauGiay: vai.giay || '#e6e4de',
   };
-  const kieu = o.do || base.do || 'hoodie';
-  const preset = {
+  const preset = o.do ? ({
     hoodie:  { do: 'hoodie',  mauAo: '#6b3fa0', mauQuan: '#2d323a', mauGiay: '#eae8e1' },
     tapVo:   { do: 'tapVo',   mauAo: '#3a4654', mauQuan: '#20242a', mauGiay: '#e6e4de' },
     vayNu:   { do: 'vayNu',   mauAo: '#f0bcc8', mauVay: '#ece8df',  mauQuan: (vai.skinC || SKIN.peach)[0], mauGiay: '#b83244' },
@@ -498,7 +497,7 @@ function pqGiaiTrangPhuc(vai, o) {
     blouse:  base,
     soMi:    base,
     polo:    base,
-  }[kieu] || base;
+  }[o.do] || base) : base;
   return {
     do: preset.do,
     mauAo: o.mauAo || preset.mauAo,

@@ -1,8 +1,8 @@
-# BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH (ĐÃ CHỐT — HÌNH + GIỌNG + SFX)
+# BỘ 6 NHÂN VẬT THƯƠNG HIỆU KÊNH (ĐÃ CHỐT — HÌNH + GIỌNG + SFX)
 
-> **Trạng thái:** ĐÃ CHỐT ngày 22/12/2026 (Lớp kênh v2.1) — dùng cố định cho mọi video YouTube dựng bằng skill `/rx-style-que-chuyen-tien` để tạo sự đồng nhất tuyệt đối cả **hình ảnh**, **giọng đọc phân vai**, lẫn **âm thanh SFX**.
-> **Mã nguồn nhân vật:** [`nhan-dang/vai-mat-dien.js`](vai-mat-dien.js) · **Chân tay 2 đốt + bàn tay sắc nét:** [`nhan-dang/chan-tay.js`](chan-tay.js) · **Giọng đọc phân vai:** [`giong-vieneu/doc_giong.py`](../giong-vieneu/doc_giong.py) · **Kho 34 SFX:** [`nang-cap/sfx_nang_cao.py`](../nang-cap/sfx_nang_cao.py)
-> **Ảnh mẫu đối chiếu:** `_lam/nhan-vat-mat-dien/out/xem/` (`f0030.png` toàn thân · `f0090.png` cận mặt · `f0150.png` quay lưng · `f0210.png` hành động · `f0275.png` & `f0335.png` cảnh mẫu)
+> **Trạng thái:** ĐÃ CHỐT ngày 22/12/2026 (Lớp kênh v2.4) — dùng cố định cho mọi video YouTube dựng bằng skill `/rx-style-que-chuyen-tien` để tạo sự đồng nhất tuyệt đối cả **hình ảnh**, **giọng đọc phân vai**, lẫn **âm thanh SFX**.
+> **Mã nguồn nhân vật:** [`nhan-dang/vai-mat-dien.js`](vai-mat-dien.js) · **Chế độ phim v2.3:** [`nhan-dang/phim-que.js`](phim-que.js) · **Chân tay 2 đốt:** [`nhan-dang/chan-tay.js`](chan-tay.js) · **Giọng đọc phân vai:** [`giong-vieneu/doc_giong.py`](../giong-vieneu/doc_giong.py) · **Kho 34 SFX:** [`nang-cap/sfx_nang_cao.py`](../nang-cap/sfx_nang_cao.py)
+> **Ảnh mẫu đối chiếu:** `_lam/nhan-vat-chu-kenh/out/duyet-hoodie.png` (`DUC` Hoodie) · `_lam/nhan-vat-mat-dien/out/xem/` (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`)
 
 ---
 
@@ -16,11 +16,12 @@
 
 ---
 
-## 2. Hồ sơ 5 nhân vật chính (Hình ảnh + Giọng đọc cố định)
+## 2. Hồ sơ 6 nhân vật chính (Hình ảnh + Giọng đọc cố định)
 
 | Mã vai JS | Thẻ `[thoại: ...]` | Giọng VieNeu cố định | Tên & tuổi | Vai trò thương hiệu | Tông da (`DA_VIET`) | Kiểu tóc & mặt | Trang phục cố định | Đạo cụ gợi ý (`hold`) |
 |---|---|---|---|---|---|---|---|---|
 | *(Người kể)* | *(không gắn thẻ / `ke`)* | **`Hải Đăng`** | Người kể chuyện | Dẫn chuyện toàn kênh | — | — | — | — |
+| `DUC` (`CHU_KENH`) | `duc` / `chu_kenh` | **`Xuân Vĩnh`** | **Đức (Chủ kênh)** | Nhân vật chính thương hiệu kênh | Sáng vàng hồng ấm (`#f5d7b8`) | Tóc đen cắt ngắn ôm 2 bên, trán cao + lọn mái mảnh · Mặt tròn phúc hậu không kính, bọng mắt cười + râu cằm lún phún chấm mềm | **Áo Hoodie xanh dương `#2378c8`** (có mũ sau gáy, dây rút, túi bụng; dễ đổi màu theo tập) + jogger xám than + sneaker trắng | `doDenPin(true)` |
 | `MINH` | `minh` / `tran_minh` | **`Xuân Vĩnh`** | **Trần Minh (28t)** | Nhân vật chính · Người dẫn dắt | Trắng sáng (`trangSang`) | Tóc **Undercut** fade 2 bên · Kính vuông mảnh · Bọng mắt nhẹ | Jacket be mở khóa + thun trắng + **túi đeo chéo đen** (hiện cả sau lưng) + quần xám + sneaker trắng | `doDenPin(true)` |
 | `LAN` | `lan` / `bs_lan` | **`Ngọc Linh`** | **BS. Nguyễn Lan (34t)** | Bác sĩ cấp cứu · Trụ cột y tế | Trắng sáng (`trangSang`) | Tóc nữ **mái bay buộc đuôi ngựa** · 1 chân chim nhẹ | Blouse trắng ngà dáng gọn + áo xanh mint y tế + ống nghe mảnh + bảng tên + quần xanh than + sneaker kem | `doHopYTe()` |
 | `ONG_HAI` | `ong_hai` / `hai` | **`Thiền Tâm Đức`** | **Ông Hai (62t)** | Cựu kỹ sư điện · Bộ não kỹ thuật | Vàng ngăm nắng (`vangNgam`) | Tóc bạc chải gọn trán cao · 3 nếp nhăn trán · Kính tròn + ria bạc | Sơ mi xanh dương nhạt cài 2 bút kỹ thuật + thắt lưng da + vạch phản quang sau vai + kaki + giày da tối | `doCoLe()` hoặc `que` |

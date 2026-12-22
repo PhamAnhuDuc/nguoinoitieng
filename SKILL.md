@@ -1,6 +1,6 @@
 ---
 name: rx-style-que-chuyen-tien
-description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, hành động, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 34 tiếng động SFX sinh bằng Python (`nang-cap/sfx_nang_cao.py`), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 5 NHÂN VẬT THƯƠNG HIỆU KÊNH đồng nhất cả TẠO HÌNH (`matToc` tách trang phục theo tập) lẫn GIỌNG ĐỌC (`MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`), CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN (`nhan-dang/phim-que.js` v2.3: dáng cao thanh mảnh, chân dài, góc 3/4, 11 tư thế toàn thân, 7 bộ đồ theo tập), THƯ VIỆN ĐIỆN ẢNH PHỔ QUÁT (`nang-cap/dien-anh.js` v2.4: tường gạch/gỗ, sàn gradient, nón sáng, song cửa POV tiền cảnh, chữ `chuPhim` không đóng hộp, biển kiến trúc + 5 luật dựng bối cảnh riêng cho mọi chủ đề), chế độ thuyết trình (`chan-tay.js` v2.2), bộ tóc hiện đại VN (`toc-vn.js`), và KHÔNG dùng thẻ đen chuyển cảnh (`nang-cap/chuyen-canh.js`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
+description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, hành động, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 34 tiếng động SFX sinh bằng Python (`nang-cap/sfx_nang_cao.py`), giọng đọc đa nhân vật phân vai bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn BỘ 6 NHÂN VẬT THƯƠNG HIỆU KÊNH đồng nhất cả TẠO HÌNH (`matToc` tách trang phục theo tập) lẫn GIỌNG ĐỌC (`DUC` / `CHU_KENH` mặc hoodie dựng theo ảnh chủ kênh, `MINH`, `LAN`, `ONG_HAI`, `LINH`, `HUNG`), CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN (`nhan-dang/phim-que.js` v2.3: dáng cao thanh mảnh, chân dài, góc 3/4, 11 tư thế toàn thân, 7 bộ đồ theo tập), THƯ VIỆN ĐIỆN ẢNH PHỔ QUÁT (`nang-cap/dien-anh.js` v2.4: tường gạch/gỗ, sàn gradient, nón sáng, song cửa POV tiền cảnh, chữ `chuPhim` không đóng hộp, biển kiến trúc + 5 luật dựng bối cảnh riêng cho mọi chủ đề), chế độ thuyết trình (`chan-tay.js` v2.2), bộ tóc hiện đại VN (`toc-vn.js`), và KHÔNG dùng thẻ đen chuyển cảnh (`nang-cap/chuyen-canh.js`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
 ---
 
 # Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v2.4)
@@ -35,6 +35,7 @@ Python luôn chạy với `python -I` (hoặc `python3` nếu gói cài ở user
 | Vai trong `[thoại: ...]` | Nhân vật thương hiệu | Giọng VieNeu v3turbo cố định | Ghi chú |
 |---|---|---|---|
 | Người kể (`ke`, không gắn thẻ) | Người dẫn chuyện | **`Hải Đăng`** | Nam · Bắc · tự nhiên |
+| `[thoại: duc]` / `chu_kenh` | **Đức (Chủ kênh · Hoodie)** | **`Xuân Vĩnh`** | Nhân vật chủ kênh (mặt dựng theo ảnh thật) |
 | `[thoại: minh]` / `tran_minh` | **Trần Minh (28t)** | **`Xuân Vĩnh`** | Nam trẻ tự nhiên |
 | `[thoại: lan]` / `bs_lan` | **BS. Nguyễn Lan (34t)** | **`Ngọc Linh`** | Nữ Bắc điềm đạm |
 | `[thoại: ong_hai]` / `hai` | **Ông Hai (62t)** | **`Thiền Tâm Đức`** | Nam lớn tuổi trầm ấm |
@@ -67,12 +68,13 @@ python -I giong-vieneu/doc_giong.py _lam/<tên>           # đọc đa giọng �
 
 ## ⚠ 3. Nhân vật v2.1: 🔒 BỘ 5 NHÂN VẬT THƯƠNG HIỆU ĐÃ CHỐT + Tóc VN + Tay chân 2 đốt mềm mại
 
-### A. Bộ 5 nhân vật chính mặc định của kênh (`nhan-dang/vai-mat-dien.js` — ĐÃ CHỐT)
+### A. Bộ 6 nhân vật chính mặc định của kênh (`nhan-dang/vai-mat-dien.js` — ĐÃ CHỐT)
 
-Khi làm video YouTube cho kênh, **BẮT BUỘC dùng đúng 5 vai đã chốt sau — KHÔNG tự vẽ lại hay đổi tóc/da/quần áo cố định của họ** (xem hồ sơ chi tiết + 6 ảnh đối chiếu chuẩn tại **`nhan-dang/BO-NHAN-VAT-KENH.md`** và `_lam/nhan-vat-mat-dien/out/xem/`):
+Khi làm video YouTube cho kênh, **BẮT BUỘC dùng đúng 6 vai đã chốt sau — KHÔNG tự vẽ lại hay đổi tóc/da/nét mặt cố định của họ** (xem hồ sơ chi tiết + ảnh đối chiếu chuẩn tại **`nhan-dang/BO-NHAN-VAT-KENH.md`** và `_lam/nhan-vat-chu-kenh/out/duyet-hoodie.png`):
 
 | Mã vai | Nhân vật | Vai trò | Tạo hình cố định | Thẻ giọng `[thoại: ...]` |
 |---|---|---|---|---|
+| `DUC` (`CHU_KENH`) | **Đức (Chủ kênh)** | Nhân vật chính thương hiệu kênh | Da sáng vàng hồng ấm · Tóc đen ngắn ôm 2 bên, trán cao + lọn mái mảnh · Mặt tròn phúc hậu không kính, bọng mắt cười + râu cằm lún phún chấm mềm · **Áo Hoodie xanh dương `#2378c8`** + jogger xám than + sneaker trắng | `duc` / `chu_kenh` (`Xuân Vĩnh`) |
 | `MINH` | **Trần Minh (28t)** | Nhân vật chính / Người dẫn dắt | Da trắng sáng · Tóc **Undercut** · Kính vuông · Jacket be + thun trắng + túi đeo chéo đen + sneaker trắng | `minh` (`Xuân Vĩnh`) |
 | `LAN` | **BS. Nguyễn Lan (34t)** | Bác sĩ cấp cứu / Y tế | Da trắng sáng · Tóc nữ **mái bay buộc đuôi ngựa** · Blouse trắng gọn + áo xanh mint + ống nghe mảnh | `lan` (`Ngọc Linh`) |
 | `ONG_HAI` | **Ông Hai (62t)** | Cựu kỹ sư điện / Kỹ thuật | Da vàng ngăm · Tóc bạc chải gọn + 3 nếp nhăn trán + kính tròn + ria bạc · Sơ mi xanh cài 2 bút + thắt lưng da | `ong_hai` (`Thiền Tâm Đức`) |

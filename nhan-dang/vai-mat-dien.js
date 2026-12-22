@@ -626,8 +626,128 @@ const HUNG = {
   ),
 };
 
-// Bảng tra cứu nhanh 5 nhân vật chính ĐÃ CHỐT thương hiệu kênh (hình + giọng VieNeu cố định)
+// --- 6. NHÂN VẬT CHỦ KÊNH — ĐỨC (`DUC` / alias `CHU_KENH`, ĐÃ CHỐT THEO ẢNH GỐC) ---
+// Tông da: Sáng vàng hồng ấm tự nhiên (['#f5d7b8', '#dab693']).
+// 3 dấu nhận ra (N1):
+//   1. Tóc đen cắt ngắn ôm gọn hai bên thái dương, trán cao thoáng rộng + 1 lọn mái mảnh rẽ nhẹ.
+//   2. Khuôn mặt tròn phúc hậu không kính, bọng mắt cười hiền + lông mày ngang mảnh + chòm râu cằm lún phún chấm mềm.
+//   3. Trang phục mặc định: Áo HOODIE hiện đại (xanh dương #2378c8, có dây rút + túi bụng + mũ sau gáy; dễ đổi màu theo tập).
+// Nguồn (N6): Dựng theo ảnh chân dung do chủ kênh cung cấp trực tiếp.
+function tocNganTranCao(o = {}) {
+  const mau = o.mau || '#18191c';
+  const sang = o.sang || '#32353b';
+  return ndCo((K) => ndDau(K, (r) => {
+    if (K.ch.back) {
+      const sau = (c) => {
+        c.arc(0, 0, r * 1.02, Math.PI * 0.90, Math.PI * 2.10, false);
+        c.quadraticCurveTo(0, r * 0.34, -r * 0.99, r * 0.28);
+        c.closePath();
+      };
+      shp(sau, mau, 0);
+      clipped(sau, () => ell(0, -r * 0.72, r * 0.56, r * 0.20, sang, 0));
+      shp(sau, null, 3.8);
+      return;
+    }
+    const duong = (c) => {
+      c.moveTo(r * 0.98, r * 0.04);
+      c.quadraticCurveTo(r * 0.90, -r * 0.24, r * 0.76, -r * 0.46);
+      c.quadraticCurveTo(r * 0.50, -r * 0.58, r * 0.18, -r * 0.59);
+      c.lineTo(r * 0.05, -r * 0.48);
+      c.lineTo(-r * 0.03, -r * 0.60);
+      c.quadraticCurveTo(-r * 0.42, -r * 0.60, -r * 0.76, -r * 0.42);
+      c.quadraticCurveTo(-r * 0.92, -r * 0.16, -r * 0.99, r * 0.12);
+      c.bezierCurveTo(-r * 1.07, -r * 0.62, -r * 0.68, -r * 1.07, 0, -r * 1.07);
+      c.bezierCurveTo(r * 0.68, -r * 1.07, r * 1.06, -r * 0.62, r * 0.98, r * 0.04);
+      c.closePath();
+    };
+    shp(duong, mau, 0);
+    clipped(duong, () => {
+      ell(r * 0.04, -r * 0.90, r * 0.48, r * 0.15, sang, 0, -0.05);
+      shp(c => { c.moveTo(-r * 0.24, -r * 0.78); c.quadraticCurveTo(0, -r * 0.86, r * 0.26, -r * 0.74); }, null, 1.8, sang);
+    });
+    shp(duong, null, 3.6);
+  }), { caSau: true });
+}
+
+function rauCamLunPhun(o = {}) {
+  const mau = o.mau || 'rgba(58,50,45,0.45)';
+  return ndCo((K) => ndDau(K, (r, lk) => {
+    const m = ndMieng(r, lk);
+    const cy = Math.min(r * 0.85, m.y + r * 0.28);
+    ndXenDau(r, () => {
+      ell(m.x, cy, r * 0.19, r * 0.058, 'rgba(72,62,54,0.22)', 0);
+      [
+        [-0.12, -0.01], [-0.07, 0.01], [-0.02, 0.02], [0.03, 0.02], [0.08, 0.01], [0.12, -0.01],
+        [-0.08, -0.025], [0.0, -0.018], [0.07, -0.025],
+      ].forEach(([dx, dy]) => {
+        ell(m.x + dx * r, cy + dy * r, r * 0.014, r * 0.011, mau, 0);
+      });
+    });
+  }), { caSau: false });
+}
+
+function netMatHien() {
+  return ndCo((K) => ndDau(K, (r, lk) => {
+    const mt = ndMat(r, lk);
+    const m = ndMieng(r, lk);
+    if (!K.ch.brows) {
+      [-1, 1].forEach(s => {
+        const bx = mt.x + s * mt.sp;
+        const by = mt.y - r * 0.16;
+        shp(c => {
+          c.moveTo(bx - r * 0.115, by + r * 0.012);
+          c.quadraticCurveTo(bx, by - r * 0.022, bx + r * 0.115, by + r * 0.012);
+        }, null, 2.3, '#423d39');
+      });
+    }
+    [-1, 1].forEach(s => {
+      const bx = mt.x + s * mt.sp;
+      shp(c => {
+        c.moveTo(bx - r * 0.085, mt.y + r * 0.115);
+        c.quadraticCurveTo(bx, mt.y + r * 0.145, bx + r * 0.085, mt.y + r * 0.11);
+      }, null, 1.5, 'rgba(130,88,62,0.46)');
+    });
+    if (K.ch.mouth === 'D' || K.ch.mouth === 'smile') {
+      [-1, 1].forEach(s => {
+        ell(mt.x + s * (mt.sp + r * 0.11), mt.y + r * 0.24, r * 0.11, r * 0.055, 'rgba(218,124,104,0.22)', 0);
+      });
+      shp(c => {
+        c.moveTo(m.x - r * 0.045, mt.y + r * 0.17);
+        c.quadraticCurveTo(m.x, mt.y + r * 0.21, m.x + r * 0.045, mt.y + r * 0.17);
+      }, null, 1.6, 'rgba(128,86,60,0.48)');
+    }
+  }), { caSau: false });
+}
+
+const HOODIE_DUC = ['#2378c8', '#195a99', '#4a98de'];
+const DUC = {
+  skinC: ['#f5d7b8', '#dab693'],
+  cloth: HOODIE_DUC,
+  outfit: 'hoodie',
+  hairStyle: 'none',
+  glasses: false,
+  quan: '#2b323b', giay: '#eae8e1',                     // quần jogger xám than · sneaker trắng hiện đại
+  chiDay: CHI_GON,
+  hair: '#18191c', hairHi: '#32353b',                   // Bẫy 1: tóc đen khi quay lưng
+  matToc: ND(
+    tocNganTranCao({ mau: '#18191c' }),
+    netMatHien(),
+    rauCamLunPhun()
+  ),
+  macDinhPhim: { do: 'hoodie', mauAo: '#2378c8', mauQuan: '#2b323b', mauGiay: '#eae8e1' },
+  after: ND(
+    tocNganTranCao({ mau: '#18191c' }),
+    netMatHien(),
+    rauCamLunPhun()
+  ),
+};
+const CHU_KENH = DUC;
+
+// Bảng tra cứu nhanh 6 nhân vật chính ĐÃ CHỐT thương hiệu kênh (hình + giọng VieNeu cố định)
 const DANH_SACH_MAT_DIEN = [
+  { ma: 'DUC', ten: 'Đức (Chủ kênh)', tuoi: 28, vaiTro: 'Nhân vật chính thương hiệu kênh', vai: DUC,
+    theThoai: 'duc', giong: 'Xuân Vĩnh',
+    dau: ['Tóc đen ngắn ôm 2 bên, trán cao + lọn mái mảnh', 'Mặt tròn phúc hậu, bọng mắt cười + râu cằm lún phún', 'Áo Hoodie xanh dương hiện đại + jogger đen + sneaker trắng'] },
   { ma: 'MINH', ten: 'Trần Minh', tuoi: 28, vaiTro: 'Nhân viên văn phòng · Người dẫn dắt', vai: MINH,
     theThoai: 'minh', giong: 'Xuân Vĩnh',
     dau: ['Tóc Undercut fade gọn', 'Kính vuông mảnh', 'Áo jacket be + thun trắng + túi đeo chéo'] },
@@ -646,4 +766,4 @@ const DANH_SACH_MAT_DIEN = [
 ];
 
 // Alias ngắn gọn để gọi thống nhất trong mọi kịch bản video của kênh
-const BO_NHAN_VAT_KENH = { MINH, LAN, ONG_HAI, LINH, HUNG };
+const BO_NHAN_VAT_KENH = { DUC, CHU_KENH, MINH, LAN, ONG_HAI, LINH, HUNG };
