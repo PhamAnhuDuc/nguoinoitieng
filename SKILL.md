@@ -3,7 +3,7 @@ name: rx-style-que-chuyen-tien
 description: Dựng VIDEO HOẠT HÌNH NGƯỜI QUE KỂ CHUYỆN (lịch sử tiền tệ, kinh tế, đời thường, sinh tồn, hành động, truyện kể) ngang 16:9 1920x1080 30fps, 100% bằng code — hình vẽ bằng Canvas/JS, nhạc + 48 tiếng động SFX thực tế + ngắt nhạc Music Drop (`nang-cap/sfx_nang_cao.py` v3.0, −18 LUFS), giọng đọc đa nhân vật phân vai điều khiển tốc độ `[nhanh]`/`[cham]`/`[nghi]`/`[ngat_nhac]` bằng VieNeu-TTS chạy trên máy (mặc định Hải Đăng — BỎ Giọng Thầy), dựng khung bằng Playwright + FFmpeg, kèm 3 ảnh bìa + 3 tiêu đề. Tích hợp sẵn CHUẨN BIÊN KỊCH & VISUAL BEAT v3.0 (`nang-cap/BIEN-KICH.md` + máy soát `nang-cap/soat_kich_ban.py`: Cold Open 15s, vòng lặp căng thẳng 60–90s, ≥25–45% thoại, cấm cắt giả), BỘ 6 NHÂN VẬT THƯƠNG HIỆU KÊNH đồng nhất cả TẠO HÌNH (`matToc`) lẫn GIỌNG ĐỌC (`DUC`/`CHU_KENH`, `MINH`, `LAN`, `ONG_HAI`, `CUONG`, `HUNG`), CHẾ ĐỘ PHIM NGƯỜI VIỆT TỐC ĐỘ CAO v3.0 (`nhan-dang/phim-que.js`: chuỗi nhiều nhịp `nhip` trong 1 shot, cử chỉ nói gắn biên độ giọng `voId`, 18 tư thế gồm `giatMinh`/`chiTay`/`dayVat`/`moCua`/`quayDau`, combo `theVo`, đủ biểu cảm `wide`/`sq`/`grit`/`wavy`, bụi chân chạy), THƯ VIỆN ĐIỆN ẢNH v3.0 (`nang-cap/dien-anh.js`: cận mặt lớn `canMatPHIM`, góc qua vai OTS `quaVaiPHIM`, cận hành động `canHanhDongTay`, `camPunchZoom`, `duongTocDo`, `songVaCham`, `nhanTenDau`), chuyển cảnh cắt gắt `cat-cung`/`whip-pan` KHÔNG thẻ đen (`nang-cap/chuyen-canh.js` v3.0), bỏ phụ đề thoại (`nang-cap/bo-phu-de.js`), và MÁY SOÁT CẮT GIẢ & CẢNH ĐỨNG YÊN (`nang-cap/soat_nhip_hinh.py`). Dùng khi người dùng gõ "bắt đầu", "làm tiếp", /rx-style-que-chuyen-tien, hoặc muốn làm video hoạt hình que theo thương hiệu kênh.
 ---
 
-# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v3.0)
+# Style "Hoạt hình que kể chuyện" (bộ RX v1.6.10 · Lớp kênh nâng cấp v3.1)
 
 Bộ tự chứa. **Gốc kho = thư mục gốc dự án chứa `vo/`, `may/`, `nhan-dang/`, `nang-cap/`, `giong-vieneu/`, `_lam/`** (cùng nơi đặt `SKILL.md` gốc và `CLAUDE.md`; liên kết `.agents/skills/rx-style-que-chuyen-tien/SKILL.md` trỏ về đó).
 Mọi đường dẫn trong bộ tính từ gốc kho; mọi lệnh chạy từ gốc kho (trừ khi tờ hướng dẫn nói khác).
@@ -19,7 +19,7 @@ Python luôn chạy với `python -I` (hoặc `python3` nếu gói cài ở user
 | 2 · Chủ đề | 1 đề đã chốt + ngôn ngữ video |
 | 3 · Lời & Visual Beat | `_lam/<tên>/loi.md` theo chuẩn **`nang-cap/BIEN-KICH.md`** (Cold Open 15s, ≥25–45% `[thoại: <vai>]`, thẻ nhịp `[nhanh]`/`[cham]`/`[nghi]`/`[ngat_nhac]`, thẻ shot kèm `act:` riêng; **chạy `python -I nang-cap/soat_kich_ban.py _lam/<tên> --nghiem` ĐẠT trước khi sang Bước 4**) |
 | 4 · Giọng | `audio/voice.wav` + `lines-timed.json` + `words.json` + `ngat-nhac.json` — **dùng VieNeu-TTS v3.0 đa giọng + điều tốc `[nhanh]`/`[cham]` + khe đối thoại nhanh `0,15 s`, BỎ `Giọng Thầy`, KHÔNG dùng GenMax** |
-| 5 · Dựng | `_lam/<tên>/out/video.mp4` (6 vai thương hiệu + `phim-que.js` v3.0 + `dien-anh.js` v3.0 đa cỡ góc `toan`/`trung`/`canMatPHIM`/`quaVaiPHIM`/`canHanhDongTay` + 48 SFX & Music Drop qua `sfx_nang_cao.py` v3.0 −18 LUFS; **chạy `soat_nhip_hinh.py _lam/<tên> --nghiem` ĐẠT chống cắt giả & cảnh đứng yên**) |
+| 5 · Dựng | `_lam/<tên>/out/video.mp4` (chạy `tao_cau_hinh_v3.py` → `tao_giong.py` để có `VO.loud` + `SHOT_META` + `bang-tieng.json`; 6 vai thương hiệu + `phim-que.js` v3.1 + `dien-anh.js` v3.1 đa cỡ góc `toan`/`trung`/`canMatPHIM`/`quaVaiPHIM`/`canHanhDongTay` + nhạc nền có điểm nhấn `"diem"` + 48 SFX & Music Drop qua `sfx_nang_cao.py` −18 LUFS; **chạy `soat_nhip_hinh.py _lam/<tên> --nghiem` ĐẠT chống cắt giả & cảnh đứng yên**) |
 | 6 · Bìa + tiêu đề | 3 ảnh bìa + 3 tiêu đề trong `_lam/<tên>/bia/` |
 
 Đang làm dở → đọc `_lam/*/TIEN-DO.md` mới nhất trước, hỏi "làm tiếp nhé?", đi tiếp từ đúng chỗ đó.
@@ -236,7 +236,14 @@ python -I nang-cap/sfx_nang_cao.py tron _lam/<tên> --lop code --ra _lam/<tên>/
 5. **Có dấu vết môi trường:** Mỗi bối cảnh thêm ít nhất 2–3 chi tiết phụ đúng hoàn cảnh để cảnh sống động, không trống trơn.
 6. **Gắn biển kiến trúc đời thật:** Cửa phòng, quầy hàng, tòa nhà, cột mốc đều dùng `bienKienTruc(...)`.
 7. **Chỉn chu & Đồng nhất bối cảnh tuyệt đối ở MỌI cảnh chính lẫn cảnh phụ / cận cảnh / POV:** Đúng tầng, đúng biển hiệu 100%, không nền rỗng, đúng Z-order xa–gần.
-8. **Cửa kiểm Bước 5 (BẮT BUỘC ĐẠT trước khi bàn giao video — v3.0):**
+8. **Sinh cấu hình chuẩn v3.1, điểm nhấn nhạc `"diem"` & Cửa kiểm Bước 5 (BẮT BUỘC):**
+   - Ngay sau khi đọc giọng (Bước 4), chạy script dùng chung để tự sinh `canh.json` (đủ `noi`), `dung/shots-meta.js` (đủ `act`, `goc`, `vo_id`), `tieng/bang-tieng.json` (48 SFX) và `audio/diem-nhac.json`, rồi chạy `tao_giong.py` để sinh `dung/giong.js` (`VO[voId].loud` 30fps nuôi cử chỉ nói!):
+```bash
+python -I nang-cap/tao_cau_hinh_v3.py _lam/<tên>
+python -I may/cong-cu/tao_giong.py _lam/<tên>
+```
+   - Khi lập `nhac/ban-nhac.json`, **KHÔNG để `"diem": []` trống** — gắn các mốc dập nhạc (lấy gợi ý từ `audio/diem-nhac.json`) ngay cuối Cold Open (giây 10–18) và tại các cú twist/va chạm lớn đồng bộ với `[ngat_nhac]`.
+   - Cuối Bước 5 bắt buộc chạy kiểm định chống cắt giả & cảnh đứng yên:
 ```bash
 python -I nang-cap/soat_nhip_hinh.py _lam/<tên> --nghiem
 ```
@@ -258,6 +265,7 @@ Chặn tự động nếu tỷ lệ **cắt cảnh giả > 15%** (sau bù zoom/p
 | `nhan-dang/chan-tay.js` | **v2.2:** tay chân dày 2 đốt khớp khuỷu–gối mềm mại + 7 `tuThe` động + 6 dáng bàn tay sắc nét sạch viền đen (chế độ thuyết trình) |
 | `nang-cap/BIEN-KICH.md` | **v3.0:** chuẩn biên kịch 15s Cold Open, vòng lặp căng thẳng 60–90s, ≥25–45% thoại, thẻ nhịp `[nhanh]`/`[cham]`/`[nghi]`/`[ngat_nhac]` & luật 1 Visual Beat = 1 hành động |
 | `nang-cap/soat_kich_ban.py` | **v3.0:** cửa kiểm tự động cuối Bước 3 (chấm điểm kịch bản /100, chặn mở đầu tiểu sử, ít thoại, cắt giả `P1/2` thiếu `act:`, thiếu OTS) |
+| `nang-cap/tao_cau_hinh_v3.py` | **v3.1:** sinh tự động `canh.json`, `dung/shots-meta.js`, `tieng/bang-tieng.json` (48 SFX) & gợi ý `audio/diem-nhac.json` từ `loi.md` + `lines-timed.json` |
 | `nang-cap/soat_nhip_hinh.py` | **v3.0:** cửa kiểm tự động cuối Bước 5 (bù zoom+pan để bắt chính xác cắt cảnh giả, cảnh đứng yên & shot quá dài) |
 | `nhan-dang/phim-que.js` | **v3.0:** chế độ **PHIM NGƯỜI VIỆT tốc độ cao**: chuỗi nhiều nhịp `nhip` trong 1 shot, cử chỉ nói gắn `VO.loud` (`voId`), 18 tư thế (`giatMinh`, `chiTay`, `dayVat`, `moCua`, `quayDau`, combo `theVo`), đủ biểu cảm `wide`/`sq`/`grit`/`wavy`, bụi chân chạy |
 | `nang-cap/chuyen-canh.js` | **v3.0:** bộ chuyển cảnh thông minh không thẻ đen (mặc định `'cat-cung'` sắc nét + `'whip-trai'`/`'whip-phai'`, `chuyenCanhQuet`, `chuyenCanhMoMat`, `chuyenCanhChop`, `chuyenCanhKeoMay`, `theDiaDiem`, `chuHieuUng`, `quangSang`) |

@@ -868,9 +868,15 @@ function quaVaiPHIM(vaiTruoc, vaiSau, o = {}) {
   drawChar(PHIM(vaiTruoc, Object.assign({
     x: xTruoc, y: yTruoc, s: sTruoc, t, facing: -fSau, back: true, shadow: false,
   }, o.truoc || {})));
-  // Phủ tối nhẹ góc tiền cảnh tạo chiều sâu tách lớp rõ ràng
-  ctx.fillStyle = 'rgba(8,12,18,0.28)';
-  ctx.fillRect(truocBenTrai ? -260 : 880, -160, 660, 1080);
+  // Phủ tối chuyển sắc mềm ở rìa tiền cảnh (KHÔNG dùng fillRect cứng gây vệt cắt thẳng trên nền!)
+  const gx0 = truocBenTrai ? -160 : 1440;
+  const gx1 = truocBenTrai ? 520 : 760;
+  const gOts = ctx.createLinearGradient(gx0, 0, gx1, 0);
+  gOts.addColorStop(0, 'rgba(8,12,18,0.42)');
+  gOts.addColorStop(0.58, 'rgba(8,12,18,0.18)');
+  gOts.addColorStop(1, 'rgba(8,12,18,0)');
+  ctx.fillStyle = gOts;
+  ctx.fillRect(truocBenTrai ? -260 : 760, -160, 780, 1080);
   ctx.restore();
 }
 

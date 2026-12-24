@@ -135,7 +135,13 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
     // Hình tròn đầu + mảng bóng má bên tối (tạo khối nghiêng 3/4 rõ)
     const hp = (c) => c.arc(0, 0, r, 0, Math.PI * 2);
     shp(hp, back ? (ch.hair || '#262422') : sk, 0);
-    if (!back) {
+    if (back) {
+      // v3.1 (chuẩn 5.5.5): lộ lưỡi liềm da gáy tối nhẹ ở đáy đầu + vệt sáng tóc sau để không thành quả bóng đen!
+      clipped(hp, () => {
+        ell(0, r * 0.96, r * 0.82, r * 0.44, sks, 0);
+        ell(-f * r * 0.22, -r * 0.42, r * 0.44, r * 0.16, ch.hairHi || ddSang(ch.hair || '#262422', 20), 0, -0.15 * f);
+      });
+    } else {
       clipped(hp, () => {
         ell(-f * r * 0.85, r * 0.12, r * 0.56, r * 1.05, sks, 0);
       });
@@ -337,6 +343,25 @@ function pqVeThan(ch, f, vaiY, hongY) {
   clipped(thanPath, () => {
     // Mảng bóng cạnh sau tạo chiều sâu nghiêng 3/4
     shp(c => c.rect(f > 0 ? -wTop - 14 : wTop * 0.30, vaiY - 6, wTop * 0.76, hongY - vaiY + 26), aoT, 0);
+
+    // v3.1 (chuẩn 5.1.4): Khi quay lưng (back: true, vd góc quaVaiPHIM) KHÔNG vẽ chi tiết mặt trước (túi ngực, ống nghe, cà vạt, cúc)!
+    if (ch.back) {
+      if (cfg.do === 'hoodie') {
+        // Mũ hoodie gập sau gáy nhìn từ phía sau
+        shp(c => {
+          c.moveTo(-wTop * 0.56, vaiY + 4);
+          c.quadraticCurveTo(0, vaiY + 54, wTop * 0.56, vaiY + 4);
+          c.lineTo(wTop * 0.44, vaiY - 4);
+          c.lineTo(-wTop * 0.44, vaiY - 4);
+          c.closePath();
+        }, ddSang(ao, -16), 2.8);
+      } else if (cfg.do === 'baLo') {
+        const da = (ch.skinC || SKIN.peach)[0];
+        ell(-wTop + xShift + 4, vaiY + 28, 22, 34, da, 2.6);
+        ell(wTop + xShift - 4, vaiY + 28, 22, 34, da, 2.6);
+      }
+      return;
+    }
 
     if (cfg.do === 'hoodie') {
       const dx = f * 10;

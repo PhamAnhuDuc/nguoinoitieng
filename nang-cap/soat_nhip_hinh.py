@@ -72,33 +72,48 @@ def phong_khung(img, scale):
     return img[np.ix_(ys, xs)]
 
 
-def khac_biet_sau_bu_dich(f1, f2, max_shift=6, nguong_xam=26, scales=(1.0,)):
-    """Đo tỷ lệ điểm ảnh khác biệt NHỎ NHẤT giữa f1 và f2 sau khi bù cả PHÓNG (zoom) lẫn DỊCH (pan),
-    loại bỏ ảo giác chuyển động do camera zoom/pan kiểu slide!"""
-    a = f1.astype(np.int16)
+def so_khop_sau_bu_zoom_dich(f1, f2, max_shift=6, scales=(1.0,), nguong_min=14, nguong_max=26):
+    """So khớp f1 và f2 sau khi bù cả PHÓNG (zoom) lẫn DỊCH (pan).
+    Trả về (best_diff, best_ncc):
+      · best_diff: tỷ lệ pixel khác biệt nhỏ nhất với ngưỡng thích nghi theo độ tương phản cảnh (không mù ở cảnh tối!)
+      · best_ncc : hệ số tương quan chuẩn hóa Pearson cao nhất (0..1; >0.86 chứng tỏ cùng 1 bố cục/cắt giả!)
+    """
+    a = f1.astype(np.float32)
     m = max_shift + 6
     core_a = a[m:H - m, m:W - m]
-    best = 1.0
+    std_a = float(np.std(core_a))
+    ca0 = core_a - float(np.mean(core_a))
+    norm_a = float(np.linalg.norm(ca0)) + 1e-6
+
+    best_diff = 1.0
+    best_ncc = -1.0
     for sc in scales:
-        b = phong_khung(f2, sc).astype(np.int16)
+        b = phong_khung(f2, sc).astype(np.float32)
+        nguong = max(nguong_min, min(nguong_max, 0.45 * max(std_a, float(np.std(b[m:H - m, m:W - m])))))
         best_sc = 1.0
         best_dx, best_dy = 0, 0
         for dy in range(-max_shift, max_shift + 1, 3):
             for dx in range(-max_shift, max_shift + 1, 3):
                 sub_b = b[m + dy:H - m + dy, m + dx:W - m + dx]
-                diff = float(np.mean(np.abs(core_a - sub_b) > nguong_xam))
+                diff = float(np.mean(np.abs(core_a - sub_b) > nguong))
                 if diff < best_sc:
                     best_sc = diff
                     best_dx, best_dy = dx, dy
         for dy in range(max(-max_shift, best_dy - 2), min(max_shift, best_dy + 2) + 1):
             for dx in range(max(-max_shift, best_dx - 2), min(max_shift, best_dx + 2) + 1):
                 sub_b = b[m + dy:H - m + dy, m + dx:W - m + dx]
-                diff = float(np.mean(np.abs(core_a - sub_b) > nguong_xam))
+                diff = float(np.mean(np.abs(core_a - sub_b) > nguong))
                 if diff < best_sc:
                     best_sc = diff
-        if best_sc < best:
-            best = best_sc
-    return best
+                    best_dx, best_dy = dx, dy
+        sub_best = b[m + best_dy:H - m + best_dy, m + best_dx:W - m + best_dx]
+        cb0 = sub_best - float(np.mean(sub_best))
+        ncc = float(np.sum(ca0 * cb0) / (norm_a * (float(np.linalg.norm(cb0)) + 1e-6)))
+        if best_sc < best_diff:
+            best_diff = best_sc
+        if ncc > best_ncc:
+            best_ncc = ncc
+    return best_diff, best_ncc
 
 
 def doc_shots(da_path):
@@ -164,35 +179,37 @@ def main():
         if any(x is None for x in fs):
             continue
 
-        # 1. Đo chuyển động nội bộ trong shot (sau khi trừ cả ZOOM + PAN của camera!)
+        # 1. Đo chuyển động nội bộ trong shot (sau khi trừ cả ZOOM + PAN của camera, ngưỡng thích nghi cảnh sáng/tối!)
         diffs_in = [
-            khac_biet_sau_bu_dich(fs[0], fs[1], max_shift=5, nguong_xam=24, scales=(0.96, 1.0, 1.04)),
-            khac_biet_sau_bu_dich(fs[1], fs[2], max_shift=5, nguong_xam=24, scales=(0.96, 1.0, 1.04)),
-            khac_biet_sau_bu_dich(fs[2], fs[3], max_shift=5, nguong_xam=24, scales=(0.96, 1.0, 1.04)),
-            khac_biet_sau_bu_dich(fs[0], fs[3], max_shift=8, nguong_xam=24, scales=(0.90, 0.95, 1.0, 1.05, 1.10)),
+            so_khop_sau_bu_zoom_dich(fs[0], fs[1], max_shift=5, scales=(0.96, 1.0, 1.04), nguong_min=12, nguong_max=22)[0],
+            so_khop_sau_bu_zoom_dich(fs[1], fs[2], max_shift=5, scales=(0.96, 1.0, 1.04), nguong_min=12, nguong_max=22)[0],
+            so_khop_sau_bu_zoom_dich(fs[2], fs[3], max_shift=5, scales=(0.96, 1.0, 1.04), nguong_min=12, nguong_max=22)[0],
+            so_khop_sau_bu_zoom_dich(fs[0], fs[3], max_shift=8, scales=(0.90, 0.95, 1.0, 1.05, 1.10), nguong_min=12, nguong_max=22)[0],
         ]
         dong_noi_bo = max(diffs_in[3], statistics.median(diffs_in[:3]) * 1.4)
-        la_dung_yen = (dur >= 1.8) and (dong_noi_bo < 0.025)
+        la_dung_yen = (dur >= 1.8) and (dong_noi_bo < 0.028)
         if la_dung_yen:
             canh_dung_yen.append((s["id"], round(dur, 2), round(dong_noi_bo * 100, 2)))
 
         if dur > 5.5:
             shot_dai.append((s["id"], round(dur, 2)))
 
-        # 2. Đo cắt giả với shot liền trước (bù cả zoom 0.78x..1.28x để bắt cú cắt chỉ đổi độ zoom!)
+        # 2. Đo cắt giả với shot liền trước: kết hợp NCC (cấu trúc bố cục > 0.85) + đổi pixel nhỏ (< 14%) sau bù zoom/pan!
         diff_truoc = None
+        ncc_truoc = None
         la_cat_gia = False
         if i > 0:
             prev_f = frames.get(shot_ts[i - 1][2])
             cur_f = fs[1]
             if prev_f is not None:
-                diff_truoc = khac_biet_sau_bu_dich(
-                    prev_f, cur_f, max_shift=10, nguong_xam=28,
+                diff_truoc, ncc_truoc = so_khop_sau_bu_zoom_dich(
+                    prev_f, cur_f, max_shift=10,
                     scales=(0.78, 0.86, 0.93, 1.0, 1.08, 1.17, 1.28),
+                    nguong_min=14, nguong_max=26,
                 )
-                if diff_truoc < 0.11:
+                if (ncc_truoc > 0.84 and diff_truoc < 0.14) or diff_truoc < 0.045:
                     la_cat_gia = True
-                    cat_gia.append((shots[i - 1]["id"], s["id"], round(diff_truoc * 100, 2)))
+                    cat_gia.append((shots[i - 1]["id"], s["id"], round(diff_truoc * 100, 1), round(ncc_truoc, 2)))
 
         chi_tiet.append({
             "id": s["id"], "t0": round(s["t0"], 2), "t1": round(s["t1"], 2), "dur": round(dur, 2),
@@ -220,12 +237,12 @@ def main():
 
     print(f"=== SOÁT NHỊP HÌNH & CHỐNG CẮT GIẢ v3.0 · {os.path.basename(da)} ===")
     print(f"  Video: {os.path.relpath(video, da)} | {len(shots)} shots | Tổng {sum(durs):.1f}s | Trung vị {tv_dur:.2f}s/shot (TB {mean_dur:.2f}s)")
-    print(f"  Cắt cảnh giả (<11.0% đổi hình sau bù zoom/pan): {len(cat_gia)}/{n_cuts} ({ty_le_cat_gia:.1f}%) — đích <= 15%")
-    print(f"  Cảnh đứng yên (<2.5% chuyển động thực sau bù zoom): {len(canh_dung_yen)}/{n_shots} ({ty_le_dung_yen:.1f}%) — đích <= 22%")
+    print(f"  Cắt cảnh giả (NCC>0.84 & đổi hình <14% sau bù zoom/pan): {len(cat_gia)}/{n_cuts} ({ty_le_cat_gia:.1f}%) — đích <= 15%")
+    print(f"  Cảnh đứng yên (<2.8% chuyển động thực sau bù zoom): {len(canh_dung_yen)}/{n_shots} ({ty_le_dung_yen:.1f}%) — đích <= 22%")
     print(f"  Shot quá dài (>5.5s): {len(shot_dai)}/{n_shots} ({ty_le_dai:.1f}%)")
     print(f"  ĐIỂM NHỊP HÌNH: {diem}/100  →  {'ĐẠT' if dat else 'TRƯỢT'}")
     if cat_gia:
-        mau = ", ".join(f"{a}→{b}({p}%)" for a, b, p in cat_gia[:12])
+        mau = ", ".join(f"{a}→{b}({p}%,r={r})" for a, b, p, r in cat_gia[:12])
         print(f"  [MẪU CẮT GIẢ] {mau}{' ...' if len(cat_gia) > 12 else ''}")
     if canh_dung_yen:
         mau = ", ".join(f"{sid}({d}s:{p}%)" for sid, d, p in canh_dung_yen[:12])

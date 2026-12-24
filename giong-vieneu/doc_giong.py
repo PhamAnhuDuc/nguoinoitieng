@@ -106,6 +106,8 @@ def thu_muc_model():
     os.makedirs(dich, exist_ok=True)
     co_san = [f for f in os.listdir(dich) if f.endswith(".onnx")]
     if len(co_san) >= 4 and os.path.exists(os.path.join(dich, "config.json")):
+        # v3.1: Đã đủ model cục bộ → bật chế độ offline để tránh treo 25s retry HuggingFace khi mất mạng!
+        os.environ.setdefault("HF_HUB_OFFLINE", "1")
         return dich
     from huggingface_hub import snapshot_download
     snap = snapshot_download("pnnbao-ump/VieNeu-TTS-v3-Turbo", allow_patterns=["onnx_update/*"])
@@ -225,9 +227,14 @@ def doc_loi_sach(du_an):
             nghi = max(nghi, float(num))
 
         ngat_nhac = 0.0
+        ngat_nhac_vi_tri = "cuoi"
         m_nn = re.search(r"\[(ngat_nhac|ngắt_nhạc)(?:\s*:\s*(\d+(?:\.\d+)?)\s*s?)?\]", s, re.I)
         if m_nn:
             ngat_nhac = float(m_nn.group(2)) if m_nn.group(2) else 0.75
+            # v3.1: phân biệt đặt [ngat_nhac] ở ĐẦU câu (ngắt trước khi nói) hay CUỐI câu (ngắt sau khi nói)
+            truoc_tag = re.sub(r"\[[^\]]+\]", "", s[:m_nn.start()]).strip()
+            if len(truoc_tag) <= 2:
+                ngat_nhac_vi_tri = "dau"
 
         s = re.sub(r"\[[^\]]+\]", "", s)
         s = re.sub(r"\s{2,}", " ", s).strip()
@@ -235,7 +242,8 @@ def doc_loi_sach(du_an):
             continue
         d = {
             "i": len(L), "loai": loai, "vai": ai, "nhan_vat": ai, "text": s,
-            "nghi": nghi, "toc_do": toc_do, "ngat_nhac": ngat_nhac,
+            "nghi": nghi, "toc_do": toc_do,
+            "ngat_nhac": ngat_nhac, "ngat_nhac_vi_tri": ngat_nhac_vi_tri,
         }
         if the:
             d["the"] = the
@@ -368,9 +376,12 @@ with open(ds, "w", encoding="utf-8") as f:
             cur += wd
         t += dai
         if d.get("ngat_nhac", 0) > 0:
+            vi_tri = d.get("ngat_nhac_vi_tri", "cuoi")
+            moc_drop = max(0.05, t0_act - 0.06) if vi_tri == "dau" else max(0.05, t - 0.12)
             ngat_nhac_out.append({
                 "i_dong": d["i"],
-                "luc": round(max(0.05, t - 0.12), 2),
+                "vi_tri": vi_tri,
+                "luc": round(moc_drop, 2),
                 "dai": round(float(d["ngat_nhac"]), 2),
                 "text": d["text"][:48],
             })
