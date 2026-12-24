@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
-"""KHO SOUND EFFECTS MỞ RỘNG & TRỘN ÂM THANH v2.8 (44 công thức SFX — không sửa tieng/).
+"""KHO SOUND EFFECTS MỞ RỘNG & TRỘN ÂM THANH v3.0 (48 công thức SFX + Music Drop — không sửa tieng/).
   python -I nang-cap/sfx_nang_cao.py kieu
   python -I nang-cap/sfx_nang_cao.py tao  <du-an>
   python -I nang-cap/sfx_nang_cao.py tron <du-an> --ra <du-an>/audio/tron.wav [--nhac <du-an>/out/nhac-nen.wav] [--nhac-db -15]
 
-Tương thích 100% với 22 công thức gốc của tieng/may/tieng_code.py + 22 công thức mở rộng (v2.0 + v2.8):
+Tương thích 100% với 22 công thức gốc của tieng/may/tieng_code.py + 26 công thức mở rộng (v2.0 + v2.8 + v3.0):
   v2.0: coi_bao_dong · loa_thong_bao · dam_manh · cao_cua · tim_dap · chuong_dien_thoai ·
         tut_mat_song · khoa_cua · voi_nuoc_kho · xe_ve_chai · cho_bep · buoc_chay
   v2.8: quat_tran · kinh_vo · xit_co2 · zombie_gam · kim_loai_va · mua_mai_ton ·
         cat_xich · phanh_xe · dap_cua_go · den_cup
+  v3.0: vut_canh (whip-pan whoosh) · tim_dung (sub-bass drop khi ngắt nhạc/twist) ·
+        tay_nam_cua (vặn tay nắm cửa lạch cạch) · tho_doc (thở dốc hồi hộp)
+  + Tự động cắt nhạc nền đột ngột (Music Drop) theo `<du-an>/audio/ngat-nhac.json` khi trộn `--nhac`!
 """
-import importlib.util, json, os, sys
+import importlib.util, json, os, subprocess, sys
 import numpy as np
 from scipy import signal
 
@@ -261,6 +264,49 @@ def k_den_cup(d, s):
     return y
 
 
+# ═════════════ 4 CÔNG THỨC SFX CAO TRÀO & CHUYỂN CẢNH NHANH (v3.0) ═════════════
+
+def k_vut_canh(d, s):
+    """Tiếng gió vút sắc gọn cho whip-pan / punch-zoom chuyển cảnh nhanh."""
+    dur = min(0.45, max(0.18, d))
+    t = tc.t_(dur)
+    env_w = np.sin(np.pi * (t / dur)) ** 1.4
+    gio = tc.bp(tc.on(dur, s), 320, 2600) * env_w
+    tram = tc.sine(160, dur, 75) * env_w * 0.45
+    y = tc.nen(d)
+    tc.dat(y, tc.cong(gio, tram), 0.0)
+    return y
+
+def k_tim_dung(d, s):
+    """Sub-bass drop trầm rùng mình (90 -> 34 Hz) ngay cú twist / ngắt nhạc."""
+    t = tc.t_(d)
+    f = 92 * np.exp(-t * 2.6) + 32
+    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * tc.env(len(t), 0.012, max(0.2, d * 0.88)) * 0.95
+    hit = tc.chuan(tc.thung(68, 0.28, s), 0.75)
+    return tc.dat(sub, hit, 0.0)
+
+def k_tay_nam_cua(d, s):
+    """Tiếng vặn tay nắm cửa sắt lạch cạch căng thẳng từ bên ngoài."""
+    y = tc.nen(d)
+    for k, tt in enumerate([0.04, 0.28, 0.56]):
+        if tt + 0.14 > d: break
+        c1 = tc.cong(tc.chuan(tc.cham(s + k * 2, 2900, 0.01), 0.75), tc.chuan(tc.thung(780 + k * 90, 0.07, s + k * 2 + 1), 0.6))
+        tc.dat(y, c1, tt)
+    return y
+
+def k_tho_doc(d, s):
+    """Tiếng thở dốc gấp gáp sau khi chạy thoát hoặc nấp trong tối."""
+    y = tc.nen(d)
+    tt = 0.05
+    k = 0
+    while tt < d - 0.32:
+        h = tc.bp(tc.on(0.24, s + k), 650, 2400) * tc.env(int(0.24 * SR), 0.05, 0.14) * (0.65 if k % 2 == 0 else 0.48)
+        tc.dat(y, h, tt)
+        tt += 0.44
+        k += 1
+    return y
+
+
 MO_RONG = {
     "coi_bao_dong":      (k_coi_bao_dong,      "còi báo động khẩn cấp + rè loa"),
     "loa_thong_bao":     (k_loa_thong_bao,     "chuông tinh-toong mở đầu loa phát thanh"),
@@ -284,6 +330,10 @@ MO_RONG = {
     "phanh_xe":          (k_phanh_xe,          "lốp xe thắng kít đường ướt + máy gầm"),
     "dap_cua_go":        (k_dap_cua_go,        "tiếng đập cửa gỗ / sắt thình thình"),
     "den_cup":           (k_den_cup,           "cầu dao nhảy tạch + sập điện toàn tòa"),
+    "vut_canh":          (k_vut_canh,          "gió vút sắc gọn cho whip-pan / punch-zoom"),
+    "tim_dung":          (k_tim_dung,          "sub-bass drop trầm rùng mình ngay cú twist"),
+    "tay_nam_cua":       (k_tay_nam_cua,       "tay nắm cửa sắt xoay lạch cạch ngoài phòng"),
+    "tho_doc":           (k_tho_doc,           "thở dốc gấp gáp sau pha chạy thoát"),
 }
 
 # Đăng ký trực tiếp vào bảng công thức trong bộ nhớ của tieng_code (KHÔNG sửa tệp tieng/)
@@ -307,9 +357,26 @@ def lenh_tao(da):
     tc.lenh_tao(da)
 
 
+def ap_ngat_nhac(da, nhac_path):
+    """v3.0: Nếu dự án có audio/ngat-nhac.json thì tạo bản nhạc nền đã cắt đột ngột (Music Drop)
+    ở đúng các mốc cao trào/twist rồi trả về đường dẫn bản nhạc tạm đó."""
+    p_nn = os.path.join(da, "audio", "ngat-nhac.json")
+    if not os.path.isfile(p_nn) or not os.path.isfile(nhac_path):
+        return nhac_path, None
+    drops = json.load(open(p_nn, encoding="utf-8"))
+    if not drops:
+        return nhac_path, None
+    conds = [f"between(t,{max(0.0, float(d['luc'])):.2f},{float(d['luc']) + max(0.25, float(d.get('dai', 0.75))):.2f})" for d in drops]
+    af = f"volume=enable='{'+'.join(conds)}':volume=0.04"
+    tmp_nhac = os.path.join(da, "audio", "_nhac_drop_tmp.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", nhac_path, "-af", af, tmp_nhac], check=True)
+    print(f"→ áp dụng {len(drops)} mốc ngắt nhạc đột ngột (Music Drop) từ audio/ngat-nhac.json")
+    return tmp_nhac, tmp_nhac
+
+
 def main(av):
     if len(av) < 2 or av[1] == "kieu":
-        print("=== 12 CÔNG THỨC SFX NÂNG CAO (v2.0) ===")
+        print(f"=== {len(MO_RONG)} CÔNG THỨC SFX NÂNG CAO (v3.0) ===")
         for k, (_, mt) in MO_RONG.items():
             print(f"  {k:<20} {mt}")
         print("\n=== + 22 CÔNG THỨC GỐC CỦA BỘ ===")
@@ -320,8 +387,18 @@ def main(av):
         lenh_tao(av[2])
         return 0
     if cmd == "tron":
-        # Truyền tiếp cho tc.main sau khi đã đăng ký 12 công thức mới
-        return tc.main(["tieng_code.py"] + av[1:])
+        args_tr = list(av[1:])
+        tmp_del = None
+        if len(args_tr) >= 2 and "--nhac" in args_tr:
+            i_nhac = args_tr.index("--nhac")
+            if i_nhac + 1 < len(args_tr):
+                nhac_moi, tmp_del = ap_ngat_nhac(os.path.abspath(args_tr[1]), args_tr[i_nhac + 1])
+                args_tr[i_nhac + 1] = nhac_moi
+        try:
+            return tc.main(["tieng_code.py"] + args_tr)
+        finally:
+            if tmp_del and os.path.exists(tmp_del):
+                os.remove(tmp_del)
     return tc.main(["tieng_code.py"] + av[1:])
 
 

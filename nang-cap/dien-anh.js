@@ -1,13 +1,15 @@
 // ============================================================================
-// DIEN-ANH.JS v2.8 — THƯ VIỆN ĐIỆN ẢNH, TẢ CẢNH, NHÃN TÊN & HIỆU ỨNG VA CHẠM
+// DIEN-ANH.JS v3.0 — THƯ VIỆN ĐIỆN ẢNH, CẬN MẶT, QUA VAI OTS, TỐC ĐỘ & TẢ CẢNH
 // KHÔNG sửa vo/ hay may/. Nạp sau vo/kieu.js và nang-cap/chuyen-canh.js.
 //   1. Chất liệu bề mặt : tuongGach · tuongVanGo · sanGradient · cuaKinhPhanQuang
 //   2. Ánh sáng 3 lớp   : nonSang · denBanCucBo · lopToiVien
 //   3. Tiền cảnh 3D     : khungCuaSoPOV · khungOKinhCua · tienCanhMo
-//   4. Chữ & UI gọn     : chuPhim · bienKienTruc · nhanTenDau (v2.8!) · iconGachCheo ·
+//   4. Chữ & UI gọn     : chuPhim · bienKienTruc · nhanTenDau · iconGachCheo ·
 //                         timDapIcon · loaPhatThanh · dienThoaiToiGian
-//   5. Chuyển động v2.8 : camRung · camBam · vetVung · songVaCham (v2.8!) · buiAnhSang · parallaxLop
-//   6. Tả cảnh v2.7     : canhCanVat · tiaLua · songNhiet · muaNhieuLop
+//   5. Chuyển động v3.0 : camRung · camBam · camPunchZoom (v3.0!) · vetVung · songVaCham ·
+//                         duongTocDo (v3.0!) · buiAnhSang · parallaxLop
+//   6. Tả cảnh v3.0     : canhCanVat · canHanhDongTay (v3.0!) · tiaLua · songNhiet · muaNhieuLop
+//   7. Góc máy v3.0     : canMatPHIM (cận mặt biểu cảm lớn) · quaVaiPHIM (góc qua vai OTS!)
 // ============================================================================
 
 // ============================================================================
@@ -785,4 +787,102 @@ function soDoMuiTen(t = 0, cacBuoc = [], o = {}) {
     ctx.restore();
   }
   ctx.restore();
+}
+
+// ============================================================================
+// 9 · NGÔN NGỮ ĐIỆN ẢNH TỐC ĐỘ CAO v3.0: CẬN MẶT · QUA VAI OTS · PUNCH-ZOOM · TỐC ĐỘ
+// ============================================================================
+
+// Đẩy máy giật nhanh (Punch-Zoom 0.16s) khi có biến cố, giật mình hoặc câu chốt
+function camPunchZoom(t, t0 = 0, zTu = 1.04, zDen = 1.24, o = {}) {
+  const dur = o.dur || 0.18;
+  const cx = o.cx != null ? o.cx : 640;
+  const cy = o.cy != null ? o.cy : 355;
+  const u = clamp((t - t0) / Math.max(0.04, dur), 0, 1);
+  const z = t < t0 ? zTu : lerp(zTu, zDen, E.outExpo(u)) + Math.max(0, t - t0 - dur) * (o.troi || 0.015);
+  camera(z, cx, cy);
+  if (o.rung) camRung(t, t0, o.rung, o.durRung || 0.24);
+}
+
+// Đường tốc độ truyện tranh (Speed Lines ở 4 rìa khung cho pha chạy gấp / tung đòn / sốc!)
+function duongTocDo(t = 0, o = {}) {
+  const so = o.so || 26;
+  const mau = o.mau || 'rgba(255,255,255,0.24)';
+  const tamX = o.cx != null ? o.cx : 640;
+  const tamY = o.cy != null ? o.cy : 360;
+  const rTrong = o.rTrong || 340;
+  const buoc = Math.floor(t * 24); // đổi vị trí 24 lần/giây tạo cảm giác anime sống động
+  ctx.save();
+  screen();
+  ctx.strokeStyle = mau;
+  ctx.lineCap = 'round';
+  for (let i = 0; i < so; i++) {
+    const ang = (i / so) * Math.PI * 2 + ((buoc * 0.37 + i * 1.13) % 0.18);
+    const r0 = rTrong + ((i * 53 + buoc * 29) % 140);
+    const r1 = r0 + 240 + ((i * 31) % 180);
+    ctx.lineWidth = 2.0 + (i % 3) * 1.6;
+    ctx.beginPath();
+    ctx.moveTo(tamX + Math.cos(ang) * r0, tamY + Math.sin(ang) * r0);
+    ctx.lineTo(tamX + Math.cos(ang) * r1, tamY + Math.sin(ang) * r1);
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+// Cận mặt biểu cảm lớn (Close-Up: đầu chiếm ~38-46% chiều cao khung, cắt ngang ngực!)
+// Dùng ngay sau vẽ nền bối cảnh: canMatPHIM(DUC, { t, ben: 'trai', facing: 1, eyes: 'wide', nhip: [...] })
+function canMatPHIM(vai, o = {}) {
+  const s = o.s || 1.24;
+  const x = o.x != null ? o.x : (o.ben === 'trai' ? 500 : (o.ben === 'phai' ? 780 : 640));
+  const y = o.y != null ? o.y : 1015;
+  // Tối nhẹ hậu cảnh phía sau để bật gương mặt rõ như xóa phông điện ảnh
+  if (o.xoaPhong !== false) {
+    ctx.save();
+    ctx.fillStyle = `rgba(10,14,20,${o.doMoNen != null ? o.doMoNen : 0.24})`;
+    ctx.fillRect(-260, -160, 1800, 1080);
+    ctx.restore();
+  }
+  drawChar(PHIM(vai, Object.assign({ x, y, s, shadow: false }, o)));
+  if (o.tocDo) duongTocDo(o.t || 0, typeof o.tocDo === 'object' ? o.tocDo : { cx: x, cy: 330 });
+}
+
+// Khung Qua Vai điện ảnh (Over-The-Shoulder / OTS — xóa cảm giác phẳng 2D trong đối thoại!)
+// vaiTruoc: người tiền cảnh quay lưng (cắt mép khung, tối bóng cắt); vaiSau: người đối diện đang diễn
+function quaVaiPHIM(vaiTruoc, vaiSau, o = {}) {
+  const t = o.t || 0;
+  const truocBenTrai = o.ben !== 'phai';
+  const fSau = truocBenTrai ? -1 : 1;
+  const xSau = o.xSau != null ? o.xSau : (truocBenTrai ? 790 : 490);
+  const ySau = o.ySau != null ? o.ySau : 745;
+  const sSau = o.sSau || 0.78;
+  // 1. Vẽ nhân vật đối diện rõ nét ở trung/cận cảnh
+  drawChar(PHIM(vaiSau, Object.assign({
+    x: xSau, y: ySau, s: sSau, t, facing: fSau, look: 0.42,
+  }, o.sau || {})));
+  // 2. Vẽ nhân vật tiền cảnh quay lưng cắt mép khung (to ~1.7x, phủ tối nhẹ như bóng cắt OTS!)
+  const xTruoc = o.xTruoc != null ? o.xTruoc : (truocBenTrai ? 205 : 1075);
+  const yTruoc = o.yTruoc != null ? o.yTruoc : 1140;
+  const sTruoc = o.sTruoc || 1.38;
+  ctx.save();
+  if (o.doMoTruoc != null) ctx.globalAlpha = o.doMoTruoc;
+  drawChar(PHIM(vaiTruoc, Object.assign({
+    x: xTruoc, y: yTruoc, s: sTruoc, t, facing: -fSau, back: true, shadow: false,
+  }, o.truoc || {})));
+  // Phủ tối nhẹ góc tiền cảnh tạo chiều sâu tách lớp rõ ràng
+  ctx.fillStyle = 'rgba(8,12,18,0.28)';
+  ctx.fillRect(truocBenTrai ? -260 : 880, -160, 660, 1080);
+  ctx.restore();
+}
+
+// Cận hành động có chuyển động thực (thay canhCanVat tĩnh — có trượt tay vào, rung cầm máy & vệt lóe!)
+function canHanhDongTay(t, veHanhDongFn, o = {}) {
+  const vao = E.outExpo(clamp(t / (o.durVao || 0.28), 0, 1));
+  const rungX = Math.sin(t * 9.3) * (o.rung || 2.5);
+  const rungY = Math.cos(t * 7.7) * (o.rung || 2.0);
+  canhCanVat(t, (tt) => {
+    ctx.save();
+    ctx.translate((1 - vao) * (o.dxVao || 140) + rungX, (1 - vao) * (o.dyVao || 65) + rungY);
+    if (veHanhDongFn) veHanhDongFn(tt, vao);
+    ctx.restore();
+  }, o);
 }

@@ -1,14 +1,30 @@
 // ============================================================================
-// PHIM-QUE.JS v2.8 — CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN MƯỢT MÀ (LỚP RIÊNG CỦA KÊNH)
+// PHIM-QUE.JS v3.0 — CHẾ ĐỘ PHIM HÀNH ĐỘNG & SINH TỒN TỐC ĐỘ CAO (LỚP RIÊNG KÊNH)
 // KHÔNG sửa vo/ hay may/. Nạp SAU net-mat.js, chan-tay.js, toc-vn.js, vai-mat-dien.js.
 //
-// Nâng cấp v2.8 (đòn đánh võ thuật 4 pha thực tế + v2.6 chuyển động mượt):
-//   · Đòn đánh `theVo` (`don: 'dam' | 'vung' | 'da' | 'goi'`, tùy chọn `tDon` mốc ra đòn):
-//     4 pha chuẩn hoạt hình hành động (Rút vai lấy đà → Bùng đòn đổ toàn thân xoay hông
-//     → Phản lực overshoot → Thu về thế thủ) — không còn vung tay cứng đơ theo sóng sin!
-//   · Đủ 2 tay rõ phối cảnh 3/4, đầu gối gập ĐÚNG hướng tiến (-f), chớp mắt tự động `tuChop`,
-//     khóa bước `quangDuong`, chuyển tư thế mượt `tuTheTruoc`/`tChuyen`, zombie `zombieChay`/`zombieGiat`.
+// Nâng cấp v3.0 (dứt điểm "hoạt ảnh chậm" & "cảnh đứng yên"):
+//   · Multi-Beat trong 1 shot (`nhip: [{ t: 0, tuThe, x, y, eyes, brows, mouth, ... }, ...]`):
+//     1 nhân vật tự chuyển mượt qua 2-3 hành động & biểu cảm trong cùng 1 shot!
+//   · Cử chỉ nói & nhún vai gắn biên độ giọng thật 30fps (`voId` → đọc `VO[voId].loud`).
+//   · Đủ biểu cảm điện ảnh: `eyes: 'wide' | 'sq' | 'happy' | 'closed' | 'zombie'`,
+//     `mouth: 'grit' | 'gao' | 'o' | 'D' | 'smile' | 'frown' | 'wavy' | 'line'`.
+//   · 5 tư thế hành động mới (tổng 18 tư thế): `giatMinh`, `chiTay`, `dayVat`, `moCua`, `quayDau`.
+//   · Đòn đánh `theVo` hỗ trợ combo nhiều cú (`tDon: [0.25, 0.95, 1.65]`, `don: ['dam','da','vung']`).
+//   · Bụi chân tự động khi chạy / phanh gấp (`buiChan !== false`).
 // ============================================================================
+
+// Đọc biên độ giọng nói 30fps từ VO (may/sync.js + giong.js) để lái cử chỉ tay & gật đầu tự nhiên
+function pqAmLuong(voId) {
+  if (!voId || typeof VO === 'undefined' || !VO || !VO[voId] || !VO[voId].loud) return 0;
+  const l = VO[voId];
+  const fps = typeof FPS !== 'undefined' ? FPS : 30;
+  const gt = typeof GT !== 'undefined' ? GT : 0;
+  const gf = typeof GF !== 'undefined' ? GF : Math.round(gt * fps);
+  if (gt < l.start || gt >= l.end) return 0;
+  const idx = gf - Math.round(l.start * fps);
+  if (idx < 0 || idx >= l.loud.length) return 0;
+  return clamp(l.loud[idx] || 0, 0, 1);
+}
 
 const PQ_R = 92;                 // bán kính đầu gọn cân đối (so với 128 của chế độ thuyết trình)
 const PQ_VAI_Y = -426;           // cao vai chuẩn dáng đứng
@@ -139,10 +155,18 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
         if (pha > chuKy - 0.13) eyes = 'closed';
       }
 
-      // Mắt
-      xs.forEach((x) => {
+      // Mắt (v3.0: hỗ trợ thêm 'wide' trợn mắt hoảng/sốc & 'sq' nhắm nghiền đau/nhăn!)
+      xs.forEach((x, idxE) => {
         if (eyes === 'closed' || eyes === 'happy') {
           shp(c => { c.moveTo(x - 0.10 * r, ey); c.quadraticCurveTo(x, ey + (eyes === 'happy' ? -0.10 : 0.08) * r, x + 0.10 * r, ey); }, null, 3.4);
+        } else if (eyes === 'wide') {
+          // Trợn tròn trắng dã + đồng tử co nhỏ khi giật mình / kinh hãi
+          ell(x, ey, 0.115 * r, 0.132 * r, '#ffffff', 2.8);
+          ell(x + f * 0.018 * r, ey, 0.034 * r, 0.038 * r, OL, 0);
+        } else if (eyes === 'sq') {
+          // Mắt > < khi đau, hét hoặc gồng hết sức
+          const dir = idxE === 0 ? 1 : -1;
+          line([[x - dir * 0.08 * r, ey - 0.06 * r], [x + dir * 0.06 * r, ey], [x - dir * 0.08 * r, ey + 0.06 * r]], 3.4);
         } else if (eyes === 'zombie') {
           // Quầng mắt thâm sâu + tròng trắng dã + đồng tử nhỏ đờ đẫn
           ell(x, ey + 0.02 * r, 0.145 * r, 0.145 * r, 'rgba(38,44,36,0.46)', 0);
@@ -210,6 +234,19 @@ function pqVeDau(ch, dx, dy, rot, r, f) {
         poly([[mx - 0.15 * r, my - 0.08 * r], [mx - 0.08 * r, my + 0.03 * r], [mx - 0.01 * r, my - 0.08 * r]], '#e6e4d8', 1.2);
         poly([[mx + 0.02 * r, my - 0.08 * r], [mx + 0.10 * r, my + 0.04 * r], [mx + 0.16 * r, my - 0.08 * r]], '#e6e4d8', 1.2);
         poly([[mx - 0.10 * r, my + 0.20 * r], [mx - 0.03 * r, my + 0.10 * r], [mx + 0.05 * r, my + 0.20 * r]], '#dcdac8', 1.2);
+      } else if (m === 'grit') {
+        // Nghiến răng căng thẳng / quyết liệt (v3.0!)
+        shp(c => rrect(c, mx - 0.19 * r, my - 0.06 * r, 0.38 * r, 0.15 * r, 5), '#ffffff', 2.8);
+        line([[mx - 0.18 * r, my + 0.015 * r], [mx + 0.18 * r, my + 0.015 * r]], 2.0);
+        line([[mx - 0.06 * r, my - 0.05 * r], [mx - 0.06 * r, my + 0.08 * r]], 1.8);
+        line([[mx + 0.06 * r, my - 0.05 * r], [mx + 0.06 * r, my + 0.08 * r]], 1.8);
+      } else if (m === 'wavy') {
+        // Miệng run lo lắng / sợ hãi
+        shp(c => {
+          c.moveTo(mx - 0.16 * r, my + 0.02 * r);
+          c.quadraticCurveTo(mx - 0.08 * r, my - 0.06 * r, mx, my + 0.02 * r);
+          c.quadraticCurveTo(mx + 0.08 * r, my + 0.09 * r, mx + 0.16 * r, my + 0.01 * r);
+        }, null, 3.2);
       } else if (m === 'o') ell(mx, my, 0.10 * r, 0.13 * r, '#4a1d1b', 3.0);
       else if (m === 'D') shp(c => { c.moveTo(mx - 0.18 * r, my - 0.04 * r); c.lineTo(mx + 0.18 * r, my - 0.04 * r); c.quadraticCurveTo(mx, my + 0.24 * r, mx - 0.18 * r, my - 0.04 * r); c.closePath(); }, '#fff', 3.0);
       else if (m === 'smile') shp(c => { c.moveTo(mx - 0.16 * r, my - 0.02 * r); c.quadraticCurveTo(mx, my + 0.13 * r, mx + 0.16 * r, my - 0.02 * r); }, null, 3.4);
@@ -462,10 +499,21 @@ function pqTinhKhung(tuThe, t, f, ch) {
     Larm = { P0: vaiXa, to: [f * (wOut + 72), PQ_HONG_Y + 26 + nhip], ban: 'nam', khuyu: f };
     Rarm = { P0: vaiGan, to: [f * (wOut + 8), PQ_HONG_Y + 46 - nhip], ban: 'xoe', khuyu: f };
   } else if (tuThe === 'theVo') {
-    // TẤN VÕ & ĐÒN ĐÁNH 4 PHA THỰC TẾ v2.8 (Rút vai lấy đà → Bùng đòn xoay hông → Phản lực → Thu thủ!)
-    // Truyền `tDon` = giây tung đòn trong cảnh (nếu bỏ trống thì tự đánh nhịp chu kỳ 1,15 s có điểm dừng thực tế)
-    const don = ch.don || 'thu';
-    const dtDon = ch.tDon != null ? (t - ch.tDon) : (((t + (ch.pha || 0)) % 1.15) - 0.38);
+    // TẤN VÕ & ĐÒN ĐÁNH 4 PHA THỰC TẾ v3.0 (hỗ trợ cả đòn đơn lẫn COMBO mảng `tDon: [0.25, 0.95, 1.65]` + `don: ['dam','da','vung']`!)
+    let don = ch.don || 'thu';
+    let dtDon;
+    if (Array.isArray(ch.tDon) && ch.tDon.length > 0) {
+      let bestIdx = 0;
+      for (let i = 0; i < ch.tDon.length; i++) {
+        if (t >= ch.tDon[i] - 0.28) bestIdx = i;
+      }
+      dtDon = t - ch.tDon[bestIdx];
+      if (Array.isArray(ch.don) && ch.don.length > 0) {
+        don = ch.don[bestIdx % ch.don.length];
+      }
+    } else {
+      dtDon = ch.tDon != null ? (t - ch.tDon) : (((t + (ch.pha || 0)) % 1.05) - 0.34);
+    }
     // Tính đường cong lực 4 pha p ∈ [-1..+1]: âm = rút vai lấy đà, +1 = bùng đòn cực đại, 0 = thế thủ
     const tinhPha = () => {
       if (dtDon < -0.26) return 0;                                                          // đứng thủ chờ
@@ -650,19 +698,106 @@ function pqTinhKhung(tuThe, t, f, ch) {
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 8, -120], P1: [hongTruoc[0] + f * 14, -12], gRot: 0 };
     Larm = { P0: vaiXa, to: [f * (wOut + 46) + vay, PQ_DAU_Y - 58], ban: 'xoe', khuyu: -f };
     Rarm = { P0: vaiGan, to: [-f * (wOut + 18), PQ_VAI_Y + 168], ban: 'buong', khuyu: f };
+  } else if (tuThe === 'giatMinh') {
+    // GIẬT MÌNH LÙI BẬT NGƯỜI (v3.0: phản xạ nảy theo tGiat, 2 tay giơ thủ trước ngực!)
+    const tG = ch.tGiat != null ? Math.max(0, t - ch.tGiat) : t;
+    const bat = tG < 0.22 ? E.outExpo(tG / 0.22) : Math.max(0.55, 1 - (tG - 0.22) * 0.35);
+    const run = tG < 0.45 ? Math.sin(tG * 46) * 4 * (1 - tG / 0.45) : 0;
+    bodyRot = -f * (0.16 * bat);
+    bodyDx = -f * (22 * bat) + run;
+    bodyDy = -18 * Math.sin(Math.min(1, tG / 0.24) * Math.PI) + 10 * bat;
+    headRot = f * (0.08 * bat);
+    const lp1 = [hongSau[0] - f * (48 * bat + 14), -12];
+    const rp1 = [hongTruoc[0] + f * (26 * bat + 12), -12 - 14 * Math.sin(Math.min(1, tG / 0.24) * Math.PI)];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 124, 124, -f), P1: lp1, gRot: 0 };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 124, 124, -f), P1: rp1, gRot: -0.18 * f * bat };
+    Larm = { P0: vaiXa, to: [f * (wOut + 76), PQ_VAI_Y + 10 - 22 * bat], ban: 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (wOut + 26), PQ_VAI_Y + 26 - 18 * bat], ban: 'xoe', khuyu: f };
+  } else if (tuThe === 'chiTay') {
+    // CHỈ TAY QUYẾT LIỆT / RA LỆNH (v3.0: thân chồm trước, tay trỏ thẳng có nhịp nhấn!)
+    const nhan = Math.sin(t * 7.5) * 8;
+    bodyRot = f * 0.11;
+    bodyDx = f * 12;
+    bodyDy = 6;
+    headRot = -f * 0.04;
+    const lp1 = [hongSau[0] - f * 24, -12];
+    const rp1 = [hongTruoc[0] + f * 32, -12];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 124, 124, -f), P1: lp1, gRot: 0 };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 124, 124, -f), P1: rp1, gRot: 0 };
+    Larm = { P0: vaiXa, to: [f * (wOut + 112) + nhan * f, PQ_VAI_Y + 18], ban: 'chi', khuyu: f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut * 0.45), PQ_VAI_Y + 118], ban: 'nam', khuyu: f };
+  } else if (tuThe === 'dayVat') {
+    // GỒNG SỨC ĐẨY BÀN / CHẶN CỬA / KÉO ĐỒ NẶNG (v3.0: chồm 0.28 rad + rung gồng lực!)
+    const gong = Math.sin(t * 18) * 2.8;
+    const day = Math.sin(t * 4.5) * 10;
+    bodyRot = f * 0.28;
+    bodyDx = f * (18 + day * 0.4) + gong;
+    bodyDy = 24;
+    headRot = -f * 0.12;
+    const lp1 = [hongSau[0] - f * 86, -12];
+    const rp1 = [hongTruoc[0] + f * 48, -12];
+    Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 126, 126, -f), P1: lp1, gRot: -0.24 * f };
+    Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 126, 126, -f), P1: rp1, gRot: 0 };
+    Larm = { P0: vaiXa, to: [f * (wOut + 114 + day), PQ_VAI_Y + 34], ban: 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (wOut + 92 + day), PQ_VAI_Y + 56], ban: 'xoe', khuyu: f };
+  } else if (tuThe === 'moCua') {
+    // VƯƠN TAY VẶN TAY NẮM / KÉO MỞ HOẶC ĐÓNG CỬA (v3.0)
+    const uMo = clamp(t / (ch.durMo || 0.7), 0, 1);
+    const keo = Math.sin(uMo * Math.PI) * 34;
+    bodyRot = f * (0.12 - 0.08 * uMo);
+    bodyDy = 6;
+    Lleg = { P0: hongSau, PM: [hongSau[0] - f * 12, -120], P1: [hongSau[0] - f * 22, -12], gRot: 0 };
+    Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 18, -120], P1: [hongTruoc[0] + f * 28, -12], gRot: 0 };
+    Larm = { P0: vaiXa, to: [f * (wOut + 106 - keo), PQ_VAI_Y + 46], ban: 'nam', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (wOut + 36), PQ_VAI_Y + 126], ban: 'buong', khuyu: f };
+  } else if (tuThe === 'quayDau') {
+    // CHẠY HOẶC ĐỨNG NGOÁI ĐẦU NHÌN LẠI PHÍA SAU (v3.0: tạo kịch tính rượt đuổi!)
+    const sc = ch.s || 0.50;
+    const dangChay = ch.quangDuong != null || ch.chay;
+    if (dangChay) {
+      const ph = ch.quangDuong != null
+        ? (ch.quangDuong / Math.max(20, 176 * sc)) * Math.PI * 2 + (ch.pha || 0)
+        : t * Math.PI * 2 * 2.5 + (ch.pha || 0);
+      const sv = Math.sin(ph), liftL = Math.pow(Math.max(0, Math.cos(ph)), 0.78), liftR = Math.pow(Math.max(0, -Math.cos(ph)), 0.78);
+      bodyRot = f * 0.16;
+      bodyDy = -Math.abs(sv) * 14 + 4;
+      headRot = -f * 0.18;
+      const lp1 = [hongSau[0] + sv * 84 * f, -12 - liftL * 46];
+      const rp1 = [hongTruoc[0] - sv * 84 * f, -12 - liftR * 46];
+      Lleg = { P0: hongSau, PM: ndGiaiKhop(hongSau, lp1, 126, 126, -f), P1: lp1, gRot: liftL * 0.25 * f };
+      Rleg = { P0: hongTruoc, PM: ndGiaiKhop(hongTruoc, rp1, 126, 126, -f), P1: rp1, gRot: liftR * 0.25 * f };
+      Larm = { P0: vaiXa, to: [f * (wOut + 46) - sv * 30 * f, PQ_VAI_Y + 106], ban: 'nam', khuyu: f };
+      Rarm = { P0: vaiGan, to: [-f * (wOut * 0.4) + sv * 42 * f, PQ_VAI_Y + 110], ban: 'nam', khuyu: f };
+    } else {
+      bodyRot = f * 0.05;
+      headRot = -f * 0.18;
+      Lleg = { P0: hongSau, PM: [hongSau[0] - f * 6, -120], P1: [hongSau[0] - f * 16, -12], gRot: 0 };
+      Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 10, -120], P1: [hongTruoc[0] + f * 20, -12], gRot: 0 };
+      Larm = { P0: vaiXa, to: [f * (wOut + 36), PQ_VAI_Y + 148], ban: 'xoe', khuyu: f };
+      Rarm = { P0: vaiGan, to: [-f * (wOut + 22), PQ_VAI_Y + 150], ban: 'buong', khuyu: f };
+    }
   } else if (tuThe === 'noiChuyen') {
-    const n1 = Math.sin(t * 4.2) * 16;
+    // v3.0: Cử chỉ nói sống động gắn biên độ giọng thật 30fps (pqAmLuong) + gật đầu + nhún vai!
+    const lv = pqAmLuong(ch.voId);
+    const cuong = lv > 0.08 ? (0.65 + lv * 1.35) : 0.72;
+    const n1 = Math.sin(t * 5.6) * 24 * cuong;
+    const n2 = Math.cos(t * 3.8) * 14 * cuong;
+    bodyRot = f * (0.03 + Math.sin(t * 2.9) * 0.03 * cuong);
+    bodyDy = Math.sin(t * 5.6) * 3.5 * cuong;
+    headRot = f * (Math.sin(t * 6.2) * 0.065 * cuong);
     Lleg = { P0: hongSau, PM: [hongSau[0] - f * 6, -120], P1: [hongSau[0] - f * 14, -12], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 10, -120], P1: [hongTruoc[0] + f * 18, -12], gRot: 0 };
-    // Tay xa cử chỉ nói phía trước · tay gần buông tự nhiên bên mép gần
-    Larm = { P0: vaiXa, to: [f * (wOut + 74), PQ_VAI_Y + 64 + n1], ban: 'xoe', khuyu: f };
-    Rarm = { P0: vaiGan, to: [-f * (wOut + 18), PQ_VAI_Y + 166 - n1 * 0.3], ban: 'buong', khuyu: f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 78 + n2), PQ_VAI_Y + 54 + n1], ban: lv > 0.48 ? 'chi' : 'xoe', khuyu: f };
+    Rarm = { P0: vaiGan, to: [f * (lv > 0.35 ? 18 : -wOut - 12), PQ_VAI_Y + (lv > 0.35 ? 108 - n1 * 0.45 : 158 - n1 * 0.3)], ban: lv > 0.35 ? 'xoe' : 'buong', khuyu: f };
   } else {
-    // Dáng đứng tự nhiên cao thanh mảnh: 2 tay buông rõ hai bên mép thân
+    // Dáng đứng có sức sống nhẹ (đảo trọng tâm & chuyển đầu tự nhiên, không đông cứng!)
+    const dao = Math.sin(t * 1.9 + (ch.pha || 0)) * 4;
+    bodyRot = f * Math.sin(t * 1.4 + (ch.pha || 0)) * 0.018;
+    headRot = (ch.headRot || 0) + Math.sin(t * 1.7 + (ch.pha || 0)) * 0.028;
     Lleg = { P0: hongSau, PM: [hongSau[0] - f * 4, -122], P1: [hongSau[0] - f * 12, -12], gRot: 0 };
     Rleg = { P0: hongTruoc, PM: [hongTruoc[0] + f * 6, -122], P1: [hongTruoc[0] + f * 14, -12], gRot: 0 };
-    Larm = { P0: vaiXa, to: [f * (wOut + 24), PQ_VAI_Y + 174 + tho], ban: 'buong', khuyu: -f };
-    Rarm = { P0: vaiGan, to: [-f * (wOut + 18), PQ_VAI_Y + 174 - tho], ban: 'buong', khuyu: f };
+    Larm = { P0: vaiXa, to: [f * (wOut + 24) + dao * 0.4, PQ_VAI_Y + 174 + tho], ban: 'buong', khuyu: -f };
+    Rarm = { P0: vaiGan, to: [-f * (wOut + 18) - dao * 0.4, PQ_VAI_Y + 174 - tho], ban: 'buong', khuyu: f };
   }
 
   // Cho phép tùy biến tay riêng lẻ (ch.tayPhai / ch.tayTrai hoặc hold đồ vật!)
@@ -782,13 +917,50 @@ function pqGhepKhung(K1, K2, rawU) {
   };
 }
 
+// v3.0: Giải mã chuỗi nhiều nhịp hành động trong 1 shot (`ch.nhip: [{ t: 0, ... }, { t: 1.3, ... }]`)
+function _pqGiaiNhip(ch) {
+  const ds = ch.nhip || ch.beats;
+  if (!Array.isArray(ds) || ds.length === 0) return ch;
+  const t = ch.t || 0;
+  let idx = 0;
+  for (let i = 0; i < ds.length; i++) {
+    if (t >= (ds[i].t || 0)) idx = i;
+  }
+  const cur = ds[idx];
+  const prev = idx > 0 ? ds[idx - 1] : null;
+  const next = idx + 1 < ds.length ? ds[idx + 1] : null;
+  const out = Object.assign({}, ch, cur);
+  // Nội suy tọa độ x/y êm mượt từ nhịp hiện tại tới nhịp kế tiếp nếu cả 2 có tọa độ
+  if (next && (cur.x != null || next.x != null)) {
+    const t0 = cur.t || 0, t1 = next.t || (t0 + 1);
+    const u = E.inOut(clamp((t - t0) / Math.max(0.05, t1 - t0), 0, 1));
+    const x0 = cur.x != null ? cur.x : ch.x;
+    const x1 = next.x != null ? next.x : x0;
+    const y0 = cur.y != null ? cur.y : ch.y;
+    const y1 = next.y != null ? next.y : y0;
+    out.x = lerp(x0, x1, u);
+    out.y = lerp(y0, y1, u);
+    if (out.quangDuong == null && Math.abs(x1 - x0) > 8) {
+      out.quangDuong = Math.abs(out.x - x0);
+    }
+  }
+  if (prev && prev.tuThe && cur.tuThe && prev.tuThe !== cur.tuThe && out.tuTheTruoc == null) {
+    out.tuTheTruoc = prev.tuThe;
+    out.tChuyen = cur.t || 0;
+    out.durChuyen = cur.durChuyen || 0.22;
+  }
+  if (cur.tuThe === 'giatMinh' && out.tGiat == null) out.tGiat = cur.t || 0;
+  return out;
+}
+
 // Hàm vẽ nhân vật chế độ PHIM (được gọi tự động khi truyền PHIM(...) vào drawChar!)
-function vePhim(ch) {
+function vePhim(chRaw) {
+  const ch = _pqGiaiNhip(chRaw);
   const f = ch.facing || 1;
   const t = ch.t || 0;
   const tuThe = ch.tuThe || 'dung';
   const vd = ch._vd || PQ_VOC_DANG.thuong;
-  // v2.6: Hỗ trợ chuyển tư thế mượt qua { tuTheTruoc, tChuyen, durChuyen }
+  // v2.6/v3.0: Hỗ trợ chuyển tư thế mượt qua { tuTheTruoc, tChuyen, durChuyen } hoặc ch.nhip
   let K;
   if (ch.tuTheTruoc && ch.tChuyen != null) {
     const dur = ch.durChuyen || 0.22;
@@ -812,6 +984,16 @@ function vePhim(ch) {
       if (tuThe === 'namSan') ell(0, 26, 210, 22, 'rgba(0,0,0,0.28)', 0);
       else ell(0, 6, vd.wTop * 1.4, 16, 'rgba(0,0,0,0.28)', 0);
     }
+    // v3.0: Bụi chân tự động khi chạy nước rút tạo cảm giác tốc độ thật!
+    if ((tuThe === 'chay' || tuThe === 'zombieChay') && ch.buiChan !== false) {
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const pha = (t * 4.2 + i * 0.33) % 1;
+        ctx.globalAlpha = (1 - pha) * 0.42;
+        ell(-f * (52 + pha * 115), -6 - pha * 26 - i * 4, 12 + pha * 24, 7 + pha * 12, 'rgba(218,212,198,0.85)', 0);
+      }
+      ctx.restore();
+    }
 
     at(K.bodyDx, K.bodyDy, K.bodyRot, 1, () => {
       pqVeTay(K.Larm, ch, f, true);
@@ -820,7 +1002,9 @@ function vePhim(ch) {
       pqChi2Dot(K.Rleg.P0, K.Rleg.PM, K.Rleg.P1, vd.chan[0], vd.chan[1], vd.chan[2], quan, OL, false);
       pqGiay(K.Rleg.P1[0], K.Rleg.P1[1] + 5, f, giay, K.Rleg.gRot, K.caoGot);
       pqVeThan(ch, f, PQ_VAI_Y + K.tho * 0.5, PQ_HONG_Y + K.tho * 0.3);
-      pqVeDau(ch, f * 4, PQ_DAU_Y + K.tho * 0.6, K.headRot, PQ_R, f);
+      // Nếu tư thế quayDau → lật hướng nhìn mặt ngược lại thân để ngoái nhìn rõ!
+      const chDau = (tuThe === 'quayDau') ? Object.assign({}, ch, { look: -(ch.look || 0.42) }) : ch;
+      pqVeDau(chDau, f * 4, PQ_DAU_Y + K.tho * 0.6, K.headRot, PQ_R, tuThe === 'quayDau' ? -f : f);
       pqVeTay(K.Rarm, ch, f, false);
     });
   });

@@ -117,16 +117,32 @@ function chuyenCanhKeoMay(t, huong = 'trai', dur = 0.30, quang = 150) {
   ctx.translate(dau * quang * u, 0);
 }
 
-// 7. Điều phối chuyển cảnh thông minh (tự lo cả vào cảnh đầu & hạ nhẹ 0,16 s cuối cảnh)
-function chuyenCanhThongMinh(t, durCanh, kieu = 'mo', o = {}) {
+// 7. Điều phối chuyển cảnh thông minh v3.0 (mặc định 'cat-cung' sắc nét cho cắt nhanh cùng phân cảnh!)
+//    kieu: 'cat-cung' (mặc định v3.0) · 'whip-trai' · 'whip-phai' · 'quet-phai' · 'quet-trai' · 'mo-mat' · 'chop' · 'chop-do' · 'mo'
+function chuyenCanhThongMinh(t, durCanh, kieu = 'cat-cung', o = {}) {
+  if (kieu === 'cat-cung') return; // Cắt gắt điện ảnh không làm nhòe nhịp!
+  if (kieu === 'whip-trai' || kieu === 'whip-phai') {
+    const dur = o.dur || 0.18;
+    if (t < dur) {
+      const a = (1 - t / dur) * 0.34;
+      ctx.save();
+      screen();
+      ctx.fillStyle = `rgba(225,235,248,${a.toFixed(3)})`;
+      for (let i = 0; i < 6; i++) {
+        ctx.fillRect(0, 60 + i * 112, 1280, 18);
+      }
+      ctx.restore();
+    }
+    return;
+  }
   if (kieu === 'quet-phai') chuyenCanhQuet(t, 'phai', o.dur || 0.36, o);
   else if (kieu === 'quet-trai') chuyenCanhQuet(t, 'trai', o.dur || 0.36, o);
   else if (kieu === 'mo-mat') chuyenCanhMoMat(t, o.dur || 0.44);
   else if (kieu === 'chop') chuyenCanhChop(t, o.dur || 0.28, o.rgb || '255,244,214', o.doDam || 0.70);
   else if (kieu === 'chop-do') chuyenCanhChop(t, o.dur || 0.28, '255,95,95', o.doDam || 0.45);
-  else chuyenCanhMo(t, o.dur || 0.24);
-  // Mờ nối nhẹ 0,14 s cuối cảnh để cú cắt sang cảnh sau êm mắt (không tạo màn đen)
-  if (durCanh && t > durCanh - 0.14 && o.cuoi !== false) {
+  else chuyenCanhMo(t, o.dur || 0.22);
+  // Mờ nối nhẹ 0,14 s cuối cảnh chỉ khi đổi không gian/mốc thời gian (o.cuoi === true)
+  if (durCanh && t > durCanh - 0.14 && o.cuoi === true) {
     const a = E.inOut(clamp((t - (durCanh - 0.14)) / 0.14, 0, 1));
     ctx.save();
     screen();

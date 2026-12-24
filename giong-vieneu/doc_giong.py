@@ -1,21 +1,18 @@
 # -*- coding: utf-8 -*-
-"""ĐỌC GIỌNG ĐA NHÂN VẬT bằng VieNeu-TTS v2.0 (chạy trên máy, 0 đồng) — BỎ Giọng Thầy.
+"""ĐỌC GIỌNG ĐA NHÂN VẬT bằng VieNeu-TTS v3.0 (chạy trên máy, 0 đồng) — BỎ Giọng Thầy.
   python -I giong-vieneu/doc_giong.py <du-an> [--giong "Hải Đăng"] [--thu] [--cau 3,7] [--mo v3turbo|v3nano]
-                                              [--khe 0.28] [--khe-doan 0.55] [--lam-lai] [--don-giong]
+                                              [--khe 0.24] [--khe-thoai 0.15] [--khe-doan 0.50] [--lam-lai] [--don-giong]
 
-Vào : <du-an>/loi.md  (1 dòng = 1 câu; '[thoại: vai] Câu...' tự đổi giọng nam/nữ/ông/bà/loa!)
-      <du-an>/audio/phan-vai.json  (tuỳ chọn: ghi đè giọng từng vai, vd {"ke": "Hải Đăng", "huy": "Xuân Vĩnh", "me": "Ngọc Linh"})
+Vào : <du-an>/loi.md  (1 dòng = 1 câu; '[thoại: vai]' đổi giọng; hỗ trợ thẻ nhịp v3.0!)
+      Thẻ nhịp v3.0 trong loi.md (KHÔNG bị đọc thành tiếng):
+        [nhanh] (1.09×) · [rat_nhanh] (1.15×) · [cham] (0.92×) · [nghi: 0.6] · [ngat_nhac: 0.8]
+      <du-an>/audio/phan-vai.json  (tuỳ chọn: ghi đè giọng từng vai)
 Ra  : <du-an>/audio/voice.wav                 48 kHz mono
       <du-an>/audio/giong-vieneu/cau-NNN.wav  từng câu (giữ lại để đọc lại lẻ)
-      <du-an>/audio/giong-vieneu/moc-cau.json mốc đầu/cuối chính xác từng câu + tên giọng đã đọc
-      <du-an>/audio/lines-timed.json          tự sinh ngay từ năng lượng wav (không bắt buộc chạy Whisper)
+      <du-an>/audio/giong-vieneu/moc-cau.json mốc đầu/cuối chính xác từng câu + tên giọng + tốc độ
+      <du-an>/audio/lines-timed.json          tự sinh ngay từ năng lượng wav
       <du-an>/audio/words.json                mốc từng chữ tỷ lệ theo âm tiết
-
-Nâng cấp v2.0:
-  · BỎ hoàn toàn "Giọng Thầy". Mặc định người kể: "Hải Đăng" (Nam · Bắc · tự nhiên).
-  · Hỗ trợ ĐA GIỌNG nhân vật Nam / Nữ / Trung niên / Ông / Bà / Loa phát thanh theo thẻ [thoại: <vai>].
-  · Vai 'loa' / 'thong_bao' tự động qua lọc band-pass nghe như loa phát thanh thật.
-  · Bỏ khoảng lặng 1,9 s của thẻ đen chuyển cảnh (thay bằng khe chuyển đoạn tự nhiên 0,55 s).
+      <du-an>/audio/ngat-nhac.json            mốc ngắt nhạc đột ngột (music drop) cho sfx_nang_cao.py v3.0
 """
 import importlib.util, json, os, re, shutil, sys, wave
 import numpy as np
@@ -169,8 +166,9 @@ if GIONG.strip().lower() in GIONG_CAM:
     sys.exit('Đã bỏ "Giọng Thầy" theo cấu hình kênh v2.0. Dùng mặc định "Hải Đăng" hoặc chọn giọng khác (Thiện Minh, Xuân Vĩnh, Ngọc Huyền, Ngọc Linh…).')
 
 MO = opt("--mo", "v3turbo")
-KHE = float(opt("--khe", 0.28))
-KHE_DOAN = float(opt("--khe-doan", 0.55))   # thay 1,9 s thẻ đen bằng khe chuyển đoạn tự nhiên
+KHE = float(opt("--khe", 0.24))
+KHE_THOAI = float(opt("--khe-thoai", 0.15))   # v3.0: bắt nhịp đối thoại nhanh gọn hơn!
+KHE_DOAN = float(opt("--khe-doan", 0.50))     # khe chuyển đoạn tự nhiên (không thẻ đen)
 DON_GIONG = "--don-giong" in a
 SR = 48000 if MO == "v3turbo" else 24000
 CHON = [int(x) for x in re.split(r"[,\s]+", opt("--cau", "").strip()) if x != ""] if opt("--cau") else None
@@ -213,15 +211,32 @@ def doc_loi_sach(du_an):
         m = re.match(r"^\[(thẻ|the)\]\s*(.+)$", s, re.I)
         if m:
             loai, s = "thẻ", m.group(2).strip()
-        # Lấy thời gian nghỉ (nếu có thẻ số như [0.5], [0.8]) rồi bỏ mọi thẻ cảm xúc [shh], [thở dài], [0.5]
+        # v3.0: Đọc thẻ tốc độ ([nhanh], [rat_nhanh], [cham]), thẻ nghỉ ([nghi: 0.6] hoặc [0.6]), và [ngat_nhac: 0.8]
+        toc_do = 1.0
+        if re.search(r"\[(rat_nhanh|rất_nhanh|cuc_nhanh)\]", s, re.I):
+            toc_do = 1.15
+        elif re.search(r"\[nhanh\]", s, re.I):
+            toc_do = 1.09
+        elif re.search(r"\[(cham|chậm)\]", s, re.I):
+            toc_do = 0.92
+
         nghi = 0.0
-        for num in re.findall(r"\[(\d+(?:\.\d+)?)\]", s):
+        for num in re.findall(r"\[(?:(?:nghi|nghỉ)\s*:\s*)?(\d+(?:\.\d+)?)\s*s?\]", s, re.I):
             nghi = max(nghi, float(num))
+
+        ngat_nhac = 0.0
+        m_nn = re.search(r"\[(ngat_nhac|ngắt_nhạc)(?:\s*:\s*(\d+(?:\.\d+)?)\s*s?)?\]", s, re.I)
+        if m_nn:
+            ngat_nhac = float(m_nn.group(2)) if m_nn.group(2) else 0.75
+
         s = re.sub(r"\[[^\]]+\]", "", s)
         s = re.sub(r"\s{2,}", " ", s).strip()
         if not s:
             continue
-        d = {"i": len(L), "loai": loai, "vai": ai, "nhan_vat": ai, "text": s, "nghi": nghi}
+        d = {
+            "i": len(L), "loai": loai, "vai": ai, "nhan_vat": ai, "text": s,
+            "nghi": nghi, "toc_do": toc_do, "ngat_nhac": ngat_nhac,
+        }
         if the:
             d["the"] = the
             the = ""
@@ -250,8 +265,13 @@ print(f"{len(L)} câu · {tong_kt} ký tự · {len(ds_giong)} giọng ({', '.jo
 print(f"ước thời lượng: ~{uoc_s:.1f} giây ({int(uoc_s // 60)}:{uoc_s % 60:04.1f}) — đọc trên máy, 0 đồng")
 if "--thu" in a:
     for d, gv, la_loa in ke_hoach:
+        fx = []
+        if d.get("toc_do", 1.0) != 1.0: fx.append(f"{d['toc_do']:.2f}x")
+        if d.get("nghi", 0) > 0: fx.append(f"nghỉ {d['nghi']}s")
+        if d.get("ngat_nhac", 0) > 0: fx.append(f"ngắt nhạc {d['ngat_nhac']}s")
+        fx_s = f" ({', '.join(fx)})" if fx else ""
         tag = f"[{d.get('vai') or 'kể'} → {gv}{' (lọc loa)' if la_loa else ''}]"
-        print(f"  {d['i']:>3}  {tag:<34}  {d['text']}")
+        print(f"  {d['i']:>3}  {tag:<34}  {d['text']}{fx_s}")
     print("(--thu: chỉ xem phân vai & ước lượng, chưa đọc. Bỏ --thu để đọc thật.)")
     sys.exit(0)
 
@@ -287,15 +307,18 @@ if can:
 else:
     print("mọi câu đã có tệp sẵn — chỉ ghép lại (thêm --lam-lai để đọc lại tất cả)")
 
-# Ghép: khe giữa câu (0,28 s), khe chuyển đoạn nhẹ (0,55 s — không tạo 1,9 s thẻ đen!)
+# Ghép: khe giữa câu (0,24 s), khe đối thoại nhanh (0,15 s), khe chuyển đoạn nhẹ (0,50 s)
 lang_khe = os.path.join(KH, "_khe.wav")
+lang_thoai = os.path.join(KH, "_khe_thoai.wav")
 lang_doan = os.path.join(KH, "_doan.wav")
 hop.ff("-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(KHE), lang_khe)
+hop.ff("-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(KHE_THOAI), lang_thoai)
 hop.ff("-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(KHE_DOAN), lang_doan)
 
 ds = os.path.join(KH, "_ds.txt")
-moc, lines_out, words_out = [], [], []
+moc, lines_out, words_out, ngat_nhac_out = [], [], [], []
 t = 0.06
+prev_d = None
 with open(ds, "w", encoding="utf-8") as f:
     for d, gv, la_loa in ke_hoach:
         p = os.path.join(KH, f"cau-{d['i']:03d}.wav")
@@ -304,12 +327,21 @@ with open(ds, "w", encoding="utf-8") as f:
         if d.get("the") and d["i"] > 0:
             f.write(f"file '{lang_doan.replace(os.sep, '/')}'\n"); t += KHE_DOAN
         elif d["i"] > 0:
-            f.write(f"file '{lang_khe.replace(os.sep, '/')}'\n"); t += KHE
+            # Đối thoại hoặc pha nhanh: rút gọn khe xuống KHE_THOAI để nhịp sắc gọn!
+            nhanh_khe = (d.get("loai") == "thoại" and prev_d and prev_d.get("loai") == "thoại") or d.get("toc_do", 1.0) > 1.02
+            if nhanh_khe:
+                f.write(f"file '{lang_thoai.replace(os.sep, '/')}'\n"); t += KHE_THOAI
+            else:
+                f.write(f"file '{lang_khe.replace(os.sep, '/')}'\n"); t += KHE
         w = os.path.join(KH, f"_n{d['i']:03d}.wav")
+        af_parts = []
+        td = float(d.get("toc_do", 1.0))
+        if abs(td - 1.0) >= 0.01:
+            af_parts.append(f"atempo={td:.3f}")
         if la_loa:
-            # Hiệu ứng loa phát thanh: band-pass 380–3200 Hz + nén nhẹ
-            hop.ff("-i", p, "-af", "highpass=f=380,lowpass=f=3200,acompressor=threshold=-18dB:ratio=4,volume=1.1",
-                   "-ar", str(SR), "-ac", "1", w)
+            af_parts.append("highpass=f=380,lowpass=f=3200,acompressor=threshold=-18dB:ratio=4,volume=1.1")
+        if af_parts:
+            hop.ff("-i", p, "-af", ",".join(af_parts), "-ar", str(SR), "-ac", "1", w)
         else:
             hop.ff("-i", p, "-ar", str(SR), "-ac", "1", w)
         f.write(f"file '{w.replace(os.sep, '/')}'\n")
@@ -319,12 +351,12 @@ with open(ds, "w", encoding="utf-8") as f:
         t1_act = round(t + max(a1, a0 + 0.35), 2)
         moc.append({
             "i": d["i"], "bat_dau": round(t, 3), "ket_thuc": round(t + dai, 3),
-            "vai": d.get("vai", "người kể"), "giong": gv, "text": d["text"]
+            "vai": d.get("vai", "người kể"), "giong": gv, "toc_do": td, "text": d["text"]
         })
         toks = d["text"].split()
         lines_out.append({
             "i": d["i"], "loai": d.get("loai", "ke"), "vai": d.get("vai", "người kể"),
-            "nhan_vat": d.get("vai", "người kể"), "giong": gv, "text": d["text"],
+            "nhan_vat": d.get("vai", "người kể"), "giong": gv, "toc_do": td, "text": d["text"],
             "bat_dau": t0_act, "ket_thuc": t1_act, "so_chu": len(toks)
         })
         weights = [max(2, len(tok.strip(",.;:!?"))) + (1.6 if tok.endswith((",", ":", ";")) else 0.0) for tok in toks]
@@ -335,11 +367,19 @@ with open(ds, "w", encoding="utf-8") as f:
             words_out.append({"chu": tok, "bat_dau": round(cur, 2), "ket_thuc": round(cur + wd, 2), "i_dong": d["i"]})
             cur += wd
         t += dai
+        if d.get("ngat_nhac", 0) > 0:
+            ngat_nhac_out.append({
+                "i_dong": d["i"],
+                "luc": round(max(0.05, t - 0.12), 2),
+                "dai": round(float(d["ngat_nhac"]), 2),
+                "text": d["text"][:48],
+            })
         if d.get("nghi", 0) > 0:
             nghi_wav = os.path.join(KH, f"_g{d['i']:03d}.wav")
             hop.ff("-f", "lavfi", "-i", f"anullsrc=r={SR}:cl=mono", "-t", str(d["nghi"]), nghi_wav)
             f.write(f"file '{nghi_wav.replace(os.sep, '/')}'\n")
             t += d["nghi"]
+        prev_d = d
 
 voice = os.path.join(AU, "voice.wav")
 hop.ff("-f", "concat", "-safe", "0", "-i", ds,
@@ -348,13 +388,17 @@ hop.ff("-f", "concat", "-safe", "0", "-i", ds,
 json.dump(moc, open(os.path.join(KH, "moc-cau.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(lines_out, open(os.path.join(AU, "lines-timed.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 json.dump(words_out, open(os.path.join(AU, "words.json"), "w", encoding="utf-8"), ensure_ascii=False)
+if ngat_nhac_out:
+    json.dump(ngat_nhac_out, open(os.path.join(AU, "ngat-nhac.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 for d in L:
     for pre in ("_n", "_g"):
         w = os.path.join(KH, f"{pre}{d['i']:03d}.wav")
         if os.path.exists(w): os.remove(w)
-for p in (lang_khe, lang_doan, ds):
+for p in (lang_khe, lang_thoai, lang_doan, ds):
     if os.path.exists(p): os.remove(p)
 
 print(f"→ audio/voice.wav · {hop.dai(voice):.2f} giây · {len(ds_giong)} giọng ({', '.join(ds_giong)})")
+if ngat_nhac_out:
+    print(f"→ audio/ngat-nhac.json · {len(ngat_nhac_out)} mốc music drop")
 print("→ tự sinh audio/lines-timed.json · audio/words.json · audio/giong-vieneu/moc-cau.json")
